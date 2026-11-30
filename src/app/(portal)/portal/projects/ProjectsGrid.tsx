@@ -57,22 +57,22 @@ export default function ProjectsGrid({
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-base-content tracking-tight flex items-center gap-2">
             <Layers className="w-7 h-7 text-primary" />
-            <span>Subscribed Projects &amp; Placements</span>
+            <span>Campaigns &amp; Placements</span>
             <span className="badge badge-primary text-xs font-bold">
               {filteredProjects.length} Active
             </span>
           </h1>
           <p className="text-xs sm:text-sm text-base-content/60 font-medium mt-1">
-            Real-time grid view of your subscribed digital packages, outdoor billboard reservations, and care plans.
+            Real-time grid view of your active campaigns, outdoor billboard reservations and media placements.
           </p>
         </div>
 
         <Link
-          href="/visibility-journey"
+          href="/portal/explore"
           className="btn bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] text-xs font-bold rounded-xl border-none shadow-md gap-2 shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>Add New Package</span>
+          <span>Explore channels</span>
         </Link>
       </div>
 
@@ -98,10 +98,10 @@ export default function ProjectsGrid({
             className="select select-bordered w-full bg-base-200/50 text-xs h-10 min-h-0 rounded-xl"
           >
             <option value="ALL">All Categories</option>
-            <option value="DIGITAL_PACKAGE">Digital Web Suites</option>
-            <option value="ECOSYSTEM">Ecosystem Growth</option>
+            <option value="DIGITAL_PACKAGE">Digital Campaigns</option>
+            <option value="ECOSYSTEM">Multi-Channel Campaigns</option>
             <option value="BILLBOARD">Billboard Placements</option>
-            <option value="CARE_PLAN">Care Plans</option>
+            <option value="CARE_PLAN">Managed Services</option>
           </select>
 
           {/* Status Filter */}
@@ -175,7 +175,7 @@ export default function ProjectsGrid({
                         project.status === "ACTIVE"
                           ? "bg-[var(--color-success)] text-[var(--color-success-content)]"
                           : project.status === "IN_PRODUCTION" || project.status === "ONBOARDING_IN_PROGRESS"
-                          ? "bg-[var(--color-warning)] text-[var(--color-neutral-content)] animate-pulse"
+                          ? "bg-[var(--color-warning)] text-[var(--color-warning-content)] animate-pulse"
                           : "bg-[var(--color-primary)] text-[var(--color-primary-content)]"
                       }`}
                     >

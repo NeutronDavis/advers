@@ -64,7 +64,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
             Payments, Earnings &amp; Disputes
           </h1>
           <p className="text-xs sm:text-sm text-base-content/70 mt-0.5">
-            Audit subscription revenue, campaign funds, Booster earnings,
+            Audit campaign revenue, escrow funds, Booster earnings,
             withdrawals, fees and disputes.
           </p>
         </div>
@@ -159,7 +159,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
             <div>
               <h2 className="text-base font-bold">Unified ledger</h2>
               <p className="text-xs text-base-content/60">
-                Subscription, campaign, Booster, commission and withdrawal records.
+                Campaign, Booster, commission and withdrawal records.
               </p>
             </div>
             <span className="badge badge-primary badge-sm font-bold">

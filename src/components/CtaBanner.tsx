@@ -19,7 +19,7 @@ export default function CtaBanner() {
           </h2>
 
           <p className="text-base sm:text-xl text-[var(--color-neutral-content)]/90 max-w-2xl mx-auto font-normal leading-relaxed">
-            Stop losing qualified clients to noisy competitors. Partner with Advers to establish your brand identity, launch an authoritative web engine, and amplify your message across high-traffic billboards.
+            Stop losing customers to louder competitors. Plan billboard, broadcast, press, creator and community campaigns with one accountable advertising platform.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
@@ -27,14 +27,14 @@ export default function CtaBanner() {
               href="/visibility-journey"
               className="btn btn-neutral bg-base-100 text-primary hover:bg-base-200 border-none px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-2xl font-black text-base sm:text-lg shadow-2xl hover:scale-105 hover:-translate-y-0.5 transition-all active:scale-95 text-center"
             >
-              Claim Your Visibility Package
+              Explore Advertising Channels
             </Link>
 
             <Link
               href="/contact"
               className="btn btn-outline border-[var(--color-neutral-content)]/30 backdrop-blur-md text-[var(--color-neutral-content)] hover:bg-[var(--color-neutral-content)]/15 hover:border-[var(--color-neutral-content)] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-2xl font-black text-base sm:text-lg transition-all text-center"
             >
-              Talk to Growth Strategists
+              Talk to the Media Team
             </Link>
           </div>
         </div>

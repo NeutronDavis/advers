@@ -11,15 +11,10 @@ export async function POST(
   context: { params: Promise<{ provider: string }> }
 ) {
   const { provider: providerSlug } = await context.params;
+  const provider = getPaymentProvider();
 
-  let provider;
-  try {
-    provider = getPaymentProvider(providerSlug);
-  } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Unknown provider." },
-      { status: 404 }
-    );
+  if (providerSlug.toLowerCase() !== provider.name.toLowerCase()) {
+    return NextResponse.json({ error: "Unknown provider." }, { status: 404 });
   }
 
   const rawBody = await request.text();

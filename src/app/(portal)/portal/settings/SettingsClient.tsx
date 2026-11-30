@@ -107,11 +107,11 @@ export default function SettingsClient({
             <span>Security &amp; 2FA</span>
           </Link>
           <Link
-            href="/portal/billing"
+            href="/portal/wallet"
             className="btn btn-sm bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-body)] rounded-xl text-xs font-bold gap-1.5"
           >
             <CreditCard className="w-3.5 h-3.5" />
-            <span>Plan &amp; billing</span>
+            <span>Wallet &amp; payments</span>
             <ArrowRight className="w-3 h-3" />
           </Link>
         </div>

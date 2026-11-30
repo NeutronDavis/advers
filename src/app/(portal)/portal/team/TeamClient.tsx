@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Users,
   UserPlus,
   Mail,
   ShieldCheck,
@@ -42,23 +40,11 @@ export interface TeamInvitationView {
 export default function TeamClient({
   members,
   invitations,
-  planName,
-  hasPlan,
-  used,
-  limit,
-  canInvite,
-  inviteBlockedReason,
   isOwner,
   currentUserId,
 }: {
   members: TeamMemberView[];
   invitations: TeamInvitationView[];
-  planName: string;
-  hasPlan: boolean;
-  used: number;
-  limit: number;
-  canInvite: boolean;
-  inviteBlockedReason: string | null;
   isOwner: boolean;
   currentUserId: string;
 }) {
@@ -121,15 +107,13 @@ export default function TeamClient({
     });
   };
 
-  const percent = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
-
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[var(--portal-line)]">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-[var(--portal-gold-ink-strong)]">
-            Business Pro collaboration
+            Account collaboration
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--portal-ink)] tracking-tight">
             Team &amp; Access
@@ -140,37 +124,9 @@ export default function TeamClient({
           </p>
         </div>
         <span className="badge badge-lg bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-muted)] font-bold self-start sm:self-auto">
-          {used} / {limit > 0 ? limit : "—"} seats
+          {members.length} {members.length === 1 ? "member" : "members"}
         </span>
       </div>
-
-      {!hasPlan && (
-        <div className="alert bg-[var(--portal-gold-soft)] border-[var(--portal-gold-border)] text-[var(--portal-body)] rounded-2xl text-xs">
-          <AlertCircle className="w-4 h-4 text-[var(--portal-gold-ink)]" />
-          <span>Choose a plan before inviting team members.</span>
-          <Link
-            href="/portal/billing"
-            className="btn btn-xs bg-[var(--portal-obsidian)] text-[var(--color-neutral-content)] border-none rounded-lg font-bold ml-auto"
-          >
-            Choose plan
-          </Link>
-        </div>
-      )}
-
-      {hasPlan && !canInvite && inviteBlockedReason && (
-        <div className="alert bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-body)] rounded-2xl text-xs">
-          <AlertCircle className="w-4 h-4 text-[var(--portal-gold-ink)]" />
-          <span>{inviteBlockedReason}</span>
-          {limit === 0 && (
-            <Link
-              href="/portal/billing"
-              className="btn btn-xs bg-[var(--portal-gold)] text-[var(--portal-obsidian)] border-none rounded-lg font-bold ml-auto"
-            >
-              Upgrade to Business Pro
-            </Link>
-          )}
-        </div>
-      )}
 
       {error && (
         <div className="alert alert-error text-xs rounded-2xl">
@@ -199,25 +155,6 @@ export default function TeamClient({
           </button>
         </div>
       )}
-
-      {/* Usage */}
-      <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-2xl p-4 shadow-xs space-y-2">
-        <div className="flex items-center justify-between text-[11px] font-bold">
-          <span className="text-[var(--portal-body)] flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5" />
-            {planName} team seats
-          </span>
-          <span className="text-[var(--portal-muted)]">
-            {used} of {limit > 0 ? limit : "—"}
-          </span>
-        </div>
-        <div className="w-full h-2 rounded-full bg-[var(--portal-line-soft)] overflow-hidden">
-          <div
-            className="h-full rounded-full bg-[var(--portal-gold)]"
-            style={{ width: `${limit > 0 ? Math.max(percent, 3) : 0}%` }}
-          />
-        </div>
-      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Invite form */}
@@ -274,7 +211,7 @@ export default function TeamClient({
               </div>
               <button
                 type="submit"
-                disabled={isPending || !canInvite}
+                disabled={isPending}
                 className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold w-full gap-1.5 disabled:opacity-60"
               >
                 {isPending ? (
@@ -432,7 +369,7 @@ export default function TeamClient({
         <span>
           Team members can collaborate on campaigns under this account. They do
           not automatically become Boosters, and they cannot access your private
-          billing or payment details.
+          payment details.
         </span>
       </div>
     </div>

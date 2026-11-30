@@ -185,7 +185,7 @@ export async function signupAction(
   });
 
   await setSessionCookie(user.id, undefined, user.sessionVersion);
-  redirect("/portal/billing?onboarding=1");
+  redirect("/portal/dashboard");
 }
 
 export async function logoutAction(): Promise<void> {

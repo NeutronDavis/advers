@@ -1,81 +1,144 @@
 "use client";
 
 import React, { useEffect, useState, useTransition } from "react";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Monitor } from "lucide-react";
 import { updateThemePreferenceAction } from "@/server/actions/account";
 
-type Preference = "LIGHT" | "DARK" | "SYSTEM";
+type ThemePreference = "light" | "dark" | "system";
+type StoredPreference = "LIGHT" | "DARK" | "SYSTEM";
 
-function applyTheme(theme: "light" | "dark") {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("advers-theme", theme);
+const STORAGE_KEY = "advers-theme";
+
+function resolveTheme(preference: ThemePreference): "light" | "dark" {
+  if (preference === "system") {
+    if (typeof window === "undefined") return "light";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+  return preference;
+}
+
+function applyTheme(preference: ThemePreference) {
+  const resolved = resolveTheme(preference);
+  document.documentElement.setAttribute("data-theme", resolved);
+  document.documentElement.style.colorScheme = resolved;
+}
+
+function readStoredPreference(): ThemePreference | null {
+  if (typeof window === "undefined") return null;
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored === "light" || stored === "dark" || stored === "system") {
+    return stored;
+  }
+  return null;
 }
 
 export default function ThemeToggle({
   preference,
   persist = false,
+  placement = "bottom",
 }: {
-  preference?: Preference;
+  preference?: StoredPreference;
   persist?: boolean;
+  placement?: "top" | "bottom";
 }) {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [active, setActive] = useState<ThemePreference>("light");
   const [mounted, setMounted] = useState(false);
   const [, startTransition] = useTransition();
 
   useEffect(() => {
+    const stored = readStoredPreference();
+    const initial: ThemePreference =
+      stored ??
+      (preference ? (preference.toLowerCase() as ThemePreference) : "light");
+    setActive(initial);
+    applyTheme(initial);
     setMounted(true);
-    const saved = localStorage.getItem("advers-theme") as "light" | "dark" | null;
-
-    let resolved: "light" | "dark";
-    if (preference === "SYSTEM") {
-      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    } else if (preference === "LIGHT" || preference === "DARK") {
-      resolved = preference.toLowerCase() as "light" | "dark";
-    } else {
-      resolved = saved ?? "light";
-    }
-
-    setTheme(resolved);
-    applyTheme(resolved);
   }, [preference]);
 
-  const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-    applyTheme(newTheme);
+  useEffect(() => {
+    if (active !== "system") return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => applyTheme("system");
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [active]);
+
+  const choose = (next: ThemePreference) => {
+    setActive(next);
+    localStorage.setItem(STORAGE_KEY, next);
+    applyTheme(next);
+    if (typeof document !== "undefined") {
+      (document.activeElement as HTMLElement | null)?.blur();
+    }
 
     if (persist) {
       startTransition(async () => {
-        await updateThemePreferenceAction(newTheme === "dark" ? "DARK" : "LIGHT");
+        await updateThemePreferenceAction(
+          next.toUpperCase() as StoredPreference
+        );
       });
     }
   };
 
+  const options: {
+    value: ThemePreference;
+    label: string;
+    icon: React.ReactNode;
+  }[] = [
+    { value: "light", label: "Light", icon: <Sun className="w-4 h-4" /> },
+    { value: "dark", label: "Dark", icon: <Moon className="w-4 h-4" /> },
+    { value: "system", label: "System", icon: <Monitor className="w-4 h-4" /> },
+  ];
+
   if (!mounted) {
     return (
       <div className="w-10 h-10 rounded-full flex items-center justify-center opacity-60">
-        <Moon className="w-5 h-5 text-[var(--portal-gold)]" />
+        <Moon className="w-5 h-5 text-[var(--advers-orange)]" />
       </div>
     );
   }
 
+  const ActiveIcon =
+    active === "light" ? Sun : active === "dark" ? Moon : Monitor;
+
   return (
-    <label
-      className="swap swap-rotate btn btn-ghost btn-circle text-[var(--portal-gold)] hover:bg-[var(--portal-gold-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--portal-gold)] transition-colors"
-      title={`Switch to ${theme === "light" ? "Dark" : "Light"} mode`}
-      aria-label="Toggle theme"
+    <div
+      className={`dropdown dropdown-end ${
+        placement === "top" ? "dropdown-top" : ""
+      }`}
     >
-      <input
-        type="checkbox"
-        className="theme-controller"
-        value="dark"
-        checked={theme === "dark"}
-        onChange={toggleTheme}
-      />
-      <Sun className="swap-on w-5 h-5 text-[var(--portal-gold)]" />
-      <Moon className="swap-off w-5 h-5 text-[var(--portal-gold)]" />
-    </label>
+      <div
+        tabIndex={0}
+        role="button"
+        className="btn btn-ghost btn-circle text-[var(--advers-orange)] hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--advers-orange)]"
+        title="Theme preference"
+        aria-label="Theme preference"
+      >
+        <ActiveIcon className="w-5 h-5" />
+      </div>
+      <ul
+        tabIndex={0}
+        className="dropdown-content menu z-50 mt-2 w-40 rounded-2xl border border-[var(--border-default)] bg-[var(--surface-raised)] p-1.5 shadow-lg"
+      >
+        {options.map((option) => (
+          <li key={option.value}>
+            <button
+              type="button"
+              onClick={() => choose(option.value)}
+              className={`flex items-center gap-2.5 rounded-xl text-xs font-bold ${
+                active === option.value
+                  ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)]"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {option.icon}
+              <span>{option.label}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

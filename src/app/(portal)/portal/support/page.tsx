@@ -141,7 +141,7 @@ export default function HelpAndSupportPage() {
             </h3>
           </div>
           <p className="text-xs text-[var(--portal-muted)]">
-            Have a question about an active campaign flight, billing, or custom media packages?
+            Have a question about an active campaign flight, payments, or custom media packages?
           </p>
 
           <form onSubmit={handleTicketSubmit} className="space-y-3">

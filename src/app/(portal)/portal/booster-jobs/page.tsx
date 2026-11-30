@@ -12,8 +12,7 @@ export default async function AdvertiserBoosterJobsPage() {
   if (!user.clientId) {
     return (
       <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-10 text-center text-xs text-[var(--portal-muted)]">
-        Complete your account setup and choose a plan before requesting Booster
-        services.
+        Complete your account setup before requesting Booster services.
       </div>
     );
   }

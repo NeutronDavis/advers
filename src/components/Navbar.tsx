@@ -71,7 +71,7 @@ export default function Navbar() {
             }`}
           >
             <Package className="w-4 h-4" />
-            Digital Packages
+            Channels
           </Link>
           <Link
             href="/contact"
@@ -147,7 +147,7 @@ export default function Navbar() {
               }`}
             >
               <Sparkles className="w-4 h-4 shrink-0" />
-              Digital Presence Packages
+              Advertising Channels
             </Link>
             <Link
               href="/contact"

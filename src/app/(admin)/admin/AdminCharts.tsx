@@ -121,20 +121,13 @@ export default function AdminCharts({ chartsData, isStaff = false }: AdminCharts
                 />
                 <Legend wrapperStyle={{ fontSize: "11px", paddingTop: "8px" }} />
                 <Bar
-                  dataKey="subscription"
-                  name="Subscriptions"
-                  stackId="a"
-                  fill="var(--color-secondary)"
-                  radius={[0, 0, 0, 0]}
-                />
-                <Bar
                   dataKey="digital"
-                  name="Digital Suite"
+                  name="Digital"
                   stackId="a"
                   fill="var(--color-primary)"
-                  radius={[0, 0, 4, 4]}
+                  radius={[0, 0, 0, 0]}
                 />
-                <Bar dataKey="ecosystem" name="Ecosystem" stackId="a" fill="var(--color-success)" />
+                <Bar dataKey="ecosystem" name="Campaign services" stackId="a" fill="var(--color-success)" />
                 <Bar
                   dataKey="billboard"
                   name="Billboard"

@@ -2,19 +2,13 @@
 
 import React from "react";
 import Link from "next/link";
-import { 
-  ArrowRight, 
-  Sparkles, 
-  Palette, 
-  Globe, 
-  Tv, 
-  CheckCircle2, 
-  ShieldCheck, 
-  TrendingUp,
+import {
+  ArrowRight,
+  Globe,
+  Tv,
+  CheckCircle2,
+  ShieldCheck,
   MapPin,
-  Clock,
-  Layers,
-  Zap
 } from "lucide-react";
 import BackgroundParallax from "@/components/BackgroundParallax";
 import SectionAnimator from "@/components/SectionAnimator";
@@ -24,45 +18,45 @@ import Footer from "@/components/Footer";
 export default function AboutPage() {
   const pillars = [
     {
-      icon: <Palette className="w-6 h-6 text-primary" />,
+      icon: <Tv className="w-6 h-6 text-primary" />,
       badge: "Pillar 01",
-      title: "Undeniable Brand Identity",
-      tagline: "Corporate credibility from Day One",
+      title: "Multi-Channel Media Network",
+      tagline: "Outdoor, broadcast, print and digital in one place",
       description:
-        "Before your website loads or your ad displays, customers judge your credibility. We build comprehensive corporate identities that command market respect.",
+        "ADVERS connects advertisers to verified billboard, radio, television, newspaper, podcast, creator and community channels across Nigeria.",
       deliverables: [
-        "Primary, responsive & monochrome vector logo suites",
-        "Brand style guide (Color harmony, typography, voice)",
-        "Executive company profiles & investor-ready pitch decks",
-        "Corporate stationery, invoice templates & business cards",
+        "Digital and static billboard placements",
+        "FM radio, television and podcast spots",
+        "Newspaper and press advertising",
+        "AdBooster and influencer campaigns",
       ],
     },
     {
       icon: <Globe className="w-6 h-6 text-primary" />,
       badge: "Pillar 02",
-      title: "High-Performance Digital Engine",
-      tagline: "24/7 automated lead capture & discovery",
+      title: "Transparent Campaign Operations",
+      tagline: "One workspace from brief to broadcast",
       description:
-        "A website shouldn't just be a digital brochure. We engineer lightning-fast digital engines that rank on Google, capture qualified leads, and close sales.",
+        "Plan, book and track every campaign in a single advertiser workspace with clear pricing, availability and status at each step.",
       deliverables: [
-        "3–5 page custom high-speed websites (mobile-first)",
-        "Google Business Profile & Google Maps 5-star optimization",
-        "Automated WhatsApp lead capture & instant booking forms",
-        "Google Analytics 4 & Meta Conversion API tracking",
+        "Channel and partner discovery",
+        "Transparent bookings and quotes",
+        "Campaign status tracking",
+        "Centralised invoicing and reporting",
       ],
     },
     {
-      icon: <Tv className="w-6 h-6 text-secondary" />,
+      icon: <ShieldCheck className="w-6 h-6 text-secondary" />,
       badge: "Pillar 03",
-      title: "Real-World Omnichannel Reach",
-      tagline: "Total digital and physical presence",
+      title: "Proof & Escrow Security",
+      tagline: "Pay for verified delivery, not promises",
       description:
-        "Digital ads get scrolled past. We combine targeted email campaigns with high-impact digital LED billboards in prime locations across Nigeria to make your brand inescapable.",
+        "Campaign funds are held securely and released against confirmed milestones, delivery evidence and proof-of-performance records.",
       deliverables: [
-        "Prime LED billboard placements (Lagos, Abuja, Port Harcourt)",
-        "High-definition motion graphics & animated video creatives",
-        "Strategic cold & warm email marketing funnels",
-        "Verified traffic impressions & broadcast proof of display",
+        "Escrow-backed campaign funding",
+        "Proof-of-display and broadcast evidence",
+        "Delivery and performance reporting",
+        "Dispute and reconciliation support",
       ],
     },
   ];
@@ -77,7 +71,7 @@ export default function AboutPage() {
     {
       name: "Amaka Nnaji",
       role: "HEAD OF DIGITAL GROWTH & CAMPAIGNS",
-      bio: "Conversion optimization and omnichannel campaign lead, specialized in scalable client acquisition for growing SMEs.",
+      bio: "Conversion optimization and multi-channel campaign lead, specialised in measurable advertising for growing brands.",
       img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDS2PM_0q5p2aVNPJZHVT-i2fqH7_Sd4acE4dl0XjIk5D2U-fpVb2bQdb8XwKeSQHoQ1UlIAeGt5Fd4vD2dwXxZQ9sSZOv9hzJhJbgx5Zt00MIhr72QCp4ixf4ja8cKsTcvqV8ggVIfu-eKeyGVe-CyrNdG333K1L47ztym_a43fzJkB8cRjISA77LlZPU2C7-g_wa1QCBYEZ2Z5Sc_JKrxtLigSDOzMITfIGsudzX1y2Sg7HPg6dijnGsaof7rm238HrlAdJcqjyc",
     },
     {
@@ -117,8 +111,8 @@ export default function AboutPage() {
           <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 animate-entrance">
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-base-content mb-5 sm:mb-6 leading-tight max-w-4xl tracking-tight">
-              We Don&apos;t Just Build Assets. <br className="hidden sm:block" />
-              <span className="text-primary">We Put Your Brand on the Front Page.</span>
+              Nigeria&apos;s Multi-Channel <br className="hidden sm:block" />
+              <span className="text-primary">Advertising Platform.</span>
             </h1>
           </div>
         </header>
@@ -133,21 +127,28 @@ export default function AboutPage() {
                 </div>
 
                 <h2 className="text-2xl sm:text-4xl font-extrabold text-base-content tracking-tight">
-                  Ending the Frustrating, Fragmented Marketing Trap.
+                  Ending the Fragmented Advertising Trap.
                 </h2>
 
                 <div className="space-y-4 sm:space-y-5 text-base-content/80 text-base sm:text-lg leading-relaxed font-normal">
                   <p>
-                    For years, growing businesses in Nigeria faced an impossible dilemma. To scale their visibility, they had to coordinate five different disconnected vendors: a freelance graphic designer who didn&apos;t understand marketing, a web developer who delivered broken code with no SEO, a copywriter who vanished mid-project, and billboard brokers who only spoke to multinational budgets.
+                    Advertising in Nigeria is still fragmented. Advertisers chase
+                    separate billboard brokers, radio stations, TV sales teams,
+                    newspapers and creators — each with different pricing,
+                    different reporting and little accountability.
                   </p>
                   <p>
-                    The result? Thousands of hours wasted, mismatched branding, disjointed customer journeys, and zero tangible commercial growth.
+                    The result is wasted budget, unclear delivery and campaigns
+                    that are impossible to compare or measure.
                   </p>
                   <p className="font-semibold text-base-content">
-                    We built Advers to replace this broken model.
+                    We built ADVERS to replace this broken model.
                   </p>
                   <p>
-                    Advers gives ambitious businesses an all-in-one visibility engine: corporate brand identity, high-converting digital web presence, and high-visibility physical billboard reach, engineered together as one cohesive, growth-generating package.
+                    ADVERS gives advertisers one multi-channel platform:
+                    discover verified media, book with transparent pricing,
+                    fund securely through escrow, and track delivery and proof
+                    of performance from a single workspace.
                   </p>
                 </div>
               </div>
@@ -166,7 +167,7 @@ export default function AboutPage() {
                           The Advers Operating Standard
                         </h4>
                         <p className="text-xs text-base-content/70">
-                          One partner. One contract. Total market presence.
+                          One platform. Every channel. Measurable delivery.
                         </p>
                       </div>
                     </div>
@@ -186,13 +187,13 @@ export default function AboutPage() {
 
                       <div className="stat bg-base-200/60 rounded-2xl p-4">
                         <div className="stat-title text-[11px] font-bold uppercase tracking-wider text-base-content/60">
-                          Average SME ROI
+                          Advertising Channels
                         </div>
                         <div className="stat-value text-2xl font-black text-secondary mt-1">
-                          4.2x
+                          8
                         </div>
                         <div className="stat-desc text-[11px] text-base-content/70 mt-1">
-                          In inbound leads &amp; deals
+                          Across outdoor, broadcast, print and digital
                         </div>
                       </div>
                     </div>
@@ -200,15 +201,15 @@ export default function AboutPage() {
                     <div className="space-y-2.5 pt-2">
                       <div className="flex items-center gap-2.5 text-xs font-semibold text-base-content/90">
                         <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                        <span>Zero freelance hand-offs or technical excuses</span>
+                        <span>Verified media partners and transparent pricing</span>
                       </div>
                       <div className="flex items-center gap-2.5 text-xs font-semibold text-base-content/90">
                         <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                        <span>Full asset ownership &amp; source vector deliverables</span>
+                        <span>Escrow-backed campaign funding and payouts</span>
                       </div>
                       <div className="flex items-center gap-2.5 text-xs font-semibold text-base-content/90">
                         <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                        <span>Real-time traffic audit logs for physical placements</span>
+                        <span>Proof-of-display records for physical placements</span>
                       </div>
                     </div>
                   </div>
@@ -225,11 +226,11 @@ export default function AboutPage() {
               <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
 
                 <h2 className="text-2xl sm:text-4xl font-extrabold text-base-content tracking-tight">
-                  Three Pillars. One Undeniable Brand.
+                  Three Pillars. One Advertising Platform.
                 </h2>
 
                 <p className="text-base sm:text-lg text-base-content/75 font-normal">
-                  How Advers turns overlooked businesses into established market authorities.
+                  How ADVERS makes multi-channel advertising simpler, safer and measurable.
                 </p>
               </div>
 
@@ -279,7 +280,7 @@ export default function AboutPage() {
                         href="/visibility-journey"
                         className="btn btn-outline btn-sm w-full rounded-xl text-xs font-bold group-hover:btn-primary transition-all"
                       >
-                        Explore Package Details
+                        Explore Advertising Channels
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -384,14 +385,14 @@ export default function AboutPage() {
                   Ready to Put Your Brand on the Map?
                 </h2>
                 <p className="text-[var(--color-neutral-content)]/85 text-base sm:text-lg font-normal leading-relaxed">
-                  Join growing Nigerian businesses scaling their authority and customer reach with Advers. Choose a package or speak directly with our strategists.
+                  Reach customers across billboards, broadcast, print and digital with one accountable advertising platform. Explore channels or speak directly with our media team.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 justify-center pt-3 sm:pt-4">
                   <Link
                     href="/visibility-journey"
                     className="btn btn-neutral bg-base-100 text-primary hover:bg-base-200 border-none py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-2 shadow-lg"
                   >
-                    Explore Visibility Packages
+                    Explore Advertising Channels
                     <ArrowRight className="w-5 h-5" />
                   </Link>
                   <Link

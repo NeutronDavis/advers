@@ -8,22 +8,22 @@ export default function CoreValuesSection() {
     {
       icon: <Layers className="w-7 h-7 sm:w-8 sm:h-8" />,
       title: "Omnichannel Cohesion",
-      desc: "Every touchpoint—from your logo to your website and billboard—speaks with one authoritative voice.",
+      desc: "Every channel—from billboards and radio to press and creators—speaks with one consistent brand voice.",
     },
     {
       icon: <Zap className="w-7 h-7 sm:w-8 sm:h-8" />,
       title: "Speed to Market",
-      desc: "Eliminating months of agency bureaucracy. We launch complete brand foundations and campaigns in days.",
+      desc: "Eliminating months of broker back-and-forth. We launch multi-channel campaigns in days.",
     },
     {
       icon: <Shield className="w-7 h-7 sm:w-8 sm:h-8" />,
       title: "Radical Transparency",
-      desc: "Predictable package pricing, zero hidden retainers, and verified analytics for every campaign dollar.",
+      desc: "Clear placement pricing, no hidden broker markups, and verified delivery for every campaign.",
     },
     {
       icon: <TrendingUp className="w-7 h-7 sm:w-8 sm:h-8" />,
       title: "Tangible ROI",
-      desc: "We don't build vanity assets. We engineer high-converting digital engines and placements that drive real revenue.",
+      desc: "We don't sell vanity placements. We track reach, delivery and proof so every campaign is accountable.",
     },
   ];
 
@@ -32,7 +32,7 @@ export default function CoreValuesSection() {
       <div className="mb-10 sm:mb-14 space-y-2.5 sm:space-y-3 text-center max-w-3xl mx-auto">
 
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-base-content tracking-tight">
-          How We Deliver Unmatched Brand Authority
+          How We Make Advertising Accountable
         </h2>
         
         <p className="text-base sm:text-lg text-base-content/80 font-normal leading-relaxed">

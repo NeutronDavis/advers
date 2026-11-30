@@ -15,7 +15,7 @@ import {
   Search,
   Plus,
   LogOut,
-  CreditCard,
+  Settings,
   Building2,
   UserCog,
   Briefcase,
@@ -65,9 +65,9 @@ export default function PortalShell({
 
   const manageNav = [
     { label: "Notifications", href: "/portal/notifications", icon: Bell },
-    { label: "Billing & plan", href: "/portal/billing", icon: CreditCard },
-    { label: "Team & access", href: "/portal/team", icon: UserCog },
     { label: "Wallet & payments", href: "/portal/wallet", icon: Wallet },
+    { label: "Team & access", href: "/portal/team", icon: UserCog },
+    { label: "Account settings", href: "/portal/settings", icon: Settings },
     { label: "Help & support", href: "/portal/support", icon: Headphones },
   ];
 
@@ -95,7 +95,7 @@ export default function PortalShell({
       )}
 
       {/* DESKTOP SIDEBAR (>= md) - Matching Screenshot Obsidian Black */}
-      <aside className="hidden md:flex flex-col w-64 bg-[var(--portal-obsidian)] text-[var(--color-neutral-content)] shrink-0 sticky top-0 h-screen justify-between z-30 p-5 border-r border-[var(--portal-obsidian-3)]">
+      <aside className="hidden md:flex flex-col w-64 bg-[var(--surface-sidebar)] text-[var(--text-primary)] shrink-0 sticky top-0 h-screen justify-between z-30 p-5 border-r border-[var(--border-default)]">
         <div className="space-y-6 overflow-y-auto pr-1">
           {/* Brand Header */}
           <Link href="/portal/dashboard" className="flex items-center gap-3 px-2 py-1 group">
@@ -105,10 +105,10 @@ export default function PortalShell({
               className="h-9 w-auto object-contain group-hover:scale-105 transition-transform drop-shadow-sm"
             />
             <div>
-              <span className="font-extrabold text-base tracking-widest text-[var(--color-neutral-content)] block">
+              <span className="font-extrabold text-base tracking-widest text-[var(--text-primary)] block">
                 ADVERS
               </span>
-              <span className="text-[9px] font-bold text-[var(--portal-obsidian-muted)] tracking-wider block">
+              <span className="text-[9px] font-bold text-[var(--text-secondary)] tracking-wider block">
                 UNLIMITED VISIBILITY
               </span>
             </div>
@@ -116,7 +116,7 @@ export default function PortalShell({
 
           {/* Workspace Nav Section */}
           <div className="space-y-1.5">
-            <div className="text-[10px] font-bold text-[var(--portal-obsidian-muted-3)] uppercase tracking-wider px-3 mb-2">
+            <div className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider px-3 mb-2">
               Workspace
             </div>
             {workspaceNav.map((item) => {
@@ -128,13 +128,13 @@ export default function PortalShell({
                   href={item.href}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all ${
                     active
-                      ? "bg-[var(--portal-obsidian-3)] text-[var(--color-neutral-content)] font-bold shadow-xs"
-                      : "text-[var(--portal-obsidian-muted-2)] hover:bg-[var(--portal-obsidian-2)] hover:text-[var(--color-neutral-content)]"
+                      ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)] font-bold shadow-xs"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      active ? "text-[var(--portal-gold)]" : "text-[var(--portal-obsidian-muted-2)]"
+                      active ? "text-[var(--advers-orange)]" : "text-[var(--text-secondary)]"
                     }`}
                   />
                   <span>{item.label}</span>
@@ -145,7 +145,7 @@ export default function PortalShell({
 
           {/* Manage Nav Section */}
           <div className="space-y-1.5 pt-2">
-            <div className="text-[10px] font-bold text-[var(--portal-obsidian-muted-3)] uppercase tracking-wider px-3 mb-2">
+            <div className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider px-3 mb-2">
               Manage
             </div>
             {manageNav.map((item) => {
@@ -157,13 +157,13 @@ export default function PortalShell({
                   href={item.href}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all ${
                     active
-                      ? "bg-[var(--portal-obsidian-3)] text-[var(--color-neutral-content)] font-bold"
-                      : "text-[var(--portal-obsidian-muted-2)] hover:bg-[var(--portal-obsidian-2)] hover:text-[var(--color-neutral-content)]"
+                      ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)] font-bold"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      active ? "text-[var(--portal-gold)]" : "text-[var(--portal-obsidian-muted-2)]"
+                      active ? "text-[var(--advers-orange)]" : "text-[var(--text-secondary)]"
                     }`}
                   />
                   <span>{item.label}</span>
@@ -175,20 +175,20 @@ export default function PortalShell({
 
         {/* Sidebar Footer */}
         <div className="pt-4 space-y-3">
-          <AccountContextSwitcher user={user} className="text-[var(--portal-obsidian-muted-2)]" />
+          <AccountContextSwitcher user={user} className="text-[var(--text-secondary)]" />
           <form action={logoutAction}>
             <button
               type="submit"
-              className="flex items-center gap-2 px-2 text-[var(--portal-obsidian-muted-2)] hover:text-[var(--color-neutral-content)] text-[11px] font-bold transition-colors"
+              className="flex items-center gap-2 px-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-[11px] font-bold transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign out</span>
             </button>
           </form>
 
-          <div className="flex items-center justify-between px-2 pt-2 text-[var(--portal-obsidian-muted-3)] text-[11px]">
+          <div className="flex items-center justify-between px-2 pt-2 text-[var(--text-secondary)] text-[11px]">
             <span>ADVERS v2.4</span>
-            <ThemeToggle preference={user.themePreference} persist />
+            <ThemeToggle preference={user.themePreference} persist placement="top" />
           </div>
         </div>
       </aside>
@@ -249,7 +249,7 @@ export default function PortalShell({
               className="h-7 w-auto object-contain"
             />
             <div>
-              <span className="font-black text-sm tracking-widest text-[var(--portal-obsidian)] block leading-none">
+              <span className="font-black text-sm tracking-widest text-[var(--text-primary)] block leading-none">
                 ADVERS
               </span>
               <span className="text-[8px] font-bold text-[var(--portal-muted)] tracking-wider block mt-0.5">

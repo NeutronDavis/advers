@@ -5,6 +5,11 @@
   themes: light --default, dark;
 }
 
+/* ------------------------------------------------------------------
+   ADVERS Minimal Light / Dark themes (daisyUI mapping).
+   Brand, product-accent and status tokens stay fixed in both themes;
+   only semantic surface/text/border tokens switch.
+   ------------------------------------------------------------------ */
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
@@ -13,23 +18,23 @@
 
   --color-base-100: #f5f6f8;
   --color-base-200: #ffffff;
-  --color-base-300: #e8e9ed;
-  --color-base-content: #15171b;
-  --color-primary: #e8b64b;
-  --color-primary-content: #101113;
-  --color-secondary: #131b2e;
-  --color-secondary-content: #f8fafc;
-  --color-accent: #9a752b;
-  --color-accent-content: #ffffff;
-  --color-neutral: #101113;
-  --color-neutral-content: #f8fafc;
-  --color-info: #0284c7;
+  --color-base-300: #e6e8ec;
+  --color-base-content: #101113;
+  --color-primary: #f26a3d;
+  --color-primary-content: #ffffff;
+  --color-secondary: #17243a;
+  --color-secondary-content: #ffffff;
+  --color-accent: #efbd4f;
+  --color-accent-content: #101113;
+  --color-neutral: #17243a;
+  --color-neutral-content: #ffffff;
+  --color-info: #3978b8;
   --color-info-content: #ffffff;
-  --color-success: #16845b;
+  --color-success: #438f79;
   --color-success-content: #ffffff;
-  --color-warning: #b45309;
-  --color-warning-content: #ffffff;
-  --color-error: #dc2626;
+  --color-warning: #d69b32;
+  --color-warning-content: #101113;
+  --color-error: #d9534f;
   --color-error-content: #ffffff;
 
   --radius-selector: 0.5rem;
@@ -48,26 +53,26 @@
   prefersdark: false;
   color-scheme: dark;
 
-  --color-base-100: #0b0f19;
-  --color-base-200: #131b2e;
-  --color-base-300: #1e293b;
-  --color-base-content: #f8fafc;
-  --color-primary: #e8b64b;
-  --color-primary-content: #101113;
-  --color-secondary: #1e293b;
-  --color-secondary-content: #f8fafc;
-  --color-accent: #f7d98a;
+  --color-base-100: #0d1420;
+  --color-base-200: #151f2e;
+  --color-base-300: #2b394b;
+  --color-base-content: #f5f7fa;
+  --color-primary: #f26a3d;
+  --color-primary-content: #ffffff;
+  --color-secondary: #1c293a;
+  --color-secondary-content: #f5f7fa;
+  --color-accent: #efbd4f;
   --color-accent-content: #101113;
-  --color-neutral: #131b2e;
-  --color-neutral-content: #f8fafc;
-  --color-info: #38bdf8;
-  --color-info-content: #0b0f19;
-  --color-success: #4ade80;
-  --color-success-content: #0b0f19;
-  --color-warning: #fb923c;
-  --color-warning-content: #0b0f19;
-  --color-error: #f87171;
-  --color-error-content: #0b0f19;
+  --color-neutral: #101a29;
+  --color-neutral-content: #f5f7fa;
+  --color-info: #3978b8;
+  --color-info-content: #f5f7fa;
+  --color-success: #438f79;
+  --color-success-content: #f5f7fa;
+  --color-warning: #d69b32;
+  --color-warning-content: #101113;
+  --color-error: #d9534f;
+  --color-error-content: #f5f7fa;
 
   --radius-selector: 0.5rem;
   --radius-field: 0.5rem;
@@ -81,74 +86,152 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+/* ── ADVERS Brand Tokens (fixed in both themes) ── */
+:root {
+  --advers-navy: #17243a;
+  --advers-orange: #f26a3d;
+  --advers-black: #101113;
+  --advers-grey: #f5f6f8;
+  --advers-white: #ffffff;
+  --advers-gold: #efbd4f;
+
+  /* Product accent colours */
+  --accent-ai: #6651d8;
+  --accent-advertiser: #17243a;
+  --accent-adbooster: #438f79;
+  --accent-country: #efbd4f;
+  --accent-wallet: #285d60;
+  --accent-analytics: #3978b8;
+
+  /* Status colours */
+  --status-success: #438f79;
+  --status-pending: #d69b32;
+  --status-error: #d9534f;
+  --status-info: #3978b8;
+  --status-ai: #6651d8;
+  --status-disabled: #9299a3;
+
+  /* ── Light Mode Semantic Tokens (default) ── */
+  --surface-page: #f5f6f8;
+  --surface-sidebar: #ffffff;
+  --surface-card: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-input: #ffffff;
+  --surface-hover: #f5f6f8;
+  --surface-active-nav: #fde9e2;
+
+  --text-primary: #101113;
+  --text-secondary: #667085;
+  --text-muted: #9299a3;
+
+  --border-default: #e6e8ec;
+
+  --btn-primary-bg: #f26a3d;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-text: #17243a;
+  --btn-secondary-border: #e6e8ec;
+
+  /* Compatibility + interaction tokens */
+  --color-primary-hover: #d95a2f;
+  --color-primary-soft: color-mix(in oklab, var(--advers-orange) 12%, var(--surface-card));
+  --color-success-strong: #438f79;
+}
+
+/* ── Dark Mode Semantic Tokens ── */
+[data-theme="dark"] {
+  --surface-page: #0d1420;
+  --surface-sidebar: #101a29;
+  --surface-card: #151f2e;
+  --surface-raised: #1c293a;
+  --surface-input: #151f2e;
+  --surface-hover: #223247;
+  --surface-active-nav: #3a2a2a;
+
+  --text-primary: #f5f7fa;
+  --text-secondary: #aab4c2;
+  --text-muted: #7f8b9b;
+
+  --border-default: #2b394b;
+
+  --btn-primary-bg: #f26a3d;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: #1c293a;
+  --btn-secondary-text: #f5f7fa;
+  --btn-secondary-border: #2b394b;
+}
+
 /* ------------------------------------------------------------------
-   Canonical ADVERS tokens (ADR-0005): obsidian + gold.
-   The --portal-* names are temporary compatibility aliases so the 1,200+
-   existing usages keep working during the page-by-page migration.
-   Remove the aliases at the end of Phase 4.
+   Portal compatibility aliases.
+   Existing pages use --portal-* names; they now resolve to the shared
+   semantic tokens so every surface follows Light / Dark mode.
    ------------------------------------------------------------------ */
 :root {
-  --color-primary-hover: #d6a53b;
-  --color-primary-soft: #fbf4df;
-  --color-success-strong: #19764b;
+  --portal-bg: var(--surface-page);
+  --portal-surface: var(--surface-card);
+  --portal-surface-muted: var(--surface-hover);
+  --portal-soft: var(--surface-hover);
+  --portal-ink: var(--text-primary);
+  --portal-body: var(--text-secondary);
+  --portal-muted: var(--text-muted);
+  --portal-icon: var(--text-muted);
+  --portal-line: var(--border-default);
+  --portal-line-soft: color-mix(in oklab, var(--border-default) 55%, var(--surface-card));
 
-  --portal-bg: var(--color-base-100);
-  --portal-surface: var(--color-base-200);
-  --portal-surface-muted: var(--color-base-100);
-  --portal-soft: color-mix(in oklab, var(--color-base-100) 65%, var(--color-base-200));
-  --portal-ink: var(--color-base-content);
-  --portal-body: color-mix(in oklab, var(--color-base-content) 78%, var(--color-base-100));
-  --portal-muted: color-mix(in oklab, var(--color-base-content) 58%, var(--color-base-100));
-  --portal-icon: color-mix(in oklab, var(--color-base-content) 45%, var(--color-base-100));
-  --portal-line: var(--color-base-300);
-  --portal-line-soft: color-mix(in oklab, var(--color-base-300) 55%, var(--color-base-200));
+  --portal-obsidian: var(--advers-navy);
+  --portal-obsidian-2: color-mix(in oklab, var(--advers-navy) 88%, var(--advers-white));
+  --portal-obsidian-3: color-mix(in oklab, var(--advers-navy) 72%, var(--advers-white));
+  --portal-obsidian-line: color-mix(in oklab, var(--advers-white) 14%, transparent);
+  --portal-obsidian-muted: color-mix(in oklab, var(--advers-white) 62%, transparent);
+  --portal-obsidian-muted-2: color-mix(in oklab, var(--advers-white) 78%, transparent);
+  --portal-obsidian-muted-3: color-mix(in oklab, var(--advers-white) 45%, transparent);
 
-  --portal-obsidian: var(--color-neutral);
-  --portal-obsidian-2: color-mix(in oklab, var(--color-neutral) 88%, var(--color-base-200));
-  --portal-obsidian-3: color-mix(in oklab, var(--color-neutral) 72%, var(--color-base-200));
-  --portal-obsidian-line: color-mix(in oklab, var(--color-neutral-content) 14%, transparent);
-  --portal-obsidian-muted: color-mix(in oklab, var(--color-neutral-content) 62%, transparent);
-  --portal-obsidian-muted-2: color-mix(in oklab, var(--color-neutral-content) 78%, transparent);
-  --portal-obsidian-muted-3: color-mix(in oklab, var(--color-neutral-content) 45%, transparent);
-
-  --portal-gold: var(--color-primary);
+  --portal-gold: var(--advers-orange);
   --portal-gold-hover: var(--color-primary-hover);
-  --portal-gold-ink: color-mix(in oklab, var(--color-primary) 55%, var(--color-neutral));
-  --portal-gold-ink-strong: color-mix(in oklab, var(--color-primary) 45%, var(--color-neutral));
-  --portal-gold-soft: color-mix(in oklab, var(--color-primary) 14%, var(--color-base-200));
-  --portal-gold-soft-2: color-mix(in oklab, var(--color-primary) 20%, var(--color-base-200));
-  --portal-gold-soft-3: color-mix(in oklab, var(--color-primary) 10%, var(--color-base-200));
-  --portal-gold-soft-4: color-mix(in oklab, var(--color-primary) 6%, var(--color-base-200));
-  --portal-gold-ring: color-mix(in oklab, var(--color-primary) 14%, transparent);
-  --portal-gold-border: color-mix(in oklab, var(--color-primary) 32%, transparent);
+  --portal-gold-ink: var(--advers-orange);
+  --portal-gold-ink-strong: var(--advers-orange);
+  --portal-gold-soft: color-mix(in oklab, var(--advers-orange) 14%, var(--surface-card));
+  --portal-gold-soft-2: color-mix(in oklab, var(--advers-orange) 20%, var(--surface-card));
+  --portal-gold-soft-3: color-mix(in oklab, var(--advers-orange) 10%, var(--surface-card));
+  --portal-gold-soft-4: color-mix(in oklab, var(--advers-orange) 6%, var(--surface-card));
+  --portal-gold-ring: color-mix(in oklab, var(--advers-orange) 14%, transparent);
+  --portal-gold-border: color-mix(in oklab, var(--advers-orange) 32%, transparent);
 
-  --portal-success: var(--color-success);
-  --portal-success-strong: var(--color-success-strong);
-  --portal-success-soft: color-mix(in oklab, var(--color-success) 14%, var(--color-base-200));
-  --portal-warning-soft: color-mix(in oklab, var(--color-warning) 14%, var(--color-base-200));
+  --portal-success: var(--status-success);
+  --portal-success-strong: var(--status-success);
+  --portal-success-soft: color-mix(in oklab, var(--status-success) 14%, var(--surface-card));
+  --portal-warning-soft: color-mix(in oklab, var(--status-pending) 14%, var(--surface-card));
 
-  --portal-avatar-bg: color-mix(in oklab, var(--color-primary) 28%, var(--color-base-200));
-  --portal-avatar-ink: var(--portal-gold-ink-strong);
+  --portal-avatar-bg: color-mix(in oklab, var(--advers-orange) 24%, var(--surface-card));
+  --portal-avatar-ink: var(--advers-orange);
 }
 
 [data-theme="dark"] {
-  --color-success-strong: #4ade80;
+  --color-success-strong: #5fb79c;
 
-  --portal-gold-ink: #f7d98a;
-  --portal-gold-ink-strong: #f7d98a;
-  --portal-gold-soft: color-mix(in oklab, var(--color-primary) 12%, transparent);
-  --portal-gold-soft-2: color-mix(in oklab, var(--color-primary) 16%, transparent);
-  --portal-gold-soft-3: color-mix(in oklab, var(--color-primary) 10%, transparent);
-  --portal-gold-soft-4: color-mix(in oklab, var(--color-primary) 8%, transparent);
-  --portal-gold-ring: color-mix(in oklab, var(--color-primary) 15%, transparent);
-  --portal-gold-border: color-mix(in oklab, var(--color-primary) 25%, transparent);
+  --portal-obsidian: var(--surface-raised);
+  --portal-obsidian-2: var(--surface-hover);
+  --portal-obsidian-3: color-mix(in oklab, var(--surface-card) 70%, var(--surface-hover));
+  --portal-obsidian-line: var(--border-default);
+  --portal-obsidian-muted: var(--text-muted);
+  --portal-obsidian-muted-2: var(--text-secondary);
+  --portal-obsidian-muted-3: var(--text-muted);
 
-  --portal-success-strong: #4ade80;
-  --portal-success-soft: color-mix(in oklab, var(--color-success) 14%, transparent);
-  --portal-warning-soft: color-mix(in oklab, var(--color-warning) 16%, transparent);
+  --portal-gold-ink: #f98b63;
+  --portal-gold-ink-strong: #f98b63;
+  --portal-gold-soft: color-mix(in oklab, var(--advers-orange) 14%, transparent);
+  --portal-gold-soft-2: color-mix(in oklab, var(--advers-orange) 18%, transparent);
+  --portal-gold-soft-3: color-mix(in oklab, var(--advers-orange) 11%, transparent);
+  --portal-gold-soft-4: color-mix(in oklab, var(--advers-orange) 8%, transparent);
+  --portal-gold-ring: color-mix(in oklab, var(--advers-orange) 18%, transparent);
+  --portal-gold-border: color-mix(in oklab, var(--advers-orange) 28%, transparent);
 
-  --portal-avatar-bg: color-mix(in oklab, var(--color-primary) 20%, transparent);
-  --portal-avatar-ink: #f7d98a;
+  --portal-success-strong: #5fb79c;
+  --portal-success-soft: color-mix(in oklab, var(--status-success) 16%, transparent);
+  --portal-warning-soft: color-mix(in oklab, var(--status-pending) 16%, transparent);
+
+  --portal-avatar-bg: color-mix(in oklab, var(--advers-orange) 20%, transparent);
+  --portal-avatar-ink: #f98b63;
 }
 
 html {
@@ -157,8 +240,8 @@ html {
 
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
-  background-color: var(--color-base-100);
-  color: var(--color-base-content);
+  background-color: var(--surface-page);
+  color: var(--text-primary);
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -178,26 +261,26 @@ body {
 
 /* Theme Adaptive Hero Overlay Gradients */
 [data-theme="dark"] .hero-overlay-gradient {
-  background: linear-gradient(to right, #0b0f19, rgba(11, 15, 25, 0.94) 55%, rgba(11, 15, 25, 0.35));
+  background: linear-gradient(to right, #0d1420, rgba(13, 20, 32, 0.94) 55%, rgba(13, 20, 32, 0.35));
 }
 
 [data-theme="light"] .hero-overlay-gradient {
-  background: linear-gradient(to right, #faf8ff, rgba(250, 248, 255, 0.92) 55%, rgba(250, 248, 255, 0.3));
+  background: linear-gradient(to right, #f5f6f8, rgba(245, 246, 248, 0.92) 55%, rgba(245, 246, 248, 0.3));
 }
 
 /* Glass & Card Adaptive Styles */
 [data-theme="dark"] .glass-card {
-  background: rgba(19, 27, 46, 0.75);
+  background: rgba(21, 31, 46, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(43, 57, 75, 0.9);
 }
 
 [data-theme="light"] .glass-card {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(230, 232, 236, 0.9);
 }
 
 [data-theme="dark"] .shadow-3d {
@@ -209,9 +292,9 @@ body {
 
 [data-theme="light"] .shadow-3d {
   box-shadow:
-    0 10px 15px -3px rgba(19, 27, 46, 0.1),
-    0 4px 6px -2px rgba(19, 27, 46, 0.05),
-    0 30px 60px -12px rgba(19, 27, 46, 0.15);
+    0 10px 15px -3px rgba(23, 36, 58, 0.08),
+    0 4px 6px -2px rgba(23, 36, 58, 0.04),
+    0 30px 60px -12px rgba(23, 36, 58, 0.12);
 }
 
 /* Animations */

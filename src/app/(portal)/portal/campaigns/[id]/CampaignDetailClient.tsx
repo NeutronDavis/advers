@@ -254,7 +254,7 @@ export default function CampaignDetailClient({
                 </h2>
                 <p className="text-[11px] text-[var(--portal-muted)]">
                   Media, service, production and delivery costs are shown
-                  separately from your subscription.
+                  separately from your campaign bookings.
                 </p>
               </div>
               {latestQuote && (
@@ -372,7 +372,7 @@ export default function CampaignDetailClient({
                   Campaign payment
                 </h2>
                 <p className="text-[11px] text-[var(--portal-muted)]">
-                  Media and service payments are separate from your subscription.
+                  Media and service payments are separate from your campaign bookings.
                 </p>
               </div>
               {latestInvoice && (

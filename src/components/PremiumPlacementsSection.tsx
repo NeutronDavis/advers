@@ -33,7 +33,7 @@ export default function PremiumPlacementsSection() {
           </h2>
           
           <p className="text-base sm:text-lg text-base-content/80 leading-relaxed font-normal">
-            Digital marketing earns you clicks; real-world outdoor media builds untouchable authority. As part of our omnichannel visibility ecosystem, <strong className="text-base-content font-semibold">Advers</strong> gives your business direct access to Nigeria’s premier network of digital LED billboards.
+            Digital campaigns earn attention; real-world outdoor media builds untouchable authority. As part of the ADVERS multi-channel network, advertisers get direct access to Nigeria’s premier digital LED billboards.
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export default function PremiumPlacementsSection() {
           </div>
           <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-base-100 border border-base-200 shadow-sm text-xs sm:text-sm font-semibold text-base-content">
             <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-            <span>Synchronized Web + LED Campaigns</span>
+            <span>Synchronized Multi-Channel Campaigns</span>
           </div>
           <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-base-100 border border-base-200 shadow-sm text-xs sm:text-sm font-semibold text-base-content">
             <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />

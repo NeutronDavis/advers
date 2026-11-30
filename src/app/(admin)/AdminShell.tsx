@@ -15,7 +15,6 @@ import {
   X,
   LogOut,
   Inbox,
-  CreditCard,
   Briefcase,
   ShieldAlert,
   Megaphone,
@@ -61,11 +60,6 @@ export default function AdminShell({
       href: "/admin/inbox",
       icon: Inbox,
       badge: unreadInboxCount > 0 ? unreadInboxCount : undefined,
-    },
-    {
-      name: "Subscriptions",
-      href: "/admin/subscriptions",
-      icon: CreditCard,
     },
     {
       name: "ADVERS Posts",
@@ -125,7 +119,7 @@ export default function AdminShell({
 
       {/* Sidebar Navigation (Desktop & Mobile Drawer) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-base-200/95 border-r border-base-200 flex flex-col justify-between transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:z-auto lg:h-screen ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[var(--surface-sidebar)] border-r border-[var(--border-default)] flex flex-col justify-between transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:z-auto lg:h-screen ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -225,7 +219,7 @@ export default function AdminShell({
 
           <div className="flex items-center justify-between pt-1">
             <span className="text-[10px] text-base-content/40 font-mono">ADVERS BACKOFFICE</span>
-            <ThemeToggle preference={user.themePreference} persist />
+            <ThemeToggle preference={user.themePreference} persist placement="top" />
           </div>
         </div>
       </aside>

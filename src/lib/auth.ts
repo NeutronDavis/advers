@@ -79,7 +79,7 @@ export async function requireContext(
   }
 
   if (context === "USER" && !session.clientId) {
-    redirect("/portal/billing");
+    redirect("/portal/dashboard");
   }
 
   return session;
@@ -90,16 +90,16 @@ export async function requireBooster(): Promise<AuthSessionUser> {
 }
 
 export function landingPathForRole(
-  role: AuthSessionUser["role"],
-  profileComplete = true
+  role: AuthSessionUser["role"]
 ): string {
   if (role === "ADMIN" || role === "STAFF") return "/admin";
-  return profileComplete ? "/portal/dashboard" : "/portal/welcome";
+  return "/portal/dashboard";
 }
 
 /**
- * Client landing path is plan-aware: a client without an active subscription
- * is sent to billing before onboarding or the dashboard.
+ * Client landing path. ADVERS has no subscription tiers, so clients always
+ * land on the dashboard. Users without a client account but with a Booster
+ * profile are routed to the Booster experience.
  */
 export async function landingPathForAuthenticatedUser(user: {
   id: string;
@@ -114,18 +114,8 @@ export async function landingPathForAuthenticatedUser(user: {
       where: { userId: user.id },
       select: { id: true },
     });
-    return boosterProfile ? "/booster" : "/portal/billing";
+    return boosterProfile ? "/booster" : "/portal/dashboard";
   }
 
-  const subscription = await prisma.subscription.findFirst({
-    where: {
-      clientId: user.clientId,
-      status: { in: ["ACTIVE", "RENEWAL_DUE", "GRACE_PERIOD"] },
-    },
-    orderBy: { createdAt: "desc" },
-    select: { id: true },
-  });
-
-  if (!subscription) return "/portal/billing";
-  return user.profileCompleteAt ? "/portal/dashboard" : "/portal/welcome";
+  return "/portal/dashboard";
 }

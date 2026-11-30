@@ -182,7 +182,6 @@ export interface AdminKPICardsData {
   activeProjects: { total: number; waitingOnClientCount: number };
   revenueThisMonth: { amount: number; changeVsLastMonthPercent: number };
   outstandingInvoices: { amount: number; overdueCount: number };
-  renewalsDue30d: number;
   billboardOccupancyPercent: string;
 }
 
@@ -193,14 +192,13 @@ export interface AdminDashboardChartsData {
     digital: number;
     ecosystem: number;
     billboard: number;
-    subscription: number;
   }[];
   conversionFunnel: { step: string; count: number; conversionRate: number }[];
 }
 
 export interface NeedsAttentionItem {
   id: string;
-  category: "INBOX" | "PROJECT" | "INVOICE" | "QUOTE" | "ONBOARDING";
+  category: "INBOX" | "PROJECT" | "INVOICE" | "QUOTE";
   title: string;
   subtitle: string;
   link: string;

@@ -32,7 +32,7 @@ export async function retryProviderEventAction(
   if (!stored) return { success: false, error: "Provider event not found." };
 
   try {
-    const provider = getPaymentProvider(stored.provider);
+    const provider = getPaymentProvider();
     const event = provider.parseWebhook(stored.payloadJson);
     const result = await processProviderEvent(event);
     await prisma.providerEvent.update({

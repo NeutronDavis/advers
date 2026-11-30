@@ -1,25 +1,17 @@
-import { paymentProviderName } from "@/lib/wallet";
 import { mockProvider } from "./mock-provider";
-import { yellowCardProvider } from "./yellowcard-provider";
 import type { PaymentProvider } from "./types";
 
 export type { PaymentProvider } from "./types";
 
-export function getPaymentProvider(name = paymentProviderName()): PaymentProvider {
-  const normalized = name.toLowerCase();
-  if (normalized === "mock") return mockProvider;
-  if (normalized === "yellowcard" || normalized === "yellow-card") {
-    if (!process.env.YELLOWCARD_API_KEY) {
-      throw new Error(
-        "PAYMENT_PROVIDER is yellowcard but YELLOWCARD_API_KEY is missing."
-      );
-    }
-    return yellowCardProvider;
-  }
-  throw new Error(`Unsupported payment provider: ${name}`);
+/**
+ * Payment gateway not yet decided — using the mock provider.
+ * Replace this function when a gateway is selected.
+ */
+export function getPaymentProvider(): PaymentProvider {
+  return mockProvider;
 }
 
-export { mockProvider, yellowCardProvider };
+export { mockProvider };
 export { signMockWebhook } from "./mock-provider";
 export type {
   NormalizedProviderEvent,

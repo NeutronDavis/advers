@@ -34,7 +34,7 @@ export default function Hero() {
 
           {/* Crisp, Direct Subtext */}
           <p className="hero-animate-sub text-base sm:text-lg lg:text-xl text-base-content/80 max-w-xl leading-relaxed font-normal">
-            Advers builds your brand identity, launches your high-speed web presence, and puts your business on prime digital billboards across Nigeria.
+            Advers connects your brand to billboards, radio, TV, press, podcasts, creators and community promoters across Nigeria — all from one advertising platform.
           </p>
 
           {/* Clean Action CTAs */}
@@ -43,15 +43,15 @@ export default function Hero() {
               href="/visibility-journey"
               className="btn btn-primary text-primary-content text-base sm:text-lg rounded-xl font-bold shadow-3d hover:shadow-2xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 px-7 py-3.5 h-auto border-none"
             >
-              Claim Visibility Package
+              Explore Advertising Channels
               <ArrowRight className="w-5 h-5" />
             </Link>
 
             <a
-              href="#packages"
+              href="#channels"
               className="btn btn-outline border-base-content/25 hover:bg-base-content/10 text-base-content text-base sm:text-lg rounded-xl font-bold flex items-center justify-center gap-1.5 px-6 py-3.5 h-auto transition-all backdrop-blur-md"
             >
-              Explore Packages
+              View Channels
               <ChevronRight className="w-5 h-5 opacity-60" />
             </a>
           </div>

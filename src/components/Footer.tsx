@@ -20,7 +20,7 @@ export default function Footer() {
           </Link>
 
           <p className="text-base-content/80 text-sm leading-relaxed max-w-xs font-normal">
-            The full-service brand visibility and marketing partner for growing businesses across Nigeria.
+            Nigeria&apos;s multi-channel advertising platform for outdoor, broadcast, print and digital campaigns.
           </p>
 
           <div className="text-xs text-base-content/50 pt-1">
@@ -48,7 +48,7 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/visibility-journey" className="text-primary font-semibold hover:underline">
-                Digital Packages
+                Advertising Channels
               </Link>
             </li>
           </ul>

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Building2,
@@ -12,7 +11,6 @@ import {
   Star,
   AlertCircle,
   X,
-  Layers,
 } from "lucide-react";
 import {
   createBusinessProfileAction,
@@ -40,21 +38,11 @@ const EMPTY_FORM = {
 
 export default function BusinessProfilesClient({
   profiles,
-  planName,
-  hasPlan,
   used,
-  limit,
-  canCreate,
-  createBlockedReason,
   isOwner,
 }: {
   profiles: BusinessProfileView[];
-  planName: string;
-  hasPlan: boolean;
   used: number;
-  limit: number;
-  canCreate: boolean;
-  createBlockedReason: string | null;
   isOwner: boolean;
 }) {
   const router = useRouter();
@@ -133,8 +121,6 @@ export default function BusinessProfilesClient({
     });
   };
 
-  const percent = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
-
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -154,9 +140,9 @@ export default function BusinessProfilesClient({
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <span className="badge badge-lg bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-muted)] font-bold">
-            {used} / {limit > 0 ? limit : "—"} profiles
+            {used} {used === 1 ? "profile" : "profiles"}
           </span>
-          {canCreate && isOwner && (
+          {isOwner && (
             <button
               type="button"
               onClick={openCreate}
@@ -168,35 +154,6 @@ export default function BusinessProfilesClient({
           )}
         </div>
       </div>
-
-      {!hasPlan && (
-        <div className="alert bg-[var(--portal-gold-soft)] border-[var(--portal-gold-border)] text-[var(--portal-body)] rounded-2xl text-xs">
-          <AlertCircle className="w-4 h-4 text-[var(--portal-gold-ink)]" />
-          <span>
-            You do not have an active plan. Choose a plan to create business
-            profiles.
-          </span>
-          <Link
-            href="/portal/billing"
-            className="btn btn-xs bg-[var(--portal-obsidian)] text-[var(--color-neutral-content)] border-none rounded-lg font-bold ml-auto"
-          >
-            Choose plan
-          </Link>
-        </div>
-      )}
-
-      {hasPlan && !canCreate && createBlockedReason && (
-        <div className="alert bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-body)] rounded-2xl text-xs">
-          <AlertCircle className="w-4 h-4 text-[var(--portal-gold-ink)]" />
-          <span>{createBlockedReason}</span>
-          <Link
-            href="/portal/billing"
-            className="btn btn-xs bg-[var(--portal-gold)] text-[var(--portal-obsidian)] border-none rounded-lg font-bold ml-auto"
-          >
-            Upgrade
-          </Link>
-        </div>
-      )}
 
       {error && (
         <div className="alert alert-error text-xs rounded-2xl">
@@ -214,25 +171,6 @@ export default function BusinessProfilesClient({
           </span>
         </div>
       )}
-
-      {/* Usage */}
-      <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-2xl p-4 shadow-xs space-y-2">
-        <div className="flex items-center justify-between text-[11px] font-bold">
-          <span className="text-[var(--portal-body)] flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5" />
-            {planName} profile usage
-          </span>
-          <span className="text-[var(--portal-muted)]">
-            {used} of {limit > 0 ? limit : "—"}
-          </span>
-        </div>
-        <div className="w-full h-2 rounded-full bg-[var(--portal-line-soft)] overflow-hidden">
-          <div
-            className="h-full rounded-full bg-[var(--portal-gold)]"
-            style={{ width: `${limit > 0 ? Math.max(percent, 3) : 0}%` }}
-          />
-        </div>
-      </div>
 
       {/* Create / edit form */}
       {showForm && (
@@ -369,7 +307,7 @@ export default function BusinessProfilesClient({
             Add your first business profile so you can start creating campaigns
             and managing branches.
           </p>
-          {canCreate && isOwner && (
+          {isOwner && (
             <button
               type="button"
               onClick={openCreate}

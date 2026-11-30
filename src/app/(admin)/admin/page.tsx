@@ -18,8 +18,6 @@ import {
   Briefcase,
   Wallet,
   Receipt,
-  CalendarClock,
-  CreditCard,
 } from "lucide-react";
 import { requireStaff } from "@/lib/auth";
 import {
@@ -185,15 +183,6 @@ async function KpiSection({
         }
       />
       <KpiCard
-        title="Renewals due in 30d"
-        value={formatNumber(kpis.renewalsDue30d)}
-        change="Next 30 days"
-        subtext="Upcoming subscription renewals"
-        icon={<CalendarClock className="w-4 h-4" />}
-        href="/admin/users"
-        tone={kpis.renewalsDue30d > 0 ? "warning" : "muted"}
-      />
-      <KpiCard
         title="Billboard occupancy"
         value={kpis.billboardOccupancyPercent}
         change="Module coming soon"
@@ -244,7 +233,7 @@ async function AttentionSection() {
             Nothing needs attention right now
           </p>
           <p className="text-xs text-base-content/60">
-            Inbox, projects, invoices and onboarding are all within SLA.
+            Inbox, campaigns and invoices are all within SLA.
           </p>
         </div>
       ) : (
@@ -392,8 +381,7 @@ export default async function AdminOperationsCockpitPage({
             Media Flight Operations
           </h1>
           <p className="text-xs sm:text-sm text-base-content/70 mt-0.5">
-            Live view of subscriptions, campaign moderation, inbox SLAs and
-            revenue health.
+            Live view of campaigns, moderation, inbox SLAs and revenue health.
           </p>
         </div>
 
@@ -484,15 +472,15 @@ export default async function AdminOperationsCockpitPage({
           </div>
         </Link>
         <Link
-          href="/admin/subscriptions"
+          href="/admin/finance"
           className="card bg-base-100 border border-base-200 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
         >
           <div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
-            <CreditCard className="w-5 h-5" />
+            <Wallet className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs font-bold text-base-content">Subscriptions</div>
-            <div className="text-[11px] text-base-content/60">Plans, renewals and entitlements</div>
+            <div className="text-xs font-bold text-base-content">Finance &amp; escrow</div>
+            <div className="text-[11px] text-base-content/60">Campaign revenue, payouts and settlements</div>
           </div>
         </Link>
       </div>

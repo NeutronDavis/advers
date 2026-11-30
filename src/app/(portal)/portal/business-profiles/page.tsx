@@ -1,11 +1,6 @@
 import React from "react";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import {
-  canCreateBusinessProfile,
-  getEntitlements,
-  getUsage,
-} from "@/lib/entitlements";
 import BusinessProfilesClient, {
   type BusinessProfileView,
 } from "./BusinessProfilesClient";
@@ -27,19 +22,12 @@ function parseBranches(value: string | null): string[] {
 export default async function BusinessProfilesPage() {
   const session = await requireUser();
 
-  const [profiles, entitlements, usage, createCheck] = await Promise.all([
-    session.clientId
-      ? prisma.businessProfile.findMany({
-          where: { clientId: session.clientId },
-          orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }],
-        })
-      : Promise.resolve([]),
-    getEntitlements(session.clientId),
-    session.clientId
-      ? getUsage(session.clientId)
-      : Promise.resolve({ businessProfiles: 0, activeWorkspaces: 0, teamMembers: 0 }),
-    canCreateBusinessProfile(session.clientId),
-  ]);
+  const profiles = session.clientId
+    ? await prisma.businessProfile.findMany({
+        where: { clientId: session.clientId },
+        orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }],
+      })
+    : [];
 
   const profileViews: BusinessProfileView[] = profiles.map((profile) => ({
     id: profile.id,
@@ -54,12 +42,7 @@ export default async function BusinessProfilesPage() {
   return (
     <BusinessProfilesClient
       profiles={profileViews}
-      planName={entitlements.planName}
-      hasPlan={entitlements.hasPlan}
-      used={usage.businessProfiles}
-      limit={entitlements.profileLimit}
-      canCreate={createCheck.allowed}
-      createBlockedReason={createCheck.reason || null}
+      used={profileViews.length}
       isOwner={session.orgRole === "OWNER" || session.role === "ADMIN"}
     />
   );

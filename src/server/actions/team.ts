@@ -5,7 +5,6 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
-import { canInviteTeamMember } from "@/lib/entitlements";
 
 const InviteSchema = z.object({
   email: z.string().email("Enter a valid email address."),
@@ -38,11 +37,6 @@ export async function inviteTeamMemberAction(input: {
   const parsed = InviteSchema.safeParse(input);
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0].message };
-  }
-
-  const check = await canInviteTeamMember(session.clientId);
-  if (!check.allowed) {
-    return { success: false, error: check.reason || "Team seat limit reached." };
   }
 
   const email = parsed.data.email.toLowerCase().trim();

@@ -1,7 +1,6 @@
 import { PrismaClient, ChannelType, CampaignStatus } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { createHash } from "crypto";
-import { PLAN_DEFINITIONS } from "../src/lib/plans";
 
 const prisma = new PrismaClient();
 
@@ -62,7 +61,7 @@ async function main() {
       name: "Chika Okafor Studio",
       industry: "Creative Services",
       address: "Yaba, Lagos",
-      notes: "New account created for the onboarding flow. No active plan yet.",
+      notes: "New advertiser account created at signup.",
       createdAt: daysAgo(1),
     },
   });
@@ -1163,7 +1162,7 @@ async function main() {
     create: {
       key: "get-visible",
       name: "Get Visible",
-      tagline: "Core Digital Engine for Scaling SMEs",
+      tagline: "Core Digital Engine for Growing Brands",
       priceMin: 250000,
       priceMax: 450000,
       inclusionsJson: JSON.stringify([
@@ -1195,110 +1194,6 @@ async function main() {
         "Traffic Impression Reports",
         "Dedicated Account Growth Lead",
       ]),
-    },
-  });
-
-  // 9a. Marketing Access Plans & subscriptions
-  console.log("💳 Seeding marketing access plans and subscriptions...");
-  const planFeatures = (key: string) =>
-    JSON.stringify(PLAN_DEFINITIONS.find((plan) => plan.key === key)?.features ?? []);
-
-  const planStarter = await prisma.plan.upsert({
-    where: { key: "STARTER" },
-    update: {},
-    create: {
-      key: "STARTER",
-      name: "Starter Access",
-      tagline: "Your entry into professional marketing.",
-      monthlyPrice: 1999,
-      annualPrice: 19990,
-      profileLimit: 1,
-      workspaceLimit: 1,
-      teamSeatLimit: 0,
-      featuresJson: planFeatures("STARTER"),
-      active: true,
-    },
-  });
-
-  const planGrowth = await prisma.plan.upsert({
-    where: { key: "GROWTH" },
-    update: {},
-    create: {
-      key: "GROWTH",
-      name: "Growth Access",
-      tagline: "More campaigns, more control, more insight.",
-      monthlyPrice: 4999,
-      annualPrice: 49990,
-      profileLimit: 3,
-      workspaceLimit: 5,
-      teamSeatLimit: 0,
-      featuresJson: planFeatures("GROWTH"),
-      active: true,
-    },
-  });
-
-  const planBusinessPro = await prisma.plan.upsert({
-    where: { key: "BUSINESS_PRO" },
-    update: {},
-    create: {
-      key: "BUSINESS_PRO",
-      name: "Business Pro Access",
-      tagline: "Built for established businesses and multi-location teams.",
-      monthlyPrice: 9999,
-      annualPrice: 99990,
-      profileLimit: 10,
-      workspaceLimit: 15,
-      teamSeatLimit: 3,
-      featuresJson: planFeatures("BUSINESS_PRO"),
-      active: true,
-    },
-  });
-
-  await prisma.subscription.upsert({
-    where: { id: "sub-adebayo-01" },
-    update: {},
-    create: {
-      id: "sub-adebayo-01",
-      clientId: clientAdebayo.id,
-      planId: planBusinessPro.id,
-      billingPeriod: "ANNUAL",
-      status: "ACTIVE",
-      price: 99990,
-      startDate: daysAgo(30),
-      renewalDate: daysAhead(335),
-      paymentReference: "SUB-PAY-2026-001",
-    },
-  });
-
-  await prisma.subscription.upsert({
-    where: { id: "sub-zinox-01" },
-    update: {},
-    create: {
-      id: "sub-zinox-01",
-      clientId: clientZinox.id,
-      planId: planGrowth.id,
-      billingPeriod: "MONTHLY",
-      status: "ACTIVE",
-      price: 4999,
-      startDate: daysAgo(20),
-      renewalDate: daysAhead(10),
-      paymentReference: "SUB-PAY-2026-002",
-    },
-  });
-
-  await prisma.subscription.upsert({
-    where: { id: "sub-green-01" },
-    update: {},
-    create: {
-      id: "sub-green-01",
-      clientId: clientGreenEnergy.id,
-      planId: planStarter.id,
-      billingPeriod: "MONTHLY",
-      status: "ACTIVE",
-      price: 1999,
-      startDate: daysAgo(12),
-      renewalDate: daysAhead(18),
-      paymentReference: "SUB-PAY-2026-003",
     },
   });
 
@@ -1401,7 +1296,7 @@ async function main() {
       startDate: daysAhead(2),
       endDate: daysAhead(16),
       productService: "Festive retail bundles",
-      targetAudience: "Shoppers and SME owners in Lagos and Port Harcourt",
+      targetAudience: "Shoppers and business owners in Lagos and Port Harcourt",
       contactName: "Olumide Adebayo",
       contactEmail: "client@advers.ng",
       contactPhone: "+234 803 123 4567",

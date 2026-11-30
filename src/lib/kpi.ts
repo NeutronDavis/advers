@@ -18,7 +18,6 @@ export async function getAdminKPICards(
   const now = new Date();
   const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
   const twentyFourHoursAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-  const thirtyDaysAhead = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
 
   const startOfCurrentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   const startOfLastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -46,7 +45,6 @@ export async function getAdminKPICards(
     paymentsLastMonth,
     outstandingInvoices,
     overdueInvoiceCount,
-    renewalsDue,
   ] = await Promise.all([
     prisma.user.count(),
     prisma.user.count({ where: { createdAt: { gte: sevenDaysAgo } } }),
@@ -88,12 +86,6 @@ export async function getAdminKPICards(
       where: { status: { in: ["PENDING", "OVERDUE"] } },
     }),
     prisma.invoice.count({ where: { status: "OVERDUE" } }),
-    prisma.subscription.count({
-      where: {
-        status: { in: ["ACTIVE", "RENEWAL_DUE", "GRACE_PERIOD"] },
-        renewalDate: { gte: now, lte: thirtyDaysAhead },
-      },
-    }),
   ]);
 
   const currentRev = paymentsThisMonth._sum.amount || 0;
@@ -126,7 +118,6 @@ export async function getAdminKPICards(
       amount: outstandingInvoices._sum.amount || 0,
       overdueCount: overdueInvoiceCount,
     },
-    renewalsDue30d: renewalsDue,
     billboardOccupancyPercent: "N/A",
   };
 }
@@ -174,7 +165,7 @@ export async function getAdminDashboardCharts(
 
   const revenueMonthlyMap: Record<
     string,
-    { digital: number; ecosystem: number; billboard: number; subscription: number }
+    { digital: number; ecosystem: number; billboard: number }
   > = {};
 
   for (let index = 0; index < 6; index++) {
@@ -187,7 +178,6 @@ export async function getAdminDashboardCharts(
       digital: 0,
       ecosystem: 0,
       billboard: 0,
-      subscription: 0,
     };
   }
 
@@ -202,12 +192,9 @@ export async function getAdminDashboardCharts(
         digital: 0,
         ecosystem: 0,
         billboard: 0,
-        subscription: 0,
       };
     }
-    if (invoice.serviceType === "SUBSCRIPTION") {
-      revenueMonthlyMap[key].subscription += invoice.amount;
-    } else if (invoice.serviceType === "ECOSYSTEM") {
+    if (invoice.serviceType === "ECOSYSTEM") {
       revenueMonthlyMap[key].ecosystem += invoice.amount;
     } else if (invoice.serviceType === "BILLBOARD") {
       revenueMonthlyMap[key].billboard += invoice.amount;
@@ -265,14 +252,12 @@ export async function getNeedsAttentionItems(): Promise<NeedsAttentionItem[]> {
   const twentyFourHoursAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
   const fiveDaysAgo = new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000);
   const threeDaysAgo = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000);
-  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
   const [
     inboxOverdue,
     projectsWaiting,
     overdueInvoices,
     unopenedQuotes,
-    stuckOnboarding,
   ] = await Promise.all([
     prisma.feedback.findMany({
       where: { status: "NEW", createdAt: { lte: twentyFourHoursAgo } },
@@ -291,11 +276,6 @@ export async function getNeedsAttentionItems(): Promise<NeedsAttentionItem[]> {
     }),
     prisma.quote.findMany({
       where: { status: "SENT", openedAt: null, createdAt: { lte: threeDaysAgo } },
-      take: 5,
-    }),
-    prisma.engagement.findMany({
-      where: { onboardingProgress: { lt: 50 }, createdAt: { lte: sevenDaysAgo } },
-      include: { client: true },
       take: 5,
     }),
   ]);
@@ -347,18 +327,6 @@ export async function getNeedsAttentionItems(): Promise<NeedsAttentionItem[]> {
       link: `/admin/users`,
       severity: "medium",
       timeText: "Unopened > 3 days",
-    });
-  });
-
-  stuckOnboarding.forEach((item) => {
-    items.push({
-      id: `att-onboard-${item.id}`,
-      category: "ONBOARDING",
-      title: `Stuck onboarding (<50%): ${item.client?.name || "Client"}`,
-      subtitle: `Progress: ${item.onboardingProgress}% — started over 7 days ago`,
-      link: `/admin/users?clientId=${item.clientId}`,
-      severity: "medium",
-      timeText: "Stuck < 50%",
     });
   });
 

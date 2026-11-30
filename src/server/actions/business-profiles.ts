@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
-import { canCreateBusinessProfile } from "@/lib/entitlements";
 
 const BusinessProfileSchema = z.object({
   name: z.string().min(2, "Business or branch name is required."),
@@ -50,11 +49,6 @@ export async function createBusinessProfileAction(input: {
   const parsed = BusinessProfileSchema.safeParse(input);
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0].message };
-  }
-
-  const check = await canCreateBusinessProfile(session.clientId);
-  if (!check.allowed) {
-    return { success: false, error: check.reason || "Profile limit reached." };
   }
 
   const existingCount = await prisma.businessProfile.count({

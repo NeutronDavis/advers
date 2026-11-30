@@ -23,7 +23,7 @@ export default function VisionAndFeaturesSection() {
                 Making Ambitious Brands Impossible to Overlook
               </h3>
               <p className="text-[var(--color-neutral-content)]/85 text-sm sm:text-base max-w-lg font-normal leading-relaxed">
-                Empowering Nigerian businesses with the complete visibility engine they need to establish market authority — from brand identity and high-speed web presence to prime digital billboard reach.
+                Empowering Nigerian advertisers with one accountable platform — from verified outdoor and broadcast placements to creator and community campaigns.
               </p>
             </div>
           </div>
@@ -38,7 +38,7 @@ export default function VisionAndFeaturesSection() {
               Rapid Speed to Market
             </h3>
             <p className="text-base-content/75 text-xs sm:text-sm leading-relaxed">
-              From creative discovery to live high-speed website and active digital billboard broadcasts in 10 to 14 days. Zero freelance lag or finger-pointing.
+              From channel discovery to live billboard and broadcast campaigns in days, with clear status at every step and no broker run-around.
             </p>
           </div>
 
@@ -49,7 +49,7 @@ export default function VisionAndFeaturesSection() {
               Measurable Commercial ROI
             </h3>
             <p className="text-[var(--color-neutral-content)]/85 text-xs sm:text-sm leading-relaxed">
-              We connect local Google search intent, conversion web funnels, and real-world high-traffic billboard impressions into predictable customer acquisition.
+              We connect channel reach, delivery evidence and campaign reporting into one clear view of advertising performance.
             </p>
           </div>
         </div>

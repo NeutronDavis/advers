@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
-import { canCreateBusinessProfile } from "@/lib/entitlements";
 import { ProfileWelcomeSchema } from "@/lib/validations/onboarding";
 
 export type WelcomeState = { error?: string } | undefined;
@@ -44,17 +43,6 @@ export async function completeWelcomeProfileAction(
   const primaryProfile = await prisma.businessProfile.findFirst({
     where: { clientId, isPrimary: true },
   });
-
-  if (!primaryProfile) {
-    const check = await canCreateBusinessProfile(clientId);
-    if (!check.allowed) {
-      return {
-        error:
-          check.reason ||
-          "Choose a subscription plan before creating your business profile.",
-      };
-    }
-  }
 
   await prisma.$transaction(async (tx) => {
     await tx.client.update({

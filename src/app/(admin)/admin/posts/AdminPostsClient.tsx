@@ -332,7 +332,7 @@ export default function AdminPostsClient({
                   targetAudience: event.target.value,
                 }))
               }
-              placeholder="e.g. Lagos SMEs interested in retail"
+              placeholder="e.g. Lagos business owners, 25–45, urban"
               className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
             />
           </div>

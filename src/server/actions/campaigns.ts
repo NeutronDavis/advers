@@ -5,7 +5,6 @@ import { z } from "zod";
 import { CampaignStatus, ChannelType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
-import { canCreateCampaignWorkspace } from "@/lib/entitlements";
 import { canTransitionCampaign } from "@/lib/campaign-status";
 import { mapCampaignRecord } from "@/server/data/campaigns";
 import { getChannelSpecFields } from "@/server/data/channel-specs";
@@ -177,7 +176,7 @@ export async function createCampaignAction(
   if (!session.clientId) {
     return {
       success: false,
-      error: "Complete your account setup and choose a plan before creating a campaign.",
+      error: "Complete your account setup before creating a campaign.",
     };
   }
 
@@ -196,14 +195,6 @@ export async function createCampaignAction(
   const parsed = CreateCampaignSchema.safeParse(input);
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0].message };
-  }
-
-  const workspaceCheck = await canCreateCampaignWorkspace(session.clientId);
-  if (!workspaceCheck.allowed) {
-    return {
-      success: false,
-      error: workspaceCheck.reason || "Campaign workspace limit reached.",
-    };
   }
 
   const channelType = resolveChannel(parsed.data.channel);
@@ -379,7 +370,7 @@ export async function saveCampaignDraftAction(
   if (!session.clientId) {
     return {
       success: false,
-      error: "Complete your account setup and choose a plan before saving a draft.",
+      error: "Complete your account setup before saving a draft.",
     };
   }
 
@@ -395,14 +386,6 @@ export async function saveCampaignDraftAction(
   const parsed = SaveDraftSchema.safeParse(input);
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0].message };
-  }
-
-  const workspaceCheck = await canCreateCampaignWorkspace(session.clientId);
-  if (!workspaceCheck.allowed) {
-    return {
-      success: false,
-      error: workspaceCheck.reason || "Campaign workspace limit reached.",
-    };
   }
 
   const channelType = parsed.data.channel

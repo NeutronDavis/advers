@@ -24,3 +24,11 @@ Remaining production blockers
 7. Staging rehearsal with production-shaped data.
 8. Manual accessibility/contrast and load/performance testing.
 9. ESLint configuration (current gate is typecheck + tests + build).
+
+
+## update
+- in the landing page, take out everything about SME including the billing we are not doing it any more 
+- go through this the application and take out everythig concerning SME and 
+
+- the payment gateway for this project is not decide yet, so take out YellowCard script, if ther is a button that makes peaople to pay for a service keep the button till we deside the right paymenmt gateway to be used
+- read the  `ADVERS_Minimal_Light_Dark_Mode_Technical_Specification.docx` and give me a plan for the implimentation

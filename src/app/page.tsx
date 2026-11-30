@@ -7,8 +7,8 @@ import SectionAnimator from "@/components/SectionAnimator";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import StatsSection from "@/components/StatsSection";
-import ModernStandardSection from "@/components/ModernStandardSection";
-import PackagesSection from "@/components/PackagesSection";
+import WhyAdversSection from "@/components/WhyAdversSection";
+import ChannelShowcaseSection from "@/components/ChannelShowcaseSection";
 import PremiumPlacementsSection from "@/components/PremiumPlacementsSection";
 import VisionAndFeaturesSection from "@/components/VisionAndFeaturesSection";
 import CoreValuesSection from "@/components/CoreValuesSection";
@@ -34,11 +34,11 @@ export default function HomePage() {
         </SectionAnimator> */}
 
         <SectionAnimator>
-          <ModernStandardSection />
+          <WhyAdversSection />
         </SectionAnimator>
 
         <SectionAnimator>
-          <PackagesSection />
+          <ChannelShowcaseSection />
         </SectionAnimator>
 
         <SectionAnimator>

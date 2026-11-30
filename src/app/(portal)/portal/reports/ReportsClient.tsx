@@ -2,10 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
-  ArrowRight,
-  BarChart3,
   Building2,
   CheckCircle2,
   Clock,
@@ -16,8 +13,6 @@ import {
 import { formatNaira } from "@/lib/format";
 
 export default function ReportsClient({
-  consolidated,
-  planName,
   profiles,
   selectedProfileId,
   totals,
@@ -25,8 +20,6 @@ export default function ReportsClient({
   channels,
   profileBreakdown,
 }: {
-  consolidated: boolean;
-  planName: string;
   profiles: { id: string; name: string; isPrimary: boolean }[];
   selectedProfileId: string;
   totals: {
@@ -90,7 +83,7 @@ export default function ReportsClient({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[var(--portal-line)]">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-[var(--portal-gold-ink-strong)]">
-            Business Pro reporting
+            Campaign analytics
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--portal-ink)] tracking-tight">
             Campaign Reports
@@ -102,9 +95,6 @@ export default function ReportsClient({
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="badge badge-lg bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-muted)] font-bold">
-            {planName}
-          </span>
           <select
             value={selectedProfileId}
             onChange={(event) =>
@@ -114,10 +104,9 @@ export default function ReportsClient({
                   : `/portal/reports?profile=${event.target.value}`
               )
             }
-            disabled={!consolidated}
-            className="select select-bordered select-sm text-xs rounded-xl bg-[var(--portal-surface)] border-[var(--portal-line)] disabled:opacity-70"
+            className="select select-bordered select-sm text-xs rounded-xl bg-[var(--portal-surface)] border-[var(--portal-line)]"
           >
-            {consolidated && <option value="ALL">All profiles</option>}
+            <option value="ALL">All profiles</option>
             {profiles.map((profile) => (
               <option key={profile.id} value={profile.id}>
                 {profile.name}
@@ -127,23 +116,6 @@ export default function ReportsClient({
           </select>
         </div>
       </div>
-
-      {!consolidated && (
-        <div className="alert bg-[var(--portal-gold-soft)] border-[var(--portal-gold-border)] text-[var(--portal-body)] rounded-2xl text-xs">
-          <BarChart3 className="w-4 h-4 text-[var(--portal-gold-ink)]" />
-          <span>
-            Consolidated multi-location reporting is a Business Pro feature.
-            You are viewing your primary business profile.
-          </span>
-          <Link
-            href="/portal/billing"
-            className="btn btn-xs bg-[var(--portal-gold)] text-[var(--portal-obsidian)] border-none rounded-lg font-bold ml-auto gap-1"
-          >
-            Upgrade
-            <ArrowRight className="w-3 h-3" />
-          </Link>
-        </div>
-      )}
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         {kpis.map((kpi) => (

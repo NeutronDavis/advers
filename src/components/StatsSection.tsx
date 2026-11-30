@@ -84,10 +84,10 @@ export default function StatsSection() {
   }, []);
 
   const stats = [
-    { target: 50, suffix: "+", label: "Billboard Locations" },
+    { target: 8, suffix: "", label: "Advertising Channels" },
+    { target: 50, suffix: "+", label: "DOOH & OOH Locations" },
     { target: 120, suffix: "+", label: "Campaigns Launched" },
-    { target: 85, suffix: "+", label: "Happy Advertisers" },
-    { target: 25, suffix: "+", label: "Screen Partners" },
+    { target: 25, suffix: "+", label: "Verified Media Partners" },
   ];
 
   return (

@@ -607,7 +607,7 @@ export default function CampaignCreateModal() {
                     type="text"
                     value={form.targetAudience}
                     onChange={(event) => update("targetAudience", event.target.value)}
-                    placeholder="e.g. Homeowners and SMEs in Lagos"
+                    placeholder="e.g. Urban homeowners and business owners in Lagos"
                     className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
                   />
                 </div>

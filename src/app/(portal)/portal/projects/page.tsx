@@ -47,8 +47,8 @@ export default async function ClientProjectsPage() {
       })}`,
       metrics: eng.waitingOnClient
         ? "Action Required: Waiting on Client Upload"
-        : `${eng.onboardingProgress}% Onboarding Milestone Completed`,
-      link: `/portal/onboarding/${eng.id}`,
+        : `${eng.onboardingProgress}% Delivery Milestone Completed`,
+      link: `/portal/campaigns`,
     };
   });
 

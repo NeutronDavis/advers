@@ -1,7 +1,6 @@
 import React from "react";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { getEntitlements, hasFeature } from "@/lib/entitlements";
 import { CHANNEL_LABELS } from "@/lib/types/campaign";
 import { normalizeCampaignStatus } from "@/lib/campaign-status";
 import ReportsClient from "./ReportsClient";
@@ -19,13 +18,12 @@ export default async function ReportsPage({
   if (!session.clientId) {
     return (
       <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-10 text-center text-xs text-[var(--portal-muted)]">
-        Complete your account setup and choose a plan to view reports.
+        Complete your account setup to view reports.
       </div>
     );
   }
 
-  const [entitlements, profiles, campaigns, invoices, quotes] = await Promise.all([
-    getEntitlements(session.clientId),
+  const [profiles, campaigns, invoices, quotes] = await Promise.all([
     prisma.businessProfile.findMany({
       where: { clientId: session.clientId },
       select: { id: true, name: true, isPrimary: true },
@@ -54,11 +52,8 @@ export default async function ReportsPage({
     }),
   ]);
 
-  const consolidated = hasFeature(entitlements, "CONSOLIDATED_REPORTING");
   const requestedProfile = params.profile || "ALL";
-  const selectedProfileId = consolidated
-    ? requestedProfile
-    : profiles.find((profile) => profile.isPrimary)?.id || profiles[0]?.id || "ALL";
+  const selectedProfileId = requestedProfile;
 
   const filteredCampaigns =
     selectedProfileId === "ALL"
@@ -88,9 +83,7 @@ export default async function ReportsPage({
     channelMap.set(label, current);
   }
 
-  const visibleProfiles = consolidated
-    ? profiles
-    : profiles.filter((profile) => profile.id === selectedProfileId);
+  const visibleProfiles = profiles;
 
   const profileBreakdown = visibleProfiles.map((profile) => {
     const profileCampaigns = campaigns.filter(
@@ -141,8 +134,6 @@ export default async function ReportsPage({
 
   return (
     <ReportsClient
-      consolidated={consolidated}
-      planName={entitlements.planName}
       profiles={profiles}
       selectedProfileId={selectedProfileId}
       totals={{
