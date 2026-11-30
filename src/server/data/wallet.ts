@@ -115,6 +115,68 @@ export async function getUsdcAvailableMinor(userId: string): Promise<bigint> {
   return wallet?.availableBalanceMinor ?? BigInt(0);
 }
 
+export interface WalletSummary {
+  usdcAvailable: MoneyDTO;
+  usdcEscrow: MoneyDTO;
+  ngnAvailable: MoneyDTO | null;
+  fxRate: number;
+}
+
+/**
+ * Lightweight balance summary for the Overview page. Avoids loading the full
+ * transaction, destination and withdrawal history.
+ */
+export async function getWalletSummary(userId: string): Promise<WalletSummary> {
+  const [available, escrow, usdcWallet, legacyWallet] = await Promise.all([
+    getLedgerBalance(advertiserAccountKey(userId, "AVAILABLE", USDC, NETWORK)),
+    getLedgerBalance(advertiserAccountKey(userId, "ESCROW", USDC, NETWORK)),
+    prisma.wallet.findUnique({
+      where: {
+        userId_currency_network: { userId, currency: USDC, network: NETWORK },
+      },
+      select: { availableBalanceMinor: true, escrowBalanceMinor: true },
+    }),
+    prisma.wallet.findFirst({
+      where: { userId, currency: "NGN" },
+      orderBy: { createdAt: "asc" },
+    }),
+  ]);
+
+  const legacyAvailable = legacyWallet
+    ? legacyMoneyDTO(
+        legacyWallet.availableBalance,
+        legacyWallet.availableBalanceMinor,
+        legacyWallet.currency
+      )
+    : null;
+
+  return {
+    usdcAvailable: {
+      amountMinor: (
+        available?.amountMinor ??
+        usdcWallet?.availableBalanceMinor ??
+        BigInt(0)
+      ).toString(),
+      currency: USDC,
+      network: NETWORK,
+    },
+    usdcEscrow: {
+      amountMinor: (
+        escrow?.amountMinor ??
+        usdcWallet?.escrowBalanceMinor ??
+        BigInt(0)
+      ).toString(),
+      currency: USDC,
+      network: NETWORK,
+    },
+    ngnAvailable:
+      legacyAvailable && BigInt(legacyAvailable.amountMinor) > BigInt(0)
+        ? legacyAvailable
+        : null,
+    fxRate: mockNgnPerUsdc(),
+  };
+}
+
 export async function getWalletOverview(userId: string): Promise<WalletOverview> {
   const wallet = await ensureUsdcWallet(userId);
 

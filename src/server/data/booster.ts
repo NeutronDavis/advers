@@ -33,6 +33,46 @@ export function parseJsonArray<T>(value: string | null | undefined): T[] {
   }
 }
 
+export interface BoosterPreviewItem {
+  id: string;
+  displayName: string;
+  handle: string | null;
+  logoUrl: string | null;
+  availabilityStatus: string;
+  categories: string[];
+}
+
+/**
+ * Lightweight directory preview for the Overview page. Only verified, active
+ * Booster profiles are surfaced.
+ */
+export async function getBoosterPreviews(
+  limit = 6
+): Promise<BoosterPreviewItem[]> {
+  const records = await prisma.boosterProfile.findMany({
+    where: { verificationStatus: "VERIFIED", status: "ACTIVE" },
+    orderBy: { createdAt: "desc" },
+    take: limit,
+    select: {
+      id: true,
+      displayName: true,
+      handle: true,
+      logoUrl: true,
+      availabilityStatus: true,
+      categoriesJson: true,
+    },
+  });
+
+  return records.map((record) => ({
+    id: record.id,
+    displayName: record.displayName,
+    handle: record.handle,
+    logoUrl: record.logoUrl,
+    availabilityStatus: record.availabilityStatus,
+    categories: parseStringArray(record.categoriesJson),
+  }));
+}
+
 export interface BoosterProfileData {
   id: string;
   userId: string;

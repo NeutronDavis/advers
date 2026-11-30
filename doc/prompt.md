@@ -31,4 +31,4 @@ Remaining production blockers
 - go through this the application and take out everythig concerning SME and 
 
 - the payment gateway for this project is not decide yet, so take out YellowCard script, if ther is a button that makes peaople to pay for a service keep the button till we deside the right paymenmt gateway to be used
-- read the  `ADVERS_Minimal_Light_Dark_Mode_Technical_Specification.docx` and give me a plan for the implimentation
+- read the  `ADVERS_Mobile_Overview_Page_Technical_Specification.docx` and give me a plan for the implimentation

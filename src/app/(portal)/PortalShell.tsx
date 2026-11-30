@@ -21,9 +21,11 @@ import {
   Briefcase,
   BarChart3,
   MessageSquare,
+  MoreHorizontal,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import AccountContextSwitcher from "@/components/AccountContextSwitcher";
+import MobileMoreDrawer from "@/components/portal/MobileMoreDrawer";
 import { useCampaign } from "@/context/CampaignContext";
 import CampaignCreateModal from "@/components/portal/CampaignCreateModal";
 import { logoutAction } from "@/server/actions/auth";
@@ -50,6 +52,8 @@ export default function PortalShell({
   const pathname = usePathname();
   const { openCreateModal, toastMessage } = useCampaign();
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const notificationBadge = unreadNotifications > 9 ? "9+" : unreadNotifications;
 
   const workspaceNav = [
     { label: "Overview", href: "/portal/dashboard", icon: Home },
@@ -81,7 +85,7 @@ export default function PortalShell({
       isAction: true,
     },
     { label: "Explore", href: "/portal/explore", icon: Compass },
-    { label: "Wallet", href: "/portal/wallet", icon: Wallet },
+    { label: "More", href: "#more", icon: MoreHorizontal, isMore: true },
   ];
 
   return (
@@ -218,7 +222,7 @@ export default function PortalShell({
                 <Bell className="w-4 h-4" />
                 {unreadNotifications > 0 && (
                   <span className="badge badge-xs bg-[var(--portal-gold)] text-[var(--portal-obsidian)] border-none indicator-item font-bold">
-                    {unreadNotifications}
+                    {notificationBadge}
                   </span>
                 )}
               </span>
@@ -268,7 +272,7 @@ export default function PortalShell({
                 <Bell className="w-4 h-4" />
                 {unreadNotifications > 0 && (
                   <span className="badge badge-xs bg-[var(--portal-gold)] text-[var(--portal-obsidian)] border-none indicator-item font-bold">
-                    {unreadNotifications}
+                    {notificationBadge}
                   </span>
                 )}
               </span>
@@ -280,9 +284,13 @@ export default function PortalShell({
             >
               <Search className="w-4 h-4" />
             </button>
-            <div className="w-8 h-8 rounded-lg bg-[var(--portal-avatar-bg)] text-[var(--portal-avatar-ink)] font-bold text-xs flex items-center justify-center">
+            <Link
+              href="/portal/settings"
+              className="w-8 h-8 rounded-lg bg-[var(--portal-avatar-bg)] text-[var(--portal-avatar-ink)] font-bold text-xs flex items-center justify-center"
+              aria-label="Open profile and account settings"
+            >
               {initials(user.name)}
-            </div>
+            </Link>
           </div>
         </header>
 
@@ -314,7 +322,22 @@ export default function PortalShell({
       >
         {mobileDockTabs.map((tab) => {
           const Icon = tab.icon;
-          const active = !tab.isAction && pathname === tab.href;
+          const active = !tab.isAction && !tab.isMore && pathname === tab.href;
+
+          if (tab.isMore) {
+            return (
+              <button
+                key={tab.label}
+                type="button"
+                onClick={() => setMoreOpen(true)}
+                className="flex flex-col items-center justify-center text-[var(--text-secondary)]"
+                aria-label="Open more navigation"
+              >
+                <Icon className="w-5 h-5" aria-hidden />
+                <span className="dock-label text-[10px]">{tab.label}</span>
+              </button>
+            );
+          }
 
           if (tab.isAction) {
             return (
@@ -348,6 +371,8 @@ export default function PortalShell({
           );
         })}
       </nav>
+
+      <MobileMoreDrawer open={moreOpen} onClose={() => setMoreOpen(false)} />
 
       {/* GLOBAL CAMPAIGN CREATION MODAL */}
       <CampaignCreateModal />
