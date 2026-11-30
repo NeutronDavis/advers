@@ -32,3 +32,5 @@ Remaining production blockers
 
 - the payment gateway for this project is not decide yet, so take out YellowCard script, if ther is a button that makes peaople to pay for a service keep the button till we deside the right paymenmt gateway to be used
 - read the  `ADVERS_Mobile_Overview_Page_Technical_Specification.docx` and give me a plan for the implimentation
+
+- the mobile first has made the site look bad. The /portal/settings page forms are not well arrange in  desktop mode, no hangbuger to open the side bar and view other moduels, the dashboard is looking so bad 

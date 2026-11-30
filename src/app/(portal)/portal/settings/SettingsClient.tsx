@@ -16,6 +16,9 @@ import {
   Mail,
   Smartphone,
   MessageSquare,
+  Settings,
+  SunMoon,
+  AlertTriangle,
 } from "lucide-react";
 import {
   updateAccountSettingsAction,
@@ -27,6 +30,46 @@ import EmailChangeCard from "./EmailChangeCard";
 import PasswordCard from "./PasswordCard";
 import ThemePreferenceCard from "./ThemePreferenceCard";
 import DangerZoneCard from "./DangerZoneCard";
+
+const SETTINGS_SECTIONS = [
+  { id: "settings-profile", label: "Profile", icon: User },
+  { id: "settings-notifications", label: "Notifications", icon: Bell },
+  { id: "settings-appearance", label: "Appearance", icon: SunMoon },
+  { id: "settings-account", label: "Account experience", icon: Settings },
+  { id: "settings-security", label: "Security & email", icon: ShieldCheck },
+  { id: "settings-danger", label: "Danger zone", icon: AlertTriangle },
+] as const;
+
+function SettingsNav({ mobile = false }: { mobile?: boolean }) {
+  return (
+    <nav
+      aria-label="Settings sections"
+      className={
+        mobile
+          ? "flex gap-2 overflow-x-auto pb-1 -mx-1 px-1"
+          : "card bg-[var(--surface-card)] border border-[var(--border-default)] rounded-2xl p-2.5"
+      }
+    >
+      {SETTINGS_SECTIONS.map((section) => {
+        const Icon = section.icon;
+        return (
+          <a
+            key={section.id}
+            href={`#${section.id}`}
+            className={
+              mobile
+                ? "btn btn-xs shrink-0 rounded-full border border-[var(--border-default)] bg-[var(--surface-card)] text-[var(--text-secondary)] font-bold gap-1.5"
+                : "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[11px] font-bold text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] transition-colors"
+            }
+          >
+            <Icon className={mobile ? "w-3 h-3" : "w-4 h-4"} aria-hidden />
+            <span>{section.label}</span>
+          </a>
+        );
+      })}
+    </nav>
+  );
+}
 
 export default function SettingsClient({
   initial,
@@ -85,7 +128,7 @@ export default function SettingsClient({
   };
 
   return (
-    <div className="w-full space-y-6 animate-entrance">
+    <div className="w-full max-w-[1120px] space-y-6 animate-entrance">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[var(--portal-line)]">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-[var(--portal-gold-ink-strong)]">
@@ -117,7 +160,34 @@ export default function SettingsClient({
         </div>
       </div>
 
-      <div className="bg-[var(--portal-surface)] rounded-3xl p-6 sm:p-8 border border-[var(--portal-line)] shadow-xs space-y-5">
+      <div className="lg:hidden">
+        <SettingsNav mobile />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-6 items-start">
+        <aside className="hidden lg:block sticky top-24">
+          <SettingsNav />
+        </aside>
+
+        <div className="min-w-0 space-y-6 lg:max-w-[820px]">
+      <div
+        id="settings-profile"
+        className="scroll-mt-24 bg-[var(--portal-surface)] rounded-3xl p-6 sm:p-8 border border-[var(--portal-line)] shadow-xs space-y-5"
+      >
+        <div className="flex items-center gap-2 pb-3 border-b border-[var(--portal-line-soft)]">
+          <div className="w-9 h-9 rounded-xl bg-[var(--portal-gold-soft-2)] text-[var(--portal-gold-ink)] flex items-center justify-center">
+            <User className="w-4 h-4" />
+          </div>
+          <div>
+            <h2 className="text-base font-bold text-[var(--portal-ink)]">
+              Profile details
+            </h2>
+            <p className="text-[11px] text-[var(--portal-muted)]">
+              Your contact details, company name and public profile.
+            </p>
+          </div>
+        </div>
+
         {state?.success && (
           <div className="alert alert-success text-xs py-3 rounded-2xl text-[var(--color-neutral-content)]">
             <CheckCircle2 className="w-4 h-4" />
@@ -133,7 +203,7 @@ export default function SettingsClient({
         )}
 
         <form action={formAction} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div>
               <label
                 htmlFor="settings-name"
@@ -182,7 +252,7 @@ export default function SettingsClient({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-4 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[120px_1fr] gap-4 items-start">
             <div className="space-y-2">
               <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-[var(--portal-line)] bg-[var(--portal-soft)]">
                 {avatarUrl ? (
@@ -193,7 +263,7 @@ export default function SettingsClient({
               </div>
               <p className="text-[10px] text-[var(--portal-muted)]">Profile photo</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div>
                 <label
                   htmlFor="settings-username"
@@ -237,7 +307,7 @@ export default function SettingsClient({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div>
               <label
                 htmlFor="settings-email"
@@ -295,7 +365,10 @@ export default function SettingsClient({
         </form>
       </div>
 
-      <div className="bg-[var(--portal-surface)] rounded-3xl p-6 sm:p-8 border border-[var(--portal-line)] shadow-xs space-y-4">
+      <div
+        id="settings-notifications"
+        className="scroll-mt-24 bg-[var(--portal-surface)] rounded-3xl p-6 sm:p-8 border border-[var(--portal-line)] shadow-xs space-y-4"
+      >
         <div className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-xl bg-[var(--portal-gold-soft-2)] text-[var(--portal-gold-ink)] flex items-center justify-center">
             <Bell className="w-4 h-4" />
@@ -400,17 +473,29 @@ export default function SettingsClient({
         </div>
       </div>
 
-      <AccountExperienceCard
-        context={account.context}
-        hasClient={account.hasClient}
-        hasBooster={account.hasBooster}
-        boosterHandle={account.boosterHandle}
-      />
+      <div id="settings-appearance" className="scroll-mt-24">
+        <ThemePreferenceCard initial={initial.themePreference} />
+      </div>
 
-      <ThemePreferenceCard initial={initial.themePreference} />
-      <EmailChangeCard email={initial.email} />
-      <PasswordCard />
-      <DangerZoneCard />
+      <div id="settings-account" className="scroll-mt-24">
+        <AccountExperienceCard
+          context={account.context}
+          hasClient={account.hasClient}
+          hasBooster={account.hasBooster}
+          boosterHandle={account.boosterHandle}
+        />
+      </div>
+
+      <div id="settings-security" className="scroll-mt-24 space-y-6">
+        <EmailChangeCard email={initial.email} />
+        <PasswordCard />
+      </div>
+
+      <div id="settings-danger" className="scroll-mt-24">
+        <DangerZoneCard />
+      </div>
+        </div>
+      </div>
     </div>
   );
 }
