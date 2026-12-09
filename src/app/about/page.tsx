@@ -292,7 +292,7 @@ export default function AboutPage() {
         </SectionAnimator>
 
         {/* Our Leadership Section */}
-        <SectionAnimator>
+        {/* <SectionAnimator>
           <section className="py-14 sm:py-24 bg-base-100 border-t border-base-200">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
               <div className="mb-10 sm:mb-14 text-center max-w-2xl mx-auto">
@@ -331,7 +331,7 @@ export default function AboutPage() {
               </div>
             </div>
           </section>
-        </SectionAnimator>
+        </SectionAnimator> */}
 
         {/* Deeply Rooted Across Nigeria Showcase */}
         <SectionAnimator>

@@ -66,7 +66,7 @@ export default function LoginPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-2">
-          <button
+          {/* <button
             type="button"
             disabled={loading}
             onClick={() => handleDemoLogin("admin@advers.ng", "admin")}
@@ -77,7 +77,7 @@ export default function LoginPage() {
               <span>Admin / Staff Backoffice</span>
             </span>
             <span className="text-[11px] text-base-content/50 font-normal">admin@advers.ng</span>
-          </button>
+          </button> */}
 
           <button
             type="button"
@@ -92,7 +92,7 @@ export default function LoginPage() {
             <span className="text-[11px] text-base-content/50 font-normal">client@advers.ng</span>
           </button>
 
-          <button
+          {/* <button
             type="button"
             disabled={loading}
             onClick={() => handleDemoLogin("newclient@advers.ng", "new-client")}
@@ -103,9 +103,9 @@ export default function LoginPage() {
               <span>New Client Onboarding Flow</span>
             </span>
             <span className="text-[11px] text-base-content/50 font-normal">newclient@advers.ng</span>
-          </button>
+          </button> */}
 
-          <button
+          {/* <button
             type="button"
             disabled={loading}
             onClick={() => handleDemoLogin("booster@advers.ng", "booster")}
@@ -116,7 +116,7 @@ export default function LoginPage() {
               <span>Booster Workspace</span>
             </span>
             <span className="text-[11px] text-base-content/50 font-normal">booster@advers.ng</span>
-          </button>
+          </button> */}
         </div>
       </div>
 
