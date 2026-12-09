@@ -151,7 +151,7 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@advers.ng or client@advers.ng"
+              placeholder="client@advers.ng"
               className="input input-bordered w-full pl-10 bg-base-200/40 text-sm h-12 rounded-xl focus:border-primary"
             />
             <Mail className="w-4 h-4 text-base-content/40 absolute left-3.5 top-4" />
