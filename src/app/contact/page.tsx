@@ -169,10 +169,10 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-base-content mb-1">
-                      Lagos Office
+                      Port Harcourt Office
                     </h3>
                     <p className="text-base-content/80 text-xs sm:text-sm">
-                      Ikeja, Lagos, Nigeria.
+                      Woji, Port Harcourt, Nigeria.
                     </p>
                   </div>
                 </div>
@@ -206,7 +206,7 @@ export default function ContactPage() {
                         <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                       <span className="font-semibold text-sm sm:text-base group-hover:underline break-all">
-                        support@advers.ng
+                        support@advers.com.ng
                       </span>
                     </a>
 
@@ -218,7 +218,7 @@ export default function ContactPage() {
                         <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                       <span className="font-semibold text-sm sm:text-base group-hover:underline">
-                        +234 (0) 800 ADVERS
+                        +234 707 612 8264
                       </span>
                     </a>
                   </div>
