@@ -166,9 +166,6 @@ export default function LoginPage() {
             >
               Password
             </label>
-            <a href="#" className="text-xs text-primary font-semibold hover:underline">
-              Forgot password?
-            </a>
           </div>
           <div className="relative">
             <input
@@ -184,6 +181,9 @@ export default function LoginPage() {
             <Lock className="w-4 h-4 text-base-content/40 absolute left-3.5 top-4" />
           </div>
         </div>
+            <a href="#" className="text-xs text-primary font-semibold hover:underline">
+              Forgot password?
+            </a>
 
         <button
           type="submit"
