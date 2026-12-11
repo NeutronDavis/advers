@@ -268,6 +268,26 @@ export default function PortalShell({
             <span>ADVERS v2.4</span>
             <ThemeToggle preference={user.themePreference} persist placement="top" />
           </div>
+
+          <div className="flex items-center gap-2 px-2 text-[10px] font-semibold text-[var(--text-secondary)]">
+            <Link
+              href="/legal/terms"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[var(--text-primary)] hover:underline"
+            >
+              Terms
+            </Link>
+            <span aria-hidden>·</span>
+            <Link
+              href="/legal/privacy"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[var(--text-primary)] hover:underline"
+            >
+              Privacy
+            </Link>
+          </div>
         </div>
       </aside>
 

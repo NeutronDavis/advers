@@ -129,6 +129,8 @@ export const getSession = cache(async (): Promise<AuthSessionUser | null> => {
       clientId: true,
       profileCompleteAt: true,
       sessionVersion: true,
+      termsVersion: true,
+      privacyVersion: true,
       boosterProfile: {
         select: { id: true, status: true },
       },
@@ -164,5 +166,7 @@ export const getSession = cache(async (): Promise<AuthSessionUser | null> => {
     context,
     boosterProfileId: user.boosterProfile?.id ?? null,
     sessionVersion: user.sessionVersion,
+    termsVersion: user.termsVersion,
+    privacyVersion: user.privacyVersion,
   };
 });

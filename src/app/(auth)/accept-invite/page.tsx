@@ -137,8 +137,27 @@ function AcceptInviteForm() {
             htmlFor="invite-terms"
             className="text-xs text-base-content/80 cursor-pointer font-medium leading-relaxed"
           >
-            I agree to the <span className="font-bold text-primary">Terms of Service</span> and{" "}
-            <span className="font-bold text-primary">Privacy Policy</span>.
+            I agree to the{" "}
+            <a
+              href="/legal/terms"
+              target="_blank"
+              rel="noreferrer"
+              onClick={(event) => event.stopPropagation()}
+              className="font-bold text-primary hover:underline"
+            >
+              Terms of Service
+            </a>{" "}
+            and{" "}
+            <a
+              href="/legal/privacy"
+              target="_blank"
+              rel="noreferrer"
+              onClick={(event) => event.stopPropagation()}
+              className="font-bold text-primary hover:underline"
+            >
+              Privacy Policy
+            </a>
+            .
           </label>
         </div>
 

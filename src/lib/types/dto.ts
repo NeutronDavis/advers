@@ -49,6 +49,9 @@ export interface AuthSessionUser {
   context: SessionContext;
   boosterProfileId?: string | null;
   sessionVersion: number;
+  /** Legal versions most recently accepted by this user. */
+  termsVersion?: string | null;
+  privacyVersion?: string | null;
 }
 
 export interface PackageDTO {

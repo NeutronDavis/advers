@@ -411,6 +411,8 @@ model User {
   profileCompleteAt          DateTime?
   termsAcceptedAt            DateTime?
   termsVersion               String?                    @default("1.0")
+  privacyAcceptedAt          DateTime?
+  privacyVersion             String?
   lastLoginAt                DateTime?
   deletionRequestedAt        DateTime?
   clientId                   String?
@@ -443,6 +445,7 @@ model User {
   ratingsGiven               Rating[]                   @relation("RatingReviewer")
   disputesOpened             Dispute[]                  @relation("DisputeOpener")
   disputesReviewed           Dispute[]                  @relation("DisputeReviewer")
+  legalAcceptances           LegalAcceptance[]
   notifications              Notification[]
   notificationPreference     NotificationPreference?
   influencerProfile          InfluencerProfile?
@@ -1932,4 +1935,28 @@ model BoosterEngagementRequest {
   @@index([userId])
   @@index([clientId])
   @@index([createdAt])
+}
+
+enum LegalDocumentType {
+  TERMS
+  PRIVACY
+}
+
+/// Immutable audit trail of policy acceptance. Kept separately from the
+/// denormalised version fields on User so historical acceptances survive
+/// later version bumps.
+model LegalAcceptance {
+  id         String            @id @default(cuid())
+  userId     String
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document   LegalDocumentType
+  version    String
+  /// Where acceptance happened: SIGNUP, INVITATION, RE_ACCEPTANCE.
+  source     String?
+  ipAddress  String?
+  userAgent  String?
+  acceptedAt DateTime          @default(now())
+
+  @@index([userId, document])
+  @@index([document, version])
 }

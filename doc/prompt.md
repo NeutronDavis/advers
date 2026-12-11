@@ -34,3 +34,7 @@ Remaining production blockers
 - read the  `ADVERS_Mobile_Overview_Page_Technical_Specification.docx` and give me a plan for the implimentation
 
 - the mobile first has made the site look bad. The /portal/settings page forms are not well arrange in  desktop mode, no hangbuger to open the side bar and view other moduels, the dashboard is looking so bad 
+
+- go through the `Advers_Privacy_Policy_Effective_28_December_2026.docx` and `Advers_Terms_of_Service_Effective_28_December_2026.docx` properlly, i want to include them in the site and application
+
+- waht is your thought

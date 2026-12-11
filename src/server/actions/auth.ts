@@ -9,6 +9,7 @@ import {
   verifyPassword,
 } from "@/lib/auth";
 import { clearSessionCookie, setSessionCookie } from "@/lib/session";
+import { PRIVACY_VERSION, TERMS_VERSION } from "@/content/legal";
 import {
   AcceptInviteSchema,
   LoginSchema,
@@ -148,6 +149,7 @@ export async function signupAction(
   }
 
   const passwordHash = await hashPassword(parsed.data.password);
+  const acceptedAt = new Date();
   const user = await prisma.$transaction(async (tx) => {
     const client = await tx.client.create({
       data: {
@@ -167,9 +169,18 @@ export async function signupAction(
         status: "UNVERIFIED",
         clientId: client.id,
         source: "WEBSITE",
-        termsAcceptedAt: new Date(),
-        termsVersion: "1.0",
+        termsAcceptedAt: acceptedAt,
+        termsVersion: TERMS_VERSION,
+        privacyAcceptedAt: acceptedAt,
+        privacyVersion: PRIVACY_VERSION,
       },
+    });
+
+    await tx.legalAcceptance.createMany({
+      data: [
+        { userId: created.id, document: "TERMS", version: TERMS_VERSION, source: "SIGNUP", acceptedAt },
+        { userId: created.id, document: "PRIVACY", version: PRIVACY_VERSION, source: "SIGNUP", acceptedAt },
+      ],
     });
 
     await tx.activityLog.create({
@@ -227,6 +238,7 @@ export async function acceptInviteAction(
   }
 
   const passwordHash = await hashPassword(parsed.data.password);
+  const acceptedAt = new Date();
   const existing = await prisma.user.findUnique({ where: { email: invitation.email } });
 
   if (existing) {
@@ -245,8 +257,30 @@ export async function acceptInviteAction(
           orgRole: invitation.orgRole,
           passwordHash: existing.passwordHash ? undefined : passwordHash,
           profileCompleteAt: existing.profileCompleteAt ?? new Date(),
-          termsAcceptedAt: new Date(),
+          termsAcceptedAt: acceptedAt,
+          termsVersion: TERMS_VERSION,
+          privacyAcceptedAt: acceptedAt,
+          privacyVersion: PRIVACY_VERSION,
         },
+      });
+
+      await tx.legalAcceptance.createMany({
+        data: [
+          {
+            userId: updatedUser.id,
+            document: "TERMS",
+            version: TERMS_VERSION,
+            source: "INVITATION",
+            acceptedAt,
+          },
+          {
+            userId: updatedUser.id,
+            document: "PRIVACY",
+            version: PRIVACY_VERSION,
+            source: "INVITATION",
+            acceptedAt,
+          },
+        ],
       });
 
       await tx.invitation.update({
@@ -283,9 +317,30 @@ export async function acceptInviteAction(
         clientId: invitation.clientId,
         source: "INVITATION",
         profileCompleteAt: new Date(),
-        termsAcceptedAt: new Date(),
-        termsVersion: "1.0",
+        termsAcceptedAt: acceptedAt,
+        termsVersion: TERMS_VERSION,
+        privacyAcceptedAt: acceptedAt,
+        privacyVersion: PRIVACY_VERSION,
       },
+    });
+
+    await tx.legalAcceptance.createMany({
+      data: [
+        {
+          userId: created.id,
+          document: "TERMS",
+          version: TERMS_VERSION,
+          source: "INVITATION",
+          acceptedAt,
+        },
+        {
+          userId: created.id,
+          document: "PRIVACY",
+          version: PRIVACY_VERSION,
+          source: "INVITATION",
+          acceptedAt,
+        },
+      ],
     });
 
     await tx.invitation.update({

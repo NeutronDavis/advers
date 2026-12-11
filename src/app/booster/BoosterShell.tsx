@@ -241,6 +241,15 @@ export default function BoosterShell({
             </span>
             <ThemeToggle preference={user.themePreference} persist />
           </div>
+          <div className="flex items-center gap-2 text-[10px] font-semibold text-base-content/50">
+            <Link href="/legal/terms" target="_blank" rel="noreferrer" className="hover:text-primary hover:underline">
+              Terms
+            </Link>
+            <span aria-hidden>·</span>
+            <Link href="/legal/privacy" target="_blank" rel="noreferrer" className="hover:text-primary hover:underline">
+              Privacy
+            </Link>
+          </div>
         </div>
       </aside>
 

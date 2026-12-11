@@ -3489,6 +3489,19 @@ async function main() {
     });
   }
 
+  // Seeded accounts bypass the signup flow, so record legal acceptance
+  // explicitly. Without this, seeded users would be sent to /legal/accept on
+  // first navigation after a fresh database reset.
+  await prisma.user.updateMany({
+    where: { privacyVersion: null },
+    data: {
+      termsAcceptedAt: new Date(),
+      termsVersion: "1.0",
+      privacyAcceptedAt: new Date(),
+      privacyVersion: "1.0",
+    },
+  });
+
   console.log("✅ ADVERS database seeding completed successfully!");
 }
 

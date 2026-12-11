@@ -14,6 +14,7 @@
     "seed:channel-specs": "npx tsx scripts/seed-channel-specs.ts",
     "backfill:marketplace-structured": "npx tsx scripts/backfill-marketplace-structured.ts",
     "test": "npx tsx --test src/lib/__tests__/*.test.ts",
+    "legal:check": "npx tsx scripts/check-legal.ts",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
     "backfill:money": "npx tsx scripts/backfill-money.ts",

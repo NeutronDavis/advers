@@ -373,3 +373,26 @@ body {
   opacity: 0.45;
   will-change: transform;
 }
+
+/* Legal documents: readable print/PDF output */
+@media print {
+  .legal-no-print,
+  .legal-toc {
+    display: none !important;
+  }
+
+  .legal-article {
+    max-width: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  article a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 10px;
+    word-break: break-all;
+  }
+}

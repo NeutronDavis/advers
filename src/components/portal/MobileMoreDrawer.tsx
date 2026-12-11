@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   BarChart3,
   Headphones,
+  Scale,
   Settings,
   Sparkles,
   Users,
@@ -19,6 +20,7 @@ const ITEMS = [
   { label: "Influencer Hub", href: "/portal/influencers", icon: Users },
   { label: "Account settings", href: "/portal/settings", icon: Settings },
   { label: "Help & support", href: "/portal/support", icon: Headphones },
+  { label: "Terms & privacy", href: "/legal", icon: Scale },
 ];
 
 export default function MobileMoreDrawer({

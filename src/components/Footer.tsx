@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { COMPANY } from "@/content/legal/company";
 
 export default function Footer() {
   return (
@@ -24,7 +25,7 @@ export default function Footer() {
           </p>
 
           <div className="text-xs text-base-content/50 pt-1">
-            © 2026 Advers Inc. All rights reserved.
+            © 2026 {COMPANY.legalName ?? "Advers"}. All rights reserved.
           </div>
         </div>
 
@@ -84,14 +85,19 @@ export default function Footer() {
           <h5 className="font-bold text-base-content text-base">Legal</h5>
           <ul className="space-y-2.5 text-sm text-base-content/75">
             <li>
-              <a href="#" className="hover:text-primary transition-colors">
-                Terms
-              </a>
+              <Link href="/legal/terms" className="hover:text-primary transition-colors">
+                Terms of Service
+              </Link>
             </li>
             <li>
-              <a href="#" className="hover:text-primary transition-colors">
-                Privacy
-              </a>
+              <Link href="/legal/privacy" className="hover:text-primary transition-colors">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/legal" className="hover:text-primary transition-colors">
+                Legal Centre
+              </Link>
             </li>
           </ul>
         </div>

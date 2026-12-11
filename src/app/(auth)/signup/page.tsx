@@ -140,8 +140,27 @@ export default function SignupPage() {
             className="checkbox checkbox-primary checkbox-sm mt-0.5"
           />
           <label htmlFor="terms" className="text-xs text-base-content/80 cursor-pointer font-medium leading-relaxed">
-            I agree to the <span className="font-bold text-primary">Terms of Service</span> and{" "}
-            <span className="font-bold text-primary">Privacy Policy</span>.
+            I agree to the{" "}
+            <Link
+              href="/legal/terms"
+              target="_blank"
+              rel="noreferrer"
+              onClick={(event) => event.stopPropagation()}
+              className="font-bold text-primary hover:underline"
+            >
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/legal/privacy"
+              target="_blank"
+              rel="noreferrer"
+              onClick={(event) => event.stopPropagation()}
+              className="font-bold text-primary hover:underline"
+            >
+              Privacy Policy
+            </Link>
+            .
           </label>
         </div>
 
