@@ -1,3 +1,4 @@
+import { officialChannelLinks } from "./company";
 import type { LegalDocument } from "./types";
 
 export const privacyDocument: LegalDocument = {
@@ -323,6 +324,8 @@ export const privacyDocument: LegalDocument = {
         { type: "paragraph", text: "22.1 The Advers website or communications may include links to external websites, social media services, media partners, payment providers, maps services or other third-party platforms. Selecting a link may take you to a service that is not operated by Advers." },
         { type: "paragraph", text: "22.2 The third party may collect personal data directly from you and process it under its own terms and privacy notice. Advers does not control the independent privacy practices, security or content of those services." },
         { type: "paragraph", text: "22.3 You should review third-party privacy information before submitting personal data and use the privacy and security settings offered by the relevant service." },
+        { type: "paragraph", text: "22.4 Advers operates only the official channels listed below. A social media account, phone number or messaging handle that is not listed is not operated or authorised by Advers. If an account or number claiming to represent Advers contacts you, verify it through the contact details in Section 27 before sharing personal data, sending money or accepting an offer." },
+        { type: "links", items: officialChannelLinks() },
       ],
     },
     {
@@ -377,6 +380,9 @@ export const privacyDocument: LegalDocument = {
         { type: "paragraph", text: "Postal address: [REGISTERED BUSINESS ADDRESS]" },
         { type: "paragraph", text: "Telephone: [OFFICIAL BUSINESS PHONE]" },
         { type: "paragraph", text: "Website: https://advers.com.ng" },
+        { type: "paragraph", text: "Official social media and messaging channels:" },
+        { type: "links", items: officialChannelLinks() },
+        { type: "paragraph", text: "The channels listed above are for general enquiries, updates and announcements only. They are not the correct route for privacy rights requests, data breach reports or formal legal notices, which should be sent to the privacy email or postal address in this Section." },
         { type: "paragraph", text: "Please do not send passwords, full payment card numbers, one-time passcodes, private keys or wallet recovery phrases when contacting us." },
       ],
     },

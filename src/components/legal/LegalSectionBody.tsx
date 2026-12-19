@@ -1,5 +1,5 @@
 import React from "react";
-import { AlertTriangle, Info } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Info } from "lucide-react";
 import type { LegalBlock, LegalSection } from "@/content/legal/types";
 import LegalText from "./LegalText";
 
@@ -40,6 +40,35 @@ export function LegalBlockView({ block }: { block: LegalBlock }) {
             </div>
           ))}
         </dl>
+      );
+
+    case "links":
+      return (
+        <ul className="not-prose grid gap-2.5 sm:grid-cols-3">
+          {block.items.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full items-start justify-between gap-2 rounded-2xl border border-base-300 bg-base-200/40 p-3.5 transition-colors hover:border-primary/40 hover:bg-base-200"
+              >
+                <span className="min-w-0">
+                  <span className="block text-xs font-black uppercase tracking-wider text-base-content">
+                    {item.label}
+                  </span>
+                  <span className="mt-0.5 block truncate text-xs font-semibold text-base-content/70">
+                    {item.value}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
       );
 
     case "table":

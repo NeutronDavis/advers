@@ -1,3 +1,4 @@
+import { officialChannelLinks } from "./company";
 import type { LegalDocument } from "./types";
 
 export const termsDocument: LegalDocument = {
@@ -391,6 +392,9 @@ export const termsDocument: LegalDocument = {
         { type: "paragraph", text: "Legal notices: [LEGAL EMAIL] | [REGISTERED BUSINESS ADDRESS]" },
         { type: "paragraph", text: "Fraud and advertising complaints: [FRAUD REPORT EMAIL]" },
         { type: "paragraph", text: "Website: https://advers.com.ng" },
+        { type: "paragraph", text: "Official social media and messaging channels:" },
+        { type: "links", items: officialChannelLinks() },
+        { type: "paragraph", text: "Only the channels listed above are operated or authorised by Advers. They are for general enquiries, updates and announcements only and are not a valid route for legal notices, cancellation requests, fraud reports or formal complaints, which must be sent using the contact details in this Section. Advers is not responsible for messages sent to any account, number or handle that is not listed here." },
         { type: "paragraph", text: "Please include the account ID, Order or invoice number, campaign ID, advert link and relevant supporting material. Do not send passwords, one-time passcodes or full payment card details." },
       ],
     },

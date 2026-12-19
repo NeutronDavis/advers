@@ -1,7 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ChevronRight, Globe, Mail, MapPin, Phone, Scale } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronRight,
+  ExternalLink,
+  Globe,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Play,
+  Scale,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LegalToc from "@/components/legal/LegalToc";
@@ -11,6 +23,7 @@ import DraftNotice from "@/components/legal/DraftNotice";
 import PrintButton from "@/components/legal/PrintButton";
 import {
   LEGAL_DOCUMENTS,
+  OFFICIAL_CHANNELS,
   getLegalDocument,
   legalContactChannels,
   publicSections,
@@ -48,6 +61,12 @@ const CHANNEL_ICONS = {
   email: Mail,
   phone: Phone,
   address: MapPin,
+} as const;
+
+const SOCIAL_ICONS = {
+  x: ExternalLink,
+  whatsapp: MessageCircle,
+  youtube: Play,
 } as const;
 
 export default async function LegalDocumentPage({
@@ -201,6 +220,49 @@ export default async function LegalDocumentPage({
                 never send passwords, one-time passcodes, full card numbers or wallet recovery
                 phrases.
               </p>
+
+              <div className="mt-5 space-y-2.5">
+                <p className="text-[10px] font-black uppercase tracking-wider text-base-content/50">
+                  Official Advers channels
+                </p>
+                <div className="grid gap-2.5 sm:grid-cols-3">
+                  {OFFICIAL_CHANNELS.map((channel) => {
+                    const Icon = SOCIAL_ICONS[channel.id];
+                    return (
+                      <a
+                        key={channel.id}
+                        href={channel.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group rounded-2xl border border-base-300 bg-base-100 p-3.5 transition-colors hover:border-primary/40"
+                      >
+                        <span className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-2 text-xs font-bold text-base-content">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                              <Icon className="h-3.5 w-3.5" aria-hidden />
+                            </span>
+                            {channel.label}
+                          </span>
+                          <ExternalLink
+                            className="h-3 w-3 shrink-0 text-base-content/30 transition-colors group-hover:text-primary"
+                            aria-hidden
+                          />
+                        </span>
+                        <span className="mt-1.5 block truncate text-xs font-semibold text-base-content/70">
+                          {channel.handle}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] leading-5 text-base-content/50">
+                          {channel.description}
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+                <p className="text-[11px] leading-5 text-base-content/50">
+                  Only these channels are operated or authorised by Advers. They are for general
+                  enquiries and updates, not for legal notices or privacy rights requests.
+                </p>
+              </div>
 
               {channels.length > 0 ? (
                 <dl className="mt-4 grid gap-3 sm:grid-cols-2">

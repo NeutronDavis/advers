@@ -1,4 +1,9 @@
-import type { AcceptanceDocument, LegalDocument, LegalSection } from "./types";
+import type {
+  AcceptanceDocument,
+  LegalBlock,
+  LegalDocument,
+  LegalSection,
+} from "./types";
 import { privacyDocument } from "./privacy";
 import { termsDocument } from "./terms";
 import { COMPANY, unresolvedPlaceholders } from "./company";
@@ -8,6 +13,8 @@ export { termsDocument } from "./terms";
 export { privacyDocument } from "./privacy";
 export {
   COMPANY,
+  OFFICIAL_CHANNELS,
+  officialChannelLinks,
   segmentLegalText,
   resolveLegalText,
   unresolvedPlaceholders,
@@ -38,23 +45,27 @@ export function publicSections(doc: LegalDocument): LegalSection[] {
   return doc.schedules.filter((schedule) => schedule.audience === "public");
 }
 
+function blockText(block: LegalBlock): string {
+  switch (block.type) {
+    case "paragraph":
+      return block.text;
+    case "list":
+      return block.items.join(" ");
+    case "definitions":
+      return block.items.map((item) => `${item.term} ${item.text}`).join(" ");
+    case "links":
+      return block.items
+        .map((item) => `${item.label} ${item.value} ${item.href}`)
+        .join(" ");
+    case "callout":
+      return `${block.title} ${block.body ?? ""}`;
+    case "table":
+      return [...block.head, ...block.rows.flat()].join(" ");
+  }
+}
+
 function sectionText(section: LegalSection): string {
-  return section.blocks
-    .map((block) => {
-      switch (block.type) {
-        case "paragraph":
-          return block.text;
-        case "list":
-          return block.items.join(" ");
-        case "definitions":
-          return block.items.map((item) => `${item.term} ${item.text}`).join(" ");
-        case "callout":
-          return `${block.title} ${block.body ?? ""}`;
-        case "table":
-          return [...block.head, ...block.rows.flat()].join(" ");
-      }
-    })
-    .join(" ");
+  return section.blocks.map(blockText).join(" ");
 }
 
 /**
@@ -67,20 +78,7 @@ export function publishedText(doc: LegalDocument): string {
     doc.banner?.title ?? "",
     doc.banner?.body ?? "",
     doc.intro?.heading ?? "",
-    ...(doc.intro?.blocks.map((block) => {
-      switch (block.type) {
-        case "paragraph":
-          return block.text;
-        case "list":
-          return block.items.join(" ");
-        case "definitions":
-          return block.items.map((item) => `${item.term} ${item.text}`).join(" ");
-        case "callout":
-          return `${block.title} ${block.body ?? ""}`;
-        case "table":
-          return [...block.head, ...block.rows.flat()].join(" ");
-      }
-    }) ?? []),
+    ...(doc.intro?.blocks.map(blockText) ?? []),
     ...doc.sections.map(sectionText),
     ...doc.schedules
       .filter((schedule) => schedule.audience === "public")

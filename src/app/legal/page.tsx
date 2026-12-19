@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FileText, ShieldCheck } from "lucide-react";
+import { ArrowRight, ExternalLink, FileText, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DraftNotice from "@/components/legal/DraftNotice";
-import { LEGAL_DOCUMENTS } from "@/content/legal";
+import { LEGAL_DOCUMENTS, OFFICIAL_CHANNELS } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "Legal centre | Advers",
@@ -101,6 +101,22 @@ export default function LegalIndexPage() {
               Advers does not ask for passwords, one-time passcodes, private keys or wallet recovery
               phrases, and never requests payment into a personal account.
             </p>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {OFFICIAL_CHANNELS.map((channel) => (
+                <a
+                  key={channel.id}
+                  href={channel.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-sm gap-2 rounded-xl text-[11px] font-bold"
+                >
+                  {channel.label}
+                  <span className="font-normal text-base-content/50">{channel.handle}</span>
+                  <ExternalLink className="h-3 w-3 opacity-50" aria-hidden />
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       </main>

@@ -38,3 +38,8 @@ Remaining production blockers
 - go through the `Advers_Privacy_Policy_Effective_28_December_2026.docx` and `Advers_Terms_of_Service_Effective_28_December_2026.docx` properlly, i want to include them in the site and application
 
 - waht is your thought
+
+- in the policy or priversy thing, include the social meadia links and other link provided
+1. X :https://x.com/ADVERS_ad?s=20
+2. Message Advers.com.ng on WhatsApp. https://wa.me/2347076128264
+3. YouTube: https://youtube.com/@advers_ad?si=lSw4dEu-0FMSgdN9

@@ -59,6 +59,54 @@ export const COMPANY: CompanyProfile = {
 };
 
 /**
+ * Official Advers channels referenced by the legal documents and legal pages.
+ *
+ * Only accounts and numbers listed here are operated by Advers. Tracking
+ * parameters from share links are stripped so the published documents carry
+ * stable canonical URLs.
+ */
+export type OfficialChannel = {
+  id: "x" | "whatsapp" | "youtube";
+  label: string;
+  handle: string;
+  href: string;
+  description: string;
+};
+
+export const OFFICIAL_CHANNELS: readonly OfficialChannel[] = [
+  {
+    id: "x",
+    label: "X",
+    handle: "@ADVERS_ad",
+    href: "https://x.com/ADVERS_ad",
+    description: "Announcements, campaign showcases and platform updates.",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    handle: "+234 707 612 8264",
+    href: "https://wa.me/2347076128264",
+    description: "Message Advers.com.ng on WhatsApp for general enquiries.",
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    handle: "@advers_ad",
+    href: "https://youtube.com/@advers_ad",
+    description: "Campaign films, product walkthroughs and case studies.",
+  },
+] as const;
+
+/** Channels formatted as a legal-document links block. */
+export function officialChannelLinks() {
+  return OFFICIAL_CHANNELS.map((channel) => ({
+    label: channel.label,
+    value: channel.handle,
+    href: channel.href,
+  }));
+}
+
+/**
  * Maps the placeholders used in the source documents to profile fields.
  * Several aliases intentionally point at the same field so the wording of the
  * original document is preserved without duplicating values.

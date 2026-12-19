@@ -8,10 +8,20 @@
  *  - placeholder tokens can be detected and blocked before publication.
  */
 
+export type LegalLink = {
+  /** Platform or channel name, for example "X" or "YouTube". */
+  label: string;
+  /** Displayed handle, number or address. */
+  value: string;
+  /** Canonical destination opened in a new tab. */
+  href: string;
+};
+
 export type LegalBlock =
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[] }
   | { type: "definitions"; items: { term: string; text: string }[] }
+  | { type: "links"; items: LegalLink[] }
   | { type: "table"; head: string[]; rows: string[][] }
   | { type: "callout"; tone: "warning" | "info"; title: string; body?: string };
 
