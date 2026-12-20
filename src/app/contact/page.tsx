@@ -197,7 +197,7 @@ export default function ContactPage() {
                   </h3>
                   <div className="space-y-4">
                     <a
-                      href="mailto:support@advers.ng"
+                      href="mailto:support@advers.com.ng"
                       className="flex items-center gap-3.5 sm:gap-4 group text-[var(--color-neutral-content)]/90 hover:text-[var(--color-neutral-content)]"
                     >
                       <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--color-primary-content)] text-[var(--color-primary)] flex items-center justify-center shrink-0">
