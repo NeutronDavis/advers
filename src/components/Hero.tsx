@@ -22,7 +22,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-base sm:text-lg lg:text-xl text-[var(--text-secondary)] max-w-2xl leading-relaxed font-normal">
-            Advers connects your brand to billboards, radio, TV, press, podcasts, creators and community promoters across Nigeria — all from one advertising platform.
+            Advers connects your brand to billboards, radio, TV, press, podcasts, creators and community promoters across Nigeria all from one advertising platform.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 pt-1">
