@@ -12,7 +12,6 @@ import {
   Loader2,
   Sparkles,
 } from "lucide-react";
-import BackgroundParallax from "@/components/BackgroundParallax";
 import SectionAnimator from "@/components/SectionAnimator";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -42,8 +41,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-base-100 text-base-content flex flex-col">
-      <BackgroundParallax />
+    <div className="relative min-h-screen bg-[var(--surface-page)] text-[var(--text-primary)] flex flex-col">
       <Navbar />
 
       <main className="relative z-10 flex-1">
@@ -68,7 +66,7 @@ export default function ContactPage() {
           <section className="pb-16 sm:pb-20 px-4 sm:px-6">
             <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
               {/* Contact Form (Left Column) */}
-              <div className="lg:col-span-7 bg-base-100 rounded-3xl p-5 sm:p-12 shadow-3d border border-base-200">
+              <div className="lg:col-span-7 bg-base-200 rounded-3xl p-5 sm:p-12 shadow-3d border border-base-300">
                 <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                     <div className="space-y-2">
@@ -81,7 +79,7 @@ export default function ContactPage() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="John Doe"
-                        className="input input-bordered w-full bg-base-200/50 text-base-content text-sm h-12"
+                        className="input input-bordered w-full bg-[var(--surface-input)] text-base-content text-sm h-12"
                       />
                     </div>
 
@@ -94,7 +92,7 @@ export default function ContactPage() {
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Company Name"
-                        className="input input-bordered w-full bg-base-200/50 text-base-content text-sm h-12"
+                        className="input input-bordered w-full bg-[var(--surface-input)] text-base-content text-sm h-12"
                       />
                     </div>
                   </div>
@@ -109,7 +107,7 @@ export default function ContactPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="john@company.com"
-                      className="input input-bordered w-full bg-base-200/50 text-base-content text-sm h-12"
+                      className="input input-bordered w-full bg-[var(--surface-input)] text-base-content text-sm h-12"
                     />
                   </div>
 
@@ -123,7 +121,7 @@ export default function ContactPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell us about your project or inquiry..."
-                      className="textarea textarea-bordered w-full bg-base-200/50 text-base-content text-sm resize-none"
+                      className="textarea textarea-bordered w-full bg-[var(--surface-input)] text-base-content text-sm resize-none"
                     />
                   </div>
 
@@ -163,7 +161,7 @@ export default function ContactPage() {
               {/* Contact Info (Right Column) */}
               <div className="lg:col-span-5 space-y-5 sm:space-y-6">
                 {/* Lagos Office */}
-                <div className="p-5 sm:p-8 rounded-3xl bg-base-200/60 border border-base-300 flex gap-4 sm:gap-5 items-start hover:border-primary/40 transition-colors shadow-sm">
+                <div className="p-5 sm:p-8 rounded-3xl bg-base-200 border border-base-300 flex gap-4 sm:gap-5 items-start hover:border-primary/40 transition-colors">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                   </div>
@@ -178,7 +176,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* Abuja Office */}
-                <div className="p-5 sm:p-8 rounded-3xl bg-base-200/60 border border-base-300 flex gap-4 sm:gap-5 items-start hover:border-primary/40 transition-colors shadow-sm">
+                <div className="p-5 sm:p-8 rounded-3xl bg-base-200 border border-base-300 flex gap-4 sm:gap-5 items-start hover:border-primary/40 transition-colors">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
                     <Building2 className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                   </div>
@@ -238,7 +236,7 @@ export default function ContactPage() {
                   backgroundImage: `url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6fSg1SMwLa2yKOJET3lqGPw1PJcFOoAcXRf_chiwFgOWPqJRO4zZY7MM8NItBewViiGJ_4bO-j2kLvki6ejBzIJvUCtMK8oJPsNjBp_xJvtH23ulPznEiekZLhpdHh3j3-UVJJ-RI5xnR30PxUazeaFylb1Znji5J9SSIO1J9kZEk9guPe_GyX78HBNbr-cCTJs-O0UUYj7SXqKDO7G3FoFlNKG8dOeCDJnH4CZPLhgUoO6hpbLgcuCv8Fwz8cy_6C7FcK9ac2aU")`,
                 }}
               />
-              <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-base-100/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[10px] sm:text-xs font-bold text-base-content border border-base-200 shadow-md">
+              <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-base-200 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[10px] sm:text-xs font-bold text-base-content border border-base-300">
                 Lagos &amp; Abuja Digital Operations Hubs
               </div>
             </div>

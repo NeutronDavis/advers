@@ -23,8 +23,8 @@ export default function PremiumPlacementsSection() {
   ];
 
   return (
-    <section id="billboard-pillar" className="py-14 sm:py-24 bg-base-200/40 backdrop-blur-sm border-y border-base-200 perspective-2000">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 preserve-3d">
+    <section id="billboard-pillar" className="py-14 sm:py-24 bg-[var(--surface-page)] border-y border-base-300">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         
         <div className="mb-10 sm:mb-14 space-y-3 sm:space-y-4 text-center max-w-3xl mx-auto">
 
@@ -39,15 +39,15 @@ export default function PremiumPlacementsSection() {
 
         {/* Feature Highlights Pills */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 max-w-4xl mx-auto">
-          <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-base-100 border border-base-200 shadow-sm text-xs sm:text-sm font-semibold text-base-content">
+          <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-base-200 border border-base-300 shadow-sm text-xs sm:text-sm font-semibold text-base-content">
             <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
             <span>Zero Broker Red Tape</span>
           </div>
-          <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-base-100 border border-base-200 shadow-sm text-xs sm:text-sm font-semibold text-base-content">
+          <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-base-200 border border-base-300 shadow-sm text-xs sm:text-sm font-semibold text-base-content">
             <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
             <span>Synchronized Multi-Channel Campaigns</span>
           </div>
-          <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-base-100 border border-base-200 shadow-sm text-xs sm:text-sm font-semibold text-base-content">
+          <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-base-200 border border-base-300 shadow-sm text-xs sm:text-sm font-semibold text-base-content">
             <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
             <span>Verified Proof-of-Display Reports</span>
           </div>
@@ -58,13 +58,13 @@ export default function PremiumPlacementsSection() {
           {placements.map((item, idx) => (
             <div
               key={idx}
-              className="stagger-child glass-card p-4 sm:p-4.5 rounded-3xl shadow-3d group transition-all duration-500 hover:rotate-y-[-4deg] hover:-translate-y-1.5"
+              className="card bg-base-200 p-4 sm:p-4.5 rounded-2xl border border-base-300 group transition-colors hover:border-primary/40"
             >
-              <div className="aspect-[16/9] rounded-2xl overflow-hidden shadow-inner bg-base-300">
+              <div className="aspect-[16/9] rounded-xl overflow-hidden bg-[var(--surface-hover)]">
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div className="mt-4 px-2 space-y-1">

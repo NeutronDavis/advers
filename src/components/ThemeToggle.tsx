@@ -27,9 +27,15 @@ function applyTheme(preference: ThemePreference) {
 
 function readStoredPreference(): ThemePreference | null {
   if (typeof window === "undefined") return null;
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === "light" || stored === "dark" || stored === "system") {
-    return stored;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "light" || stored === "dark" || stored === "system") {
+      return stored;
+    }
+    const match = document.cookie.match(/(?:^|; )advers-theme=(light|dark|system)/);
+    if (match) return match[1] as ThemePreference;
+  } catch {
+    // Storage can be unavailable in private modes.
   }
   return null;
 }
@@ -67,7 +73,12 @@ export default function ThemeToggle({
 
   const choose = (next: ThemePreference) => {
     setActive(next);
-    localStorage.setItem(STORAGE_KEY, next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+      document.cookie = `advers-theme=${next}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+    } catch {
+      // Storage can be unavailable in private modes.
+    }
     applyTheme(next);
     if (typeof document !== "undefined") {
       (document.activeElement as HTMLElement | null)?.blur();

@@ -148,7 +148,7 @@ export default function PortalShell({
         <button
           type="button"
           onClick={() => setMobileNavOpen(false)}
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+          className="fixed inset-0 z-40 bg-[var(--advers-navy)]/40 lg:hidden"
           aria-label="Close side menu"
         />
       )}
@@ -401,7 +401,7 @@ export default function PortalShell({
       {/* MOBILE BOTTOM DOCK (daisyUI 5 dock component) */}
       <nav
         aria-label="Mobile Navigation"
-        className="dock dock-md lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--portal-surface)] backdrop-blur-xl border-t border-[var(--portal-line)] shadow-2xl py-1 pb-[max(6px,env(safe-area-inset-bottom))]"
+        className="dock dock-md lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--portal-surface)] border-t border-[var(--portal-line)] shadow-md py-1 pb-[max(6px,env(safe-area-inset-bottom))]"
       >
         {mobileDockTabs.map((tab) => {
           const Icon = tab.icon;

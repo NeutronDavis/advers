@@ -35,13 +35,13 @@ export default function LegalToc({ items }: { items: TocItem[] }) {
     `block rounded-lg px-2.5 py-1.5 text-[11px] leading-5 transition-colors ${
       activeId === id
         ? "bg-primary/10 font-bold text-primary"
-        : "text-base-content/60 hover:bg-base-200 hover:text-base-content"
+        : "text-base-content/60 hover:bg-[var(--surface-hover)] hover:text-base-content"
     }`;
 
   return (
     <>
       {/* Mobile: collapsed disclosure keeps the text in view */}
-      <details className="collapse collapse-arrow mb-6 rounded-2xl border border-base-300 bg-base-200/50 lg:hidden">
+      <details className="collapse collapse-arrow mb-6 rounded-2xl border border-base-300 bg-[var(--surface-hover)] lg:hidden">
         <summary className="collapse-title flex items-center gap-2 py-3 text-xs font-bold uppercase tracking-wider text-base-content/70">
           <List className="h-4 w-4" aria-hidden />
           On this page

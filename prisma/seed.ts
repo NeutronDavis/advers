@@ -1,6 +1,7 @@
 import { PrismaClient, ChannelType, CampaignStatus } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { createHash } from "crypto";
+import { seedRadioAdverts } from "../scripts/seed-radio-adverts";
 
 const prisma = new PrismaClient();
 
@@ -3501,6 +3502,8 @@ async function main() {
       privacyVersion: "1.0",
     },
   });
+
+  await seedRadioAdverts(prisma);
 
   console.log("✅ ADVERS database seeding completed successfully!");
 }

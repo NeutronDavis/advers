@@ -219,7 +219,7 @@ export default function SettingsClient({
                   required
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  className="input input-bordered w-full pl-10 bg-[var(--portal-soft)] border-[var(--portal-line)] text-sm h-11 rounded-xl"
+                  className="input input-bordered w-full pl-10 bg-[var(--surface-input)] border-[var(--portal-line)] text-sm h-11 rounded-xl"
                 />
                 <User className="w-4 h-4 text-[var(--portal-muted)] absolute left-3.5 top-3.5" />
               </div>
@@ -240,7 +240,7 @@ export default function SettingsClient({
                   value={company}
                   disabled={!isOwner}
                   onChange={(event) => setCompany(event.target.value)}
-                  className="input input-bordered w-full pl-10 bg-[var(--portal-soft)] border-[var(--portal-line)] text-sm h-11 rounded-xl disabled:opacity-70"
+                  className="input input-bordered w-full pl-10 bg-[var(--surface-input)] border-[var(--portal-line)] text-sm h-11 rounded-xl disabled:opacity-70"
                 />
                 <Building className="w-4 h-4 text-[var(--portal-muted)] absolute left-3.5 top-3.5" />
               </div>
@@ -280,7 +280,7 @@ export default function SettingsClient({
                     value={username}
                     onChange={(event) => setUsername(event.target.value)}
                     placeholder="your-handle"
-                    className="input input-bordered w-full bg-[var(--portal-soft)] border-[var(--portal-line)] text-sm h-11 rounded-xl"
+                    className="input input-bordered w-full bg-[var(--surface-input)] border-[var(--portal-line)] text-sm h-11 rounded-xl"
                   />
                 </div>
                 <p className="text-[10px] text-[var(--portal-muted)] mt-1">
@@ -301,7 +301,7 @@ export default function SettingsClient({
                   value={avatarUrl}
                   onChange={(event) => setAvatarUrl(event.target.value)}
                   placeholder="https://..."
-                  className="input input-bordered w-full bg-[var(--portal-soft)] border-[var(--portal-line)] text-sm h-11 rounded-xl"
+                  className="input input-bordered w-full bg-[var(--surface-input)] border-[var(--portal-line)] text-sm h-11 rounded-xl"
                 />
               </div>
             </div>
@@ -320,7 +320,7 @@ export default function SettingsClient({
                 type="email"
                 value={initial.email}
                 disabled
-                className="input input-bordered w-full bg-[var(--portal-soft)] border-[var(--portal-line)] text-sm h-11 rounded-xl opacity-70"
+                className="input input-bordered w-full bg-[var(--surface-input)] border-[var(--portal-line)] text-sm h-11 rounded-xl opacity-70"
               />
               <p className="text-[10px] text-[var(--portal-muted)] mt-1">
                 Contact support to change your login email.
@@ -341,7 +341,7 @@ export default function SettingsClient({
                   name="phone"
                   value={phone}
                   onChange={(event) => setPhone(event.target.value)}
-                  className="input input-bordered w-full pl-10 bg-[var(--portal-soft)] border-[var(--portal-line)] text-sm h-11 rounded-xl"
+                  className="input input-bordered w-full pl-10 bg-[var(--surface-input)] border-[var(--portal-line)] text-sm h-11 rounded-xl"
                 />
                 <Phone className="w-4 h-4 text-[var(--portal-muted)] absolute left-3.5 top-3.5" />
               </div>
@@ -352,7 +352,7 @@ export default function SettingsClient({
             <button
               type="submit"
               disabled={isPending}
-              className="btn bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] text-xs font-bold rounded-xl gap-2 shadow-md border-none px-6"
+              className="btn bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] text-xs font-bold rounded-xl gap-2 shadow-md border-none px-6"
             >
               {isPending ? (
                 <span className="loading loading-spinner loading-xs" />
@@ -461,7 +461,7 @@ export default function SettingsClient({
             type="button"
             onClick={savePreferences}
             disabled={prefsPending}
-            className="btn bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] text-xs font-bold rounded-xl gap-2 border-none px-6"
+            className="btn bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] text-xs font-bold rounded-xl gap-2 border-none px-6"
           >
             {prefsPending ? (
               <span className="loading loading-spinner loading-xs" />

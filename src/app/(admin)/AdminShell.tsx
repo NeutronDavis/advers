@@ -20,6 +20,7 @@ import {
   Megaphone,
   RefreshCw,
   Flag,
+  Radio,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { logoutAction } from "@/server/actions/auth";
@@ -73,6 +74,7 @@ export default function AdminShell({
       badge: "3 New",
     },
     { name: "Media Inventory", href: "/admin/inventory", icon: Tv },
+    { name: "Radio Adverts", href: "/admin/radio", icon: Radio },
     { name: "Channel Specs", href: "/admin/channel-specs", icon: SlidersHorizontal },
     { name: "Booster Jobs", href: "/admin/boosters/jobs", icon: Briefcase },
     { name: "Influencer Hub", href: "/admin/influencers", icon: Users },
@@ -96,12 +98,12 @@ export default function AdminShell({
   const roleLabel = user.role === "ADMIN" ? "Administrator" : "Staff member";
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-base-100 text-base-content flex flex-col lg:flex-row transition-colors duration-300">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[var(--surface-page)] text-[var(--text-primary)] flex flex-col lg:flex-row transition-colors duration-300">
       {/* Mobile Top Header Bar */}
-      <div className="lg:hidden flex items-center justify-between p-4 bg-base-100/90 border-b border-base-200 sticky top-0 z-40 backdrop-blur-md">
+      <div className="lg:hidden flex items-center justify-between p-4 bg-[var(--surface-card)] border-b border-[var(--border-default)] sticky top-0 z-40">
         <Link href="/admin" className="flex items-center gap-2.5">
           <img src="/logo.png" alt="Advers Logo" className="h-7 w-auto object-contain" />
-          <span className="font-extrabold text-base tracking-tight text-base-content">
+          <span className="font-extrabold text-base tracking-tight text-[var(--text-primary)]">
             Advers Media Operations
           </span>
         </Link>
@@ -109,7 +111,7 @@ export default function AdminShell({
           <ThemeToggle preference={user.themePreference} persist />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="btn btn-square btn-ghost btn-sm text-base-content"
+            className="btn btn-square btn-ghost btn-sm text-[var(--text-primary)]"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <SlidersHorizontal className="w-5 h-5" />}
@@ -133,7 +135,7 @@ export default function AdminShell({
                 className="h-8 w-auto object-contain group-hover:scale-105 transition-transform drop-shadow-sm"
               />
               <div>
-                <span className="text-lg font-extrabold tracking-tight text-base-content block leading-tight">
+                <span className="text-lg font-extrabold tracking-tight text-[var(--text-primary)] block leading-tight">
                   ADVERS
                 </span>
                 <span className="text-[10px] font-bold text-primary uppercase tracking-wider block">
@@ -143,7 +145,7 @@ export default function AdminShell({
             </Link>
             <button
               onClick={() => setMobileOpen(false)}
-              className="lg:hidden text-base-content/60 hover:text-base-content"
+              className="lg:hidden text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               aria-label="Close menu"
             >
               <X className="w-5 h-5" />
@@ -151,14 +153,14 @@ export default function AdminShell({
           </div>
 
           {/* User Profile Badge */}
-          <div className="p-3 bg-base-100 rounded-2xl border border-base-300/50 flex items-center justify-between shadow-xs">
+          <div className="p-3 bg-[var(--surface-hover)] rounded-2xl border border-[var(--border-default)] flex items-center justify-between">
             <div className="flex items-center gap-2.5 overflow-hidden">
               <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-extrabold text-xs shrink-0">
                 {initials(user.name)}
               </div>
               <div className="truncate">
-                <div className="text-xs font-bold text-base-content truncate">{user.name}</div>
-                <div className="text-[10px] text-base-content/60">{roleLabel}</div>
+                <div className="text-xs font-bold text-[var(--text-primary)] truncate">{user.name}</div>
+                <div className="text-[10px] text-[var(--text-secondary)]">{roleLabel}</div>
               </div>
             </div>
             <span className="w-2 h-2 rounded-full bg-success ring-4 ring-success/20 shrink-0" />
@@ -166,7 +168,7 @@ export default function AdminShell({
 
           {/* Nav List */}
           <div className="space-y-1">
-            <div className="text-[10px] font-bold text-base-content/50 uppercase tracking-wider px-3 mb-2">
+            <div className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider px-3 mb-2">
               Operations Control
             </div>
             {navigation.map((item) => {
@@ -181,18 +183,22 @@ export default function AdminShell({
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all ${
                     active
-                      ? "bg-primary text-primary-content font-bold shadow-md"
-                      : "text-base-content/70 hover:bg-base-100 hover:text-base-content"
+                      ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)] font-bold"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <Icon className="w-4 h-4 shrink-0" />
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        active ? "text-[var(--advers-orange)]" : "text-[var(--text-secondary)]"
+                      }`}
+                    />
                     <span>{item.name}</span>
                   </div>
                   {item.badge && (
                     <span
                       className={`badge badge-xs font-bold ${
-                        active ? "bg-[var(--color-base-100)] text-[var(--color-primary)]" : "badge-warning badge-soft"
+                        active ? "bg-[var(--surface-card)] text-[var(--advers-orange)] border-none" : "badge-warning badge-soft"
                       }`}
                     >
                       {item.badge}
@@ -205,12 +211,12 @@ export default function AdminShell({
         </div>
 
         {/* Sidebar Footer */}
-        <div className="p-5 border-t border-base-300/50 space-y-3">
+        <div className="p-5 border-t border-[var(--border-default)] space-y-3">
 
           <form action={logoutAction}>
             <button
               type="submit"
-              className="btn btn-ghost btn-sm w-full justify-start text-xs font-bold text-base-content/70 hover:text-error rounded-xl gap-2"
+              className="btn btn-ghost btn-sm w-full justify-start text-xs font-bold text-[var(--text-secondary)] hover:text-error rounded-xl gap-2"
             >
               <LogOut className="w-4 h-4" />
               <span>Sign out</span>
@@ -218,7 +224,7 @@ export default function AdminShell({
           </form>
 
           <div className="flex items-center justify-between pt-1">
-            <span className="text-[10px] text-base-content/40 font-mono">ADVERS BACKOFFICE</span>
+            <span className="text-[10px] text-[var(--text-muted)] font-mono">ADVERS BACKOFFICE</span>
             <ThemeToggle preference={user.themePreference} persist placement="top" />
           </div>
         </div>
@@ -234,7 +240,7 @@ export default function AdminShell({
       {/* Mobile Admin Bottom Dock (< lg) */}
       <nav
         aria-label="Admin Navigation"
-        className="dock dock-md lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-base-100/95 backdrop-blur-xl border-t border-base-200 shadow-2xl py-1 pb-[max(6px,env(safe-area-inset-bottom))]"
+        className="dock dock-md lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--surface-card)] border-t border-[var(--border-default)] shadow-md py-1 pb-[max(6px,env(safe-area-inset-bottom))]"
       >
         {mobileDockTabs.map((tab) => {
           const Icon = tab.icon;
@@ -244,7 +250,7 @@ export default function AdminShell({
               key={tab.name}
               href={tab.href}
               className={`flex flex-col items-center justify-center ${
-                active ? "dock-active text-primary font-bold" : "text-base-content/60"
+                active ? "dock-active text-[var(--advers-orange)] font-bold" : "text-[var(--text-secondary)]"
               }`}
             >
               <span className="indicator">

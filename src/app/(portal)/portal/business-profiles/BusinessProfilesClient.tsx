@@ -146,7 +146,7 @@ export default function BusinessProfilesClient({
             <button
               type="button"
               onClick={openCreate}
-              className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5"
+              className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5"
             >
               <Plus className="w-4 h-4" />
               <span>Add profile</span>
@@ -209,7 +209,7 @@ export default function BusinessProfilesClient({
                   setForm((current) => ({ ...current, name: event.target.value }))
                 }
                 placeholder="e.g. Adebayo Holdings — Lekki Branch"
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
 
@@ -228,7 +228,7 @@ export default function BusinessProfilesClient({
                   setForm((current) => ({ ...current, category: event.target.value }))
                 }
                 placeholder="e.g. Retail, Real Estate, Food"
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
 
@@ -247,7 +247,7 @@ export default function BusinessProfilesClient({
                   setForm((current) => ({ ...current, location: event.target.value }))
                 }
                 placeholder="e.g. Lekki, Lagos"
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
 
@@ -266,7 +266,7 @@ export default function BusinessProfilesClient({
                   setForm((current) => ({ ...current, branches: event.target.value }))
                 }
                 placeholder={"Lekki Phase 1\nVictoria Island\nPort Harcourt GRA"}
-                className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
           </div>
@@ -282,7 +282,7 @@ export default function BusinessProfilesClient({
             <button
               type="submit"
               disabled={isPending}
-              className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold px-5"
+              className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold px-5"
             >
               {isPending ? (
                 <span className="loading loading-spinner loading-xs" />

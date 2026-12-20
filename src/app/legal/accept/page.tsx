@@ -34,8 +34,8 @@ export default async function AcceptLegalPage({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-base-100 text-base-content">
-      <header className="border-b border-base-200 bg-base-200/40">
+    <div className="flex min-h-screen flex-col bg-[var(--surface-page)] text-[var(--text-primary)]">
+      <header className="border-b border-base-300 bg-[var(--surface-page)]">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <Image src="/logo.png" alt="Advers" width={32} height={32} className="h-8 w-auto" />
@@ -63,7 +63,7 @@ export default async function AcceptLegalPage({
             </p>
           </div>
 
-          <div className="card rounded-3xl border border-base-300 bg-base-200/30 p-5 sm:p-7">
+          <div className="card rounded-3xl border border-base-300 bg-base-200 p-5 sm:p-7">
             <AcceptLegalForm
               next={destination}
               termsVersion={TERMS_VERSION}

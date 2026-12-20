@@ -2,6 +2,7 @@ import type { Campaign as CampaignRecord } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { AuthSessionUser } from "@/lib/types/dto";
 import { campaignStatusLabel } from "@/lib/campaign-status";
+import { radioBookingStatusLabel } from "@/lib/radio-status";
 import {
   CHANNEL_LABELS,
   channelIcon,
@@ -40,8 +41,21 @@ function mapStatus(status: CampaignRecord["status"]): CampaignViewStatus {
   }
 }
 
-export function mapCampaignRecord(record: CampaignRecord): Campaign {
+export function mapCampaignRecord(
+  record: CampaignRecord & { radioBooking?: { status: string } | null }
+): Campaign {
   const channel = CHANNEL_LABELS[record.channel] || record.channel;
+  let status = mapStatus(record.status);
+  let statusLabel = campaignStatusLabel(record.status);
+  if (record.radioBooking) {
+    statusLabel = radioBookingStatusLabel(record.radioBooking.status);
+    if (record.radioBooking.status === "IN_REVIEW") status = "IN_REVIEW";
+    else if (["APPROVED", "AWAITING_PAYMENT", "PAID"].includes(record.radioBooking.status)) {
+      status = "ACTIVE";
+    } else if (["REJECTED", "CANCELLED"].includes(record.radioBooking.status)) {
+      status = "CANCELLED";
+    }
+  }
   return {
     id: record.id,
     name: record.name,
@@ -50,9 +64,9 @@ export function mapCampaignRecord(record: CampaignRecord): Campaign {
     budget: record.budget,
     duration: record.duration,
     goal: record.objective,
-    status: mapStatus(record.status),
+    status,
     rawStatus: record.status,
-    statusLabel: campaignStatusLabel(record.status),
+    statusLabel,
     createdAt: record.createdAt.toISOString().split("T")[0],
     icon: channelIcon(channel),
   };
@@ -65,6 +79,7 @@ export async function getCampaignsForUser(
     where: user.clientId
       ? { OR: [{ userId: user.id }, { clientId: user.clientId }] }
       : { userId: user.id },
+    include: { radioBooking: { select: { status: true } } },
     orderBy: { createdAt: "desc" },
   });
 

@@ -84,7 +84,7 @@ export default function MarketplaceModerationClient({
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="border-b border-base-200 pb-2">
+      <div className="border-b border-base-300 pb-2">
         <div className="text-[10px] font-black uppercase tracking-widest text-primary">
           AdBooster marketplace
         </div>
@@ -117,7 +117,7 @@ export default function MarketplaceModerationClient({
           { label: "Verified boosters", value: data.totals.verifiedBoosters, icon: <BadgeCheck className="h-4 w-4" /> },
           { label: "Sponsored", value: data.totals.sponsoredBoosters, icon: <Star className="h-4 w-4" /> },
         ].map((item) => (
-          <div key={item.label} className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+          <div key={item.label} className="card border border-base-300 bg-base-200 p-4 shadow-xs">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-base-content/60">
               <span>{item.label}</span>
               <span className="text-primary">{item.icon}</span>
@@ -143,7 +143,7 @@ export default function MarketplaceModerationClient({
       </div>
 
       {tab === "COMMENTS" && (
-        <section className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+        <section className="card border border-base-300 bg-base-200 p-4 shadow-xs">
           {data.pendingComments.length > 0 && (
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="text-[11px] text-base-content/60">
@@ -196,7 +196,7 @@ export default function MarketplaceModerationClient({
               </p>
             )}
             {data.pendingComments.map((comment) => (
-              <div key={comment.id} className="rounded-2xl border border-base-200 p-4">
+              <div key={comment.id} className="rounded-2xl border border-base-300 p-4">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-2">
                     <input
@@ -271,7 +271,7 @@ export default function MarketplaceModerationClient({
       )}
 
       {tab === "REVIEWS" && (
-        <section className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+        <section className="card border border-base-300 bg-base-200 p-4 shadow-xs">
           {data.pendingReviews.length > 0 && (
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="text-[11px] text-base-content/60">
@@ -324,7 +324,7 @@ export default function MarketplaceModerationClient({
               </p>
             )}
             {data.pendingReviews.map((review) => (
-              <div key={review.id} className="rounded-2xl border border-base-200 p-4">
+              <div key={review.id} className="rounded-2xl border border-base-300 p-4">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-start gap-2">
                     <input
@@ -409,7 +409,7 @@ export default function MarketplaceModerationClient({
       )}
 
       {tab === "REPORTS" && (
-        <section className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+        <section className="card border border-base-300 bg-base-200 p-4 shadow-xs">
           <div className="space-y-3">
             {data.reports.length === 0 && (
               <p className="py-8 text-center text-xs text-base-content/60">
@@ -417,7 +417,7 @@ export default function MarketplaceModerationClient({
               </p>
             )}
             {data.reports.map((report) => (
-              <div key={report.id} className="rounded-2xl border border-base-200 p-4">
+              <div key={report.id} className="rounded-2xl border border-base-300 p-4">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
@@ -506,7 +506,7 @@ export default function MarketplaceModerationClient({
       )}
 
       {tab === "RANKING" && (
-        <section className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+        <section className="card border border-base-300 bg-base-200 p-4 shadow-xs">
           <p className="text-[11px] text-base-content/60">
             Manual boosts are clamped to ±20 points and applied after the
             quality score. Sponsored profiles stay visibly labelled as sponsored.
@@ -515,7 +515,7 @@ export default function MarketplaceModerationClient({
             {boosterRows.map((row) => (
               <div
                 key={row.id}
-                className="grid gap-2 rounded-2xl border border-base-200 p-3 lg:grid-cols-[1fr_120px_120px_1fr_auto] lg:items-end"
+                className="grid gap-2 rounded-2xl border border-base-300 p-3 lg:grid-cols-[1fr_120px_120px_1fr_auto] lg:items-end"
               >
                 <div>
                   <div className="text-xs font-bold">{row.displayName}</div>

@@ -356,7 +356,7 @@ export default function CampaignCreateModal() {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[var(--advers-navy)]/60 backdrop-blur-sm animate-fadeIn">
       <div className="absolute inset-0" onClick={closeCreateModal} />
 
       <div className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-[var(--portal-surface)] text-[var(--portal-ink)] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-[var(--portal-line)] z-10 p-5 sm:p-7 space-y-5">
@@ -430,7 +430,7 @@ export default function CampaignCreateModal() {
                   placeholder="e.g. Q4 Festive Mega Promo / Lekki Toll Display"
                   value={form.name}
                   onChange={(event) => update("name", event.target.value)}
-                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                 />
               </div>
 
@@ -444,7 +444,7 @@ export default function CampaignCreateModal() {
                     required
                     value={form.channel}
                     onChange={(event) => changeChannel(event.target.value)}
-                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   >
                     <option value="">Choose a channel</option>
                     <option value="Digital billboards">Digital billboards (DOOH)</option>
@@ -467,7 +467,7 @@ export default function CampaignCreateModal() {
                     required
                     value={form.location}
                     onChange={(event) => update("location", event.target.value)}
-                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   >
                     <option value="">Select location</option>
                     <option value="Lagos (Lekki / Victoria Island / Ikeja)">
@@ -497,7 +497,7 @@ export default function CampaignCreateModal() {
                     id="campProfile"
                     value={form.businessProfileId}
                     onChange={(event) => update("businessProfileId", event.target.value)}
-                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   >
                     <option value="">Account default</option>
                     {businessProfiles.map((profile) => (
@@ -527,7 +527,7 @@ export default function CampaignCreateModal() {
                     placeholder="e.g. 150000"
                     value={form.budget}
                     onChange={(event) => update("budget", event.target.value)}
-                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   />
                 </div>
               </div>
@@ -541,7 +541,7 @@ export default function CampaignCreateModal() {
                     id="campDuration"
                     value={form.duration}
                     onChange={(event) => update("duration", event.target.value)}
-                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   >
                     <option value="1-3 days">1–3 days (Hype flight)</option>
                     <option value="1 week">1 week</option>
@@ -559,7 +559,7 @@ export default function CampaignCreateModal() {
                     id="campGoal"
                     value={form.goal}
                     onChange={(event) => update("goal", event.target.value)}
-                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   >
                     <option value="Brand awareness">Brand awareness &amp; visibility</option>
                     <option value="Promote a product or service">
@@ -594,7 +594,7 @@ export default function CampaignCreateModal() {
                     value={form.productService}
                     onChange={(event) => update("productService", event.target.value)}
                     placeholder="e.g. Solar inverter installation"
-                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   />
                 </div>
 
@@ -608,7 +608,7 @@ export default function CampaignCreateModal() {
                     value={form.targetAudience}
                     onChange={(event) => update("targetAudience", event.target.value)}
                     placeholder="e.g. Urban homeowners and business owners in Lagos"
-                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   />
                 </div>
               </div>
@@ -624,7 +624,7 @@ export default function CampaignCreateModal() {
                       type="date"
                       value={form.startDate}
                       onChange={(event) => update("startDate", event.target.value)}
-                      className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)] pl-10"
+                      className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)] pl-10"
                     />
                     <CalendarDays className="w-4 h-4 text-[var(--portal-muted)] absolute left-3.5 top-3.5" />
                   </div>
@@ -640,7 +640,7 @@ export default function CampaignCreateModal() {
                       type="date"
                       value={form.endDate}
                       onChange={(event) => update("endDate", event.target.value)}
-                      className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)] pl-10"
+                      className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)] pl-10"
                     />
                     <CalendarDays className="w-4 h-4 text-[var(--portal-muted)] absolute left-3.5 top-3.5" />
                   </div>
@@ -701,7 +701,7 @@ export default function CampaignCreateModal() {
                       value={form.contactName}
                       onChange={(event) => update("contactName", event.target.value)}
                       placeholder="Campaign contact"
-                      className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)] pl-10"
+                      className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)] pl-10"
                     />
                     <User className="w-4 h-4 text-[var(--portal-muted)] absolute left-3.5 top-3.5" />
                   </div>
@@ -717,7 +717,7 @@ export default function CampaignCreateModal() {
                     value={form.contactPhone}
                     onChange={(event) => update("contactPhone", event.target.value)}
                     placeholder="+234 800 000 0000"
-                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   />
                 </div>
               </div>
@@ -732,7 +732,7 @@ export default function CampaignCreateModal() {
                   value={form.contactEmail}
                   onChange={(event) => update("contactEmail", event.target.value)}
                   placeholder="campaigns@company.ng"
-                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                 />
               </div>
 
@@ -748,7 +748,7 @@ export default function CampaignCreateModal() {
                       value={form.creativeAssetUrl}
                       onChange={(event) => update("creativeAssetUrl", event.target.value)}
                       placeholder="https://drive.google.com/..."
-                      className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)] pl-10"
+                      className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)] pl-10"
                     />
                     <ImageIcon className="w-4 h-4 text-[var(--portal-muted)] absolute left-3.5 top-3.5" />
                   </div>
@@ -764,7 +764,7 @@ export default function CampaignCreateModal() {
                     value={form.creativeAssetType}
                     onChange={(event) => update("creativeAssetType", event.target.value)}
                     placeholder="e.g. MP4 1080x1920, 15s"
-                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                   />
                 </div>
               </div>
@@ -779,7 +779,7 @@ export default function CampaignCreateModal() {
                   value={form.notes}
                   onChange={(event) => update("notes", event.target.value)}
                   placeholder="Any special instructions, preferred slots, or creative notes."
-                  className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                  className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                 />
               </div>
 
@@ -868,7 +868,7 @@ export default function CampaignCreateModal() {
                 <button
                   type="button"
                   onClick={goNext}
-                  className="btn btn-sm text-xs font-black bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] rounded-xl px-5 shadow-md flex items-center gap-1.5"
+                  className="btn btn-sm text-xs font-black bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] rounded-xl px-5 shadow-md flex items-center gap-1.5"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -910,7 +910,7 @@ function AssetPreview({ asset }: { asset: MediaAssetDTO }) {
       <video
         src={asset.url}
         controls
-        className="max-h-48 w-full rounded-xl border border-[var(--portal-line)] bg-black"
+        className="max-h-48 w-full rounded-xl border border-[var(--portal-line)] bg-[var(--surface-card)] text-[var(--text-primary)]"
       />
     );
   }
@@ -1023,7 +1023,7 @@ function ChannelFieldInput({
         <>
           {label}
           <textarea
-            className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--portal-surface)]"
+            className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             rows={3}
             value={value}
             onChange={(event) => onChange(event.target.value)}
@@ -1033,7 +1033,7 @@ function ChannelFieldInput({
         <>
           {label}
           <select
-            className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-surface)]"
+            className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             value={value}
             onChange={(event) => onChange(event.target.value)}
           >
@@ -1056,7 +1056,7 @@ function ChannelFieldInput({
                   ? "date"
                   : "text"
             }
-            className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-surface)]"
+            className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             value={value}
             onChange={(event) => onChange(event.target.value)}
           />

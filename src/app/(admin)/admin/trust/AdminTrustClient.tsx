@@ -60,7 +60,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Trust &amp; safety
@@ -104,7 +104,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
       </div>
 
       {tab === "VERIFICATIONS" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
           <div>
             <h2 className="text-base font-bold">Booster verification queue</h2>
             <p className="text-xs text-base-content/60">
@@ -128,7 +128,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
                 return (
                   <div
                     key={profile.id}
-                    className="p-4 rounded-2xl border border-base-200 space-y-3"
+                    className="p-4 rounded-2xl border border-base-300 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
@@ -161,7 +161,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
                     )}
 
                     {profile.notes && (
-                      <div className="p-2.5 rounded-xl bg-base-200/50 text-[11px] text-base-content/70">
+                      <div className="p-2.5 rounded-xl bg-[var(--surface-hover)] text-[11px] text-base-content/70">
                         {profile.notes}
                       </div>
                     )}
@@ -178,7 +178,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
                             href={document}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="badge badge-sm bg-base-200 border-none font-medium hover:bg-base-300"
+                            className="badge badge-sm bg-[var(--surface-hover)] border-none font-medium hover:bg-[var(--surface-hover)]"
                           >
                             Document {index + 1}
                           </a>
@@ -186,7 +186,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
                       )}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-base-200">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-base-300">
                       <label className="space-y-1">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-base-content/50">
                           Approved level
@@ -283,7 +283,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
       )}
 
       {tab === "RATINGS" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
           <div>
             <h2 className="text-base font-bold">Rating moderation</h2>
             <p className="text-xs text-base-content/60">
@@ -296,7 +296,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
               No ratings are waiting for moderation.
             </div>
           ) : (
-            <div className="divide-y divide-base-200">
+            <div className="divide-y divide-base-300">
               {data.ratings.map((rating) => (
                 <div
                   key={rating.id}
@@ -370,7 +370,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
       )}
 
       {tab === "DISPUTES" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
           <div>
             <h2 className="text-base font-bold">Open disputes</h2>
             <p className="text-xs text-base-content/60">
@@ -387,7 +387,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
               {data.disputes.map((dispute) => (
                 <div
                   key={dispute.id}
-                  className="p-4 rounded-2xl border border-base-200 space-y-2"
+                  className="p-4 rounded-2xl border border-base-300 space-y-2"
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="badge badge-xs badge-error badge-soft font-bold">
@@ -470,7 +470,7 @@ export default function AdminTrustClient({ data }: { data: AdminTrustData }) {
         </div>
       )}
 
-      <div className="p-3 rounded-2xl bg-base-200/50 text-[11px] text-base-content/60 flex items-start gap-2">
+      <div className="p-3 rounded-2xl bg-[var(--surface-hover)] text-[11px] text-base-content/60 flex items-start gap-2">
         <ShieldAlert className="w-4 h-4 text-warning shrink-0" />
         <span>
           Verification documents are private. Only authorised Advers trust and

@@ -69,7 +69,7 @@ export default function ProjectsGrid({
 
         <Link
           href="/portal/explore"
-          className="btn bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] text-xs font-bold rounded-xl border-none shadow-md gap-2 shrink-0"
+          className="btn bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] text-xs font-bold rounded-xl border-none shadow-md gap-2 shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Explore channels</span>
@@ -77,7 +77,7 @@ export default function ProjectsGrid({
       </div>
 
       {/* Filter & Search Controls */}
-      <div className="bg-base-100 p-4 rounded-3xl border border-base-200 shadow-3d space-y-3">
+      <div className="bg-base-200 p-4 rounded-3xl border border-base-300 shadow-3d space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {/* Search Input */}
           <div className="relative sm:col-span-2">
@@ -86,7 +86,7 @@ export default function ProjectsGrid({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by project name, ID, or package..."
-              className="input input-bordered w-full pl-10 bg-base-200/50 text-xs h-10 rounded-xl focus:border-primary"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-xs h-10 rounded-xl focus:border-primary"
             />
             <Search className="w-4 h-4 text-base-content/40 absolute left-3.5 top-3" />
           </div>
@@ -95,7 +95,7 @@ export default function ProjectsGrid({
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="select select-bordered w-full bg-base-200/50 text-xs h-10 min-h-0 rounded-xl"
+            className="select select-bordered w-full bg-[var(--surface-input)] text-xs h-10 min-h-0 rounded-xl"
           >
             <option value="ALL">All Categories</option>
             <option value="DIGITAL_PACKAGE">Digital Campaigns</option>
@@ -108,7 +108,7 @@ export default function ProjectsGrid({
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            className="select select-bordered w-full bg-base-200/50 text-xs h-10 min-h-0 rounded-xl"
+            className="select select-bordered w-full bg-[var(--surface-input)] text-xs h-10 min-h-0 rounded-xl"
           >
             <option value="ALL">All Statuses</option>
             <option value="ONBOARDING_IN_PROGRESS">In Onboarding</option>
@@ -121,8 +121,8 @@ export default function ProjectsGrid({
 
       {/* Dynamic Projects Grid */}
       {filteredProjects.length === 0 ? (
-        <div className="bg-base-100 p-12 rounded-3xl border border-base-200 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-base-200 flex items-center justify-center mx-auto text-base-content/40">
+        <div className="bg-base-200 p-12 rounded-3xl border border-base-300 text-center space-y-3">
+          <div className="w-12 h-12 rounded-full bg-[var(--surface-hover)] flex items-center justify-center mx-auto text-base-content/40">
             <Search className="w-6 h-6" />
           </div>
           <h3 className="text-base font-extrabold text-base-content">No active projects found</h3>
@@ -145,11 +145,11 @@ export default function ProjectsGrid({
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="bg-base-100 rounded-3xl border border-base-200 shadow-3d hover:border-primary/40 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+              className="bg-base-200 rounded-3xl border border-base-300 shadow-3d hover:border-primary/40 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
             >
               <div>
                 {/* Image Banner Header */}
-                <div className="relative h-44 w-full bg-base-200 overflow-hidden">
+                <div className="relative h-44 w-full bg-[var(--surface-hover)] overflow-hidden">
                   <img
                     src={project.image}
                     alt={project.name}
@@ -159,7 +159,7 @@ export default function ProjectsGrid({
 
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 right-3 flex justify-between items-center z-10">
-                    <span className="badge bg-base-100/90 backdrop-blur-md text-[10px] font-extrabold border-none shadow-xs flex items-center gap-1.5 text-base-content">
+                    <span className="badge bg-base-200 text-[10px] font-extrabold border-none flex items-center gap-1.5 text-base-content">
                       {project.category === "BILLBOARD" ? (
                         <Tv className="w-3 h-3 text-[var(--color-warning)]" />
                       ) : project.category === "CARE_PLAN" ? (
@@ -198,7 +198,7 @@ export default function ProjectsGrid({
                   </h3>
 
                   {/* Onboarding Progress Bar */}
-                  <div className="space-y-1.5 bg-base-200/40 p-3 rounded-2xl border border-base-200">
+                  <div className="space-y-1.5 bg-[var(--surface-hover)] p-3 rounded-2xl border border-base-300">
                     <div className="flex justify-between text-[11px] font-bold text-base-content/80">
                       <span>Production Progress</span>
                       <span className="text-primary">{project.progress}%</span>
@@ -218,7 +218,7 @@ export default function ProjectsGrid({
                     </div>
                   )}
 
-                  <div className="text-[11px] font-bold text-base-content/60 pt-2 border-t border-base-200">
+                  <div className="text-[11px] font-bold text-base-content/60 pt-2 border-t border-base-300">
                     {project.deliveryOrRenewal}
                   </div>
                 </div>

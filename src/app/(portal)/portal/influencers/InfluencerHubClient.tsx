@@ -77,14 +77,14 @@ export default function InfluencerHubClient({
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search creators, handles or platforms..."
-              className="input input-bordered w-full pl-10 bg-[var(--portal-soft)] border-[var(--portal-line)] text-xs h-10 rounded-xl"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] border-[var(--portal-line)] text-xs h-10 rounded-xl"
             />
             <Search className="w-4 h-4 text-[var(--portal-muted)] absolute left-3.5 top-3" />
           </div>
           <select
             value={niche}
             onChange={(event) => setNiche(event.target.value)}
-            className="select select-bordered w-full bg-[var(--portal-soft)] border-[var(--portal-line)] text-xs h-10 min-h-0 rounded-xl"
+            className="select select-bordered w-full bg-[var(--surface-input)] border-[var(--portal-line)] text-xs h-10 min-h-0 rounded-xl"
           >
             <option value="ALL">All niches</option>
             {niches.map((item) => (

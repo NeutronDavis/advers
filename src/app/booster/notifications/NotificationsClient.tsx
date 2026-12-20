@@ -36,7 +36,7 @@ export default function NotificationsClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             In-app notifications
@@ -67,7 +67,7 @@ export default function NotificationsClient({
       </div>
 
       {notifications.length === 0 ? (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-12 text-center space-y-3">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-12 text-center space-y-3">
           <Bell className="w-8 h-8 text-base-content/30 mx-auto" />
           <h2 className="text-base font-bold">No notifications yet</h2>
           <p className="text-xs text-base-content/60 max-w-sm mx-auto">
@@ -82,7 +82,7 @@ export default function NotificationsClient({
               key={notification.id}
               className={`card rounded-2xl border p-4 shadow-xs ${
                 notification.readAt
-                  ? "bg-base-100 border-base-200"
+                  ? "bg-base-200 border-base-300"
                   : "bg-primary/5 border-primary/20"
               }`}
             >

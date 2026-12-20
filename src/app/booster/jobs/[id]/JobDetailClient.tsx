@@ -107,7 +107,7 @@ export default function JobDetailClient({
         Back to marketplace
       </Link>
 
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-3 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-3 border-b border-base-300">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="badge badge-sm badge-primary badge-soft font-bold">
@@ -161,7 +161,7 @@ export default function JobDetailClient({
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
             <h2 className="text-base font-bold flex items-center gap-2">
               <Briefcase className="w-4 h-4 text-primary" />
               Job brief
@@ -170,13 +170,13 @@ export default function JobDetailClient({
               {job.description}
             </p>
             {job.scope && (
-              <div className="p-3 rounded-2xl bg-base-200/50 text-xs text-base-content/70 whitespace-pre-line">
+              <div className="p-3 rounded-2xl bg-[var(--surface-hover)] text-xs text-base-content/70 whitespace-pre-line">
                 {job.scope}
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3 rounded-2xl bg-base-200/40">
+              <div className="p-3 rounded-2xl bg-[var(--surface-hover)]">
                 <div className="text-[10px] font-bold uppercase text-base-content/50">
                   Location
                 </div>
@@ -185,7 +185,7 @@ export default function JobDetailClient({
                   {job.isRemote ? "Remote" : job.location}
                 </div>
               </div>
-              <div className="p-3 rounded-2xl bg-base-200/40">
+              <div className="p-3 rounded-2xl bg-[var(--surface-hover)]">
                 <div className="text-[10px] font-bold uppercase text-base-content/50">
                   Deadline
                 </div>
@@ -194,7 +194,7 @@ export default function JobDetailClient({
                   {job.deadline ? formatDate(job.deadline) : "Flexible"}
                 </div>
               </div>
-              <div className="p-3 rounded-2xl bg-base-200/40">
+              <div className="p-3 rounded-2xl bg-[var(--surface-hover)]">
                 <div className="text-[10px] font-bold uppercase text-base-content/50">
                   Verification
                 </div>
@@ -214,7 +214,7 @@ export default function JobDetailClient({
                   {job.requiredSkills.map((skill) => (
                     <span
                       key={skill}
-                      className="badge badge-sm bg-base-200 border-none font-bold"
+                      className="badge badge-sm bg-[var(--surface-hover)] border-none font-bold"
                     >
                       {skill}
                     </span>
@@ -247,7 +247,7 @@ export default function JobDetailClient({
           {canApply && (
             <form
               onSubmit={submitApplication}
-              className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
+              className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
             >
               <div>
                 <h2 className="text-base font-bold flex items-center gap-2">
@@ -268,7 +268,7 @@ export default function JobDetailClient({
                   value={coverNote}
                   onChange={(event) => setCoverNote(event.target.value)}
                   placeholder="Relevant experience, availability and approach..."
-                  className="textarea textarea-bordered w-full text-sm rounded-xl bg-base-200/50"
+                  className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
                 />
               </div>
               <div className="space-y-1">
@@ -282,7 +282,7 @@ export default function JobDetailClient({
                   value={proposedFee}
                   onChange={(event) => setProposedFee(event.target.value)}
                   placeholder="Leave blank to accept the posted budget"
-                  className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
                 />
               </div>
               <button
@@ -301,7 +301,7 @@ export default function JobDetailClient({
           )}
 
           {job.application && !canApply && (
-            <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 shadow-xs space-y-3">
+            <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-bold">Your application</h2>
                 <span className="badge badge-sm badge-primary badge-soft font-bold">
@@ -315,7 +315,7 @@ export default function JobDetailClient({
                   : ""}
               </div>
               {job.application.coverNote && (
-                <div className="p-3 rounded-2xl bg-base-200/40 text-xs text-base-content/70">
+                <div className="p-3 rounded-2xl bg-[var(--surface-hover)] text-xs text-base-content/70">
                   {job.application.coverNote}
                 </div>
               )}
@@ -359,7 +359,7 @@ export default function JobDetailClient({
           {canSubmitProof && (
             <form
               onSubmit={submitProof}
-              className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
+              className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
             >
               <div>
                 <h2 className="text-base font-bold flex items-center gap-2">
@@ -381,7 +381,7 @@ export default function JobDetailClient({
                   value={files}
                   onChange={(event) => setFiles(event.target.value)}
                   placeholder={"https://drive.google.com/...\nhttps://photos.app/..."}
-                  className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+                  className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
                 />
               </div>
               <div className="space-y-1">
@@ -394,7 +394,7 @@ export default function JobDetailClient({
                   value={notes}
                   onChange={(event) => setNotes(event.target.value)}
                   placeholder="What was delivered and where?"
-                  className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+                  className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
                 />
               </div>
               <div className="space-y-1">
@@ -407,7 +407,7 @@ export default function JobDetailClient({
                   value={locationEvidence}
                   onChange={(event) => setLocationEvidence(event.target.value)}
                   placeholder="e.g. GPS coordinates or address confirmation"
-                  className="input input-bordered w-full text-xs rounded-xl bg-base-200/50"
+                  className="input input-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
                 />
               </div>
               <button
@@ -426,12 +426,12 @@ export default function JobDetailClient({
           )}
 
           {job.deliverables.length > 0 && (
-            <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+            <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
               <h2 className="text-base font-bold flex items-center gap-2">
                 <FileCheck className="w-4 h-4 text-success" />
                 Deliverable history
               </h2>
-              <div className="divide-y divide-base-200">
+              <div className="divide-y divide-base-300">
                 {job.deliverables.map((deliverable) => (
                   <div key={deliverable.id} className="py-3 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -462,7 +462,7 @@ export default function JobDetailClient({
                           href={file}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="badge badge-sm bg-base-200 border-none font-medium hover:bg-base-300"
+                          className="badge badge-sm bg-[var(--surface-hover)] border-none font-medium hover:bg-[var(--surface-hover)]"
                         >
                           Evidence link
                         </a>
@@ -481,7 +481,7 @@ export default function JobDetailClient({
         </div>
 
         <div className="space-y-6">
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 shadow-xs space-y-3">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 shadow-xs space-y-3">
             <h2 className="text-sm font-bold">Posted by</h2>
             <div className="text-xs space-y-1.5">
               <div className="flex justify-between gap-2">

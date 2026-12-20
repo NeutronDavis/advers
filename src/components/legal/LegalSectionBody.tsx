@@ -29,7 +29,7 @@ export function LegalBlockView({ block }: { block: LegalBlock }) {
           {block.items.map((item, index) => (
             <div
               key={index}
-              className="rounded-2xl border border-base-300 bg-base-200/40 p-3.5 sm:p-4"
+              className="rounded-2xl border border-base-300 bg-[var(--surface-hover)] p-3.5 sm:p-4"
             >
               <dt className="text-sm font-bold text-base-content">
                 <LegalText text={item.term} />
@@ -51,7 +51,7 @@ export function LegalBlockView({ block }: { block: LegalBlock }) {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full items-start justify-between gap-2 rounded-2xl border border-base-300 bg-base-200/40 p-3.5 transition-colors hover:border-primary/40 hover:bg-base-200"
+                className="group flex h-full items-start justify-between gap-2 rounded-2xl border border-base-300 bg-[var(--surface-hover)] p-3.5 transition-colors hover:border-primary/40 hover:bg-[var(--surface-hover)]"
               >
                 <span className="min-w-0">
                   <span className="block text-xs font-black uppercase tracking-wider text-base-content">
@@ -80,7 +80,7 @@ export function LegalBlockView({ block }: { block: LegalBlock }) {
                 {block.head.map((cell, index) => (
                   <th
                     key={index}
-                    className="bg-base-200 text-[11px] font-bold uppercase tracking-wider text-base-content/70"
+                    className="bg-[var(--surface-hover)] text-[11px] font-bold uppercase tracking-wider text-base-content/70"
                   >
                     <LegalText text={cell} />
                   </th>

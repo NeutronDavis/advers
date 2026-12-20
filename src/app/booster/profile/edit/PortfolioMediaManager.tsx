@@ -78,7 +78,7 @@ export default function PortfolioMediaManager({
   };
 
   return (
-    <section className="card mt-6 border border-base-200 bg-base-100 p-6 shadow-xs space-y-4">
+    <section className="card mt-6 border border-base-300 bg-base-200 p-6 shadow-xs space-y-4">
       <div>
         <h2 className="text-sm font-bold flex items-center gap-2">
           <ImageIcon className="h-4 w-4 text-primary" />
@@ -95,7 +95,7 @@ export default function PortfolioMediaManager({
           {items.map((item) => (
             <div
               key={item.id}
-              className="overflow-hidden rounded-2xl border border-base-200"
+              className="overflow-hidden rounded-2xl border border-base-300"
             >
               {item.mediaUrl && (
                 <img

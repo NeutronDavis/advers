@@ -66,7 +66,7 @@ export default function AdminAdBoostersPage() {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Crowd Referral Oversight
@@ -90,7 +90,7 @@ export default function AdminAdBoostersPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="card bg-base-100 border border-base-200 rounded-2xl p-5 shadow-xs">
+        <div className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs">
           <div className="text-[10px] text-base-content/60 font-bold uppercase">
             Registered Promoters
           </div>
@@ -102,7 +102,7 @@ export default function AdminAdBoostersPage() {
           </div>
         </div>
 
-        <div className="card bg-base-100 border border-base-200 rounded-2xl p-5 shadow-xs">
+        <div className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs">
           <div className="text-[10px] text-base-content/60 font-bold uppercase">
             Total Verified Crowd Clicks
           </div>
@@ -114,7 +114,7 @@ export default function AdminAdBoostersPage() {
           </div>
         </div>
 
-        <div className="card bg-base-100 border border-base-200 rounded-2xl p-5 shadow-xs">
+        <div className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs">
           <div className="text-[10px] text-base-content/60 font-bold uppercase">
             Anti-Fraud Filter
           </div>
@@ -128,8 +128,8 @@ export default function AdminAdBoostersPage() {
       </div>
 
       {/* Promoters Table */}
-      <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
-        <div className="flex items-center justify-between pb-2 border-b border-base-200">
+      <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
+        <div className="flex items-center justify-between pb-2 border-b border-base-300">
           <h3 className="text-base font-bold text-base-content">
             Promoter Performance & Risk Audit
           </h3>
@@ -140,7 +140,7 @@ export default function AdminAdBoostersPage() {
 
         <table className="table table-sm w-full">
           <thead>
-            <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-200">
+            <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-300">
               <th>Promoter & ID</th>
               <th>Channel Network</th>
               <th>Shares Logged</th>
@@ -150,9 +150,9 @@ export default function AdminAdBoostersPage() {
               <th className="text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-base-200 text-xs">
+          <tbody className="divide-y divide-base-300 text-xs">
             {promoters.map((p) => (
-              <tr key={p.id} className="hover:bg-base-200/50 transition-colors">
+              <tr key={p.id} className="hover:bg-[var(--surface-hover)] transition-colors">
                 <td>
                   <div className="font-black text-base-content">{p.name}</div>
                   <div className="text-[10px] font-mono text-base-content/50">

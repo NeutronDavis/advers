@@ -92,7 +92,7 @@ export async function approveQuoteAction(quoteId: string): Promise<CommerceResul
         metadata: JSON.stringify({ campaignId: campaign.id, quoteId: quote.id }),
       },
     });
-  });
+  }, { maxWait: 10000, timeout: 30000 });
 
   revalidatePath(`/portal/campaigns/${campaign.id}`);
   revalidatePath("/portal/campaigns");
@@ -157,7 +157,7 @@ export async function rejectQuoteAction(
         metadata: JSON.stringify({ campaignId: campaign.id, quoteId: quote.id }),
       },
     });
-  });
+  }, { maxWait: 10000, timeout: 30000 });
 
   revalidatePath(`/portal/campaigns/${campaign.id}`);
   revalidatePath("/portal/campaigns");
@@ -201,6 +201,8 @@ export async function payCampaignInvoiceAction(
       data: {
         invoiceId: invoice.id,
         amount: invoice.amount,
+        currency: invoice.currency,
+        amountMinor: invoice.amountMinor ?? BigInt(invoice.amount) * BigInt(100),
         paymentMethod: "MOCK_CHECKOUT",
         reference,
         status: "SUCCESS",
@@ -215,6 +217,11 @@ export async function payCampaignInvoiceAction(
     await tx.campaign.update({
       where: { id: campaign.id },
       data: { status: CampaignStatus.CONFIRMED },
+    });
+
+    await tx.radioBooking.updateMany({
+      where: { campaignId: campaign.id },
+      data: { status: "PAID", paidAt: new Date() },
     });
 
     await tx.campaignStatusEvent.create({
@@ -250,7 +257,7 @@ export async function payCampaignInvoiceAction(
         metadata: JSON.stringify({ campaignId: campaign.id, invoiceId: invoice.id }),
       },
     });
-  });
+  }, { maxWait: 10000, timeout: 30000 });
 
   revalidatePath(`/portal/campaigns/${campaign.id}`);
   revalidatePath("/portal/campaigns");
@@ -283,6 +290,13 @@ export async function cancelCampaignAction(
       where: { id: campaign.id },
       data: { status: CampaignStatus.CANCELLED },
     });
+    await tx.radioBooking.updateMany({
+      where: {
+        campaignId: campaign.id,
+        status: { in: ["IN_REVIEW", "APPROVED", "AWAITING_PAYMENT"] },
+      },
+      data: { status: "CANCELLED" },
+    });
     await tx.campaignStatusEvent.create({
       data: {
         campaignId: campaign.id,
@@ -301,7 +315,7 @@ export async function cancelCampaignAction(
         metadata: JSON.stringify({ campaignId: campaign.id }),
       },
     });
-  });
+  }, { maxWait: 10000, timeout: 30000 });
 
   revalidatePath(`/portal/campaigns/${campaign.id}`);
   revalidatePath("/portal/campaigns");

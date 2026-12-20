@@ -71,11 +71,11 @@ function KpiCard({
   return (
     <Link
       href={href}
-      className="card bg-base-100 border border-base-200 rounded-2xl p-4 sm:p-5 shadow-xs hover:border-primary/40 hover:-translate-y-0.5 transition-all"
+      className="card bg-base-200 border border-base-300 rounded-2xl p-4 sm:p-5 shadow-xs hover:border-primary/40 hover:-translate-y-0.5 transition-all"
     >
       <div className="flex items-center justify-between text-base-content/60 text-[11px] font-bold">
         <span>{title}</span>
-        <div className="w-7 h-7 rounded-lg bg-base-200 text-base-content flex items-center justify-center">
+        <div className="w-7 h-7 rounded-lg bg-[var(--surface-hover)] text-base-content flex items-center justify-center">
           {icon}
         </div>
       </div>
@@ -210,8 +210,8 @@ async function AttentionSection() {
   const items = await getNeedsAttentionItems();
 
   return (
-    <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
-      <div className="flex items-center justify-between pb-2 border-b border-base-200">
+    <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+      <div className="flex items-center justify-between pb-2 border-b border-base-300">
         <div>
           <h2 className="text-base sm:text-lg font-black text-base-content flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-warning" />
@@ -227,7 +227,7 @@ async function AttentionSection() {
       </div>
 
       {items.length === 0 ? (
-        <div className="p-8 text-center bg-base-200/40 rounded-2xl">
+        <div className="p-8 text-center bg-[var(--surface-hover)] rounded-2xl">
           <CheckCircle2 className="w-8 h-8 text-success mx-auto" />
           <p className="text-sm font-bold text-base-content mt-2">
             Nothing needs attention right now
@@ -237,12 +237,12 @@ async function AttentionSection() {
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-base-200">
+        <div className="divide-y divide-base-300">
           {items.map((item) => (
             <Link
               key={item.id}
               href={item.link}
-              className="py-3 flex items-center justify-between gap-3 hover:bg-base-200/50 px-2 rounded-xl transition-colors"
+              className="py-3 flex items-center justify-between gap-3 hover:bg-[var(--surface-hover)] px-2 rounded-xl transition-colors"
             >
               <div className="flex items-start gap-3 min-w-0">
                 <span
@@ -279,8 +279,8 @@ async function ActivitySection() {
   const logs = await getRecentActivityLogs(8);
 
   return (
-    <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
-      <div className="flex items-center justify-between pb-2 border-b border-base-200">
+    <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+      <div className="flex items-center justify-between pb-2 border-b border-base-300">
         <div>
           <h2 className="text-base sm:text-lg font-black text-base-content flex items-center gap-2">
             <Clock className="w-5 h-5 text-primary" />
@@ -307,7 +307,7 @@ async function ActivitySection() {
           {logs.map((log) => (
             <div
               key={log.id}
-              className="p-3 bg-base-200/50 rounded-2xl flex items-start gap-3 text-xs"
+              className="p-3 bg-[var(--surface-hover)] rounded-2xl flex items-start gap-3 text-xs"
             >
               <div className="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0" />
               <div className="flex-1 min-w-0">
@@ -372,7 +372,7 @@ export default async function AdminOperationsCockpitPage({
   return (
     <div className="space-y-6">
       {/* Cockpit Header */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             ADVERS Staff Operations Cockpit
@@ -437,7 +437,7 @@ export default async function AdminOperationsCockpitPage({
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <Link
           href="/admin/moderation"
-          className="card bg-base-100 border border-base-200 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
+          className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
         >
           <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
             <ShieldCheck className="w-5 h-5" />
@@ -449,7 +449,7 @@ export default async function AdminOperationsCockpitPage({
         </Link>
         <Link
           href="/admin/pop"
-          className="card bg-base-100 border border-base-200 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
+          className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
         >
           <div className="w-10 h-10 rounded-xl bg-success/10 text-success flex items-center justify-center">
             <FileCheck className="w-5 h-5" />
@@ -461,7 +461,7 @@ export default async function AdminOperationsCockpitPage({
         </Link>
         <Link
           href="/admin/adboosters"
-          className="card bg-base-100 border border-base-200 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
+          className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
         >
           <div className="w-10 h-10 rounded-xl bg-warning/10 text-warning flex items-center justify-center">
             <Sparkles className="w-5 h-5" />
@@ -473,7 +473,7 @@ export default async function AdminOperationsCockpitPage({
         </Link>
         <Link
           href="/admin/finance"
-          className="card bg-base-100 border border-base-200 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
+          className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
         >
           <div className="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
             <Wallet className="w-5 h-5" />

@@ -126,7 +126,7 @@ export default function AdminPostsClient({
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             In-app advertising
@@ -165,7 +165,7 @@ export default function AdminPostsClient({
       {showForm && (
         <form
           onSubmit={save}
-          className="card bg-base-100 border border-primary/20 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
+          className="card bg-base-200 border border-primary/20 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
         >
           <div className="flex items-center gap-2">
             <Megaphone className="w-5 h-5 text-primary" />
@@ -185,7 +185,7 @@ export default function AdminPostsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, title: event.target.value }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -198,7 +198,7 @@ export default function AdminPostsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, sponsorName: event.target.value }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
           </div>
@@ -212,7 +212,7 @@ export default function AdminPostsClient({
               onChange={(event) =>
                 setForm((current) => ({ ...current, body: event.target.value }))
               }
-              className="textarea textarea-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
 
@@ -226,7 +226,7 @@ export default function AdminPostsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, imageUrl: event.target.value }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -241,7 +241,7 @@ export default function AdminPostsClient({
                     sponsorLogoUrl: event.target.value,
                   }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
           </div>
@@ -257,7 +257,7 @@ export default function AdminPostsClient({
                   setForm((current) => ({ ...current, ctaLabel: event.target.value }))
                 }
                 placeholder="Learn more, Get started, Book now"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
               <p className="text-[10px] text-base-content/50">
                 Shown on the dashboard carousel. Leave blank to use “Learn more”.
@@ -273,7 +273,7 @@ export default function AdminPostsClient({
                   setForm((current) => ({ ...current, ctaUrl: event.target.value }))
                 }
                 placeholder="https://... or /portal/explore"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
               <p className="text-[10px] text-base-content/50">
                 The action button only appears when a link is provided.
@@ -292,7 +292,7 @@ export default function AdminPostsClient({
                   setForm((current) => ({ ...current, category: event.target.value }))
                 }
                 placeholder="e.g. Retail, Finance"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -303,7 +303,7 @@ export default function AdminPostsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, startsAt: event.target.value }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -314,7 +314,7 @@ export default function AdminPostsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, endsAt: event.target.value }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
           </div>
@@ -333,11 +333,11 @@ export default function AdminPostsClient({
                 }))
               }
               placeholder="e.g. Lagos business owners, 25–45, urban"
-              className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-base-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-base-300">
             <label className="flex items-center gap-2 cursor-pointer text-xs font-bold">
               <input
                 type="checkbox"
@@ -365,7 +365,7 @@ export default function AdminPostsClient({
         </form>
       )}
 
-      <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
+      <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
         <div>
           <h2 className="text-base font-bold">Sponsored posts</h2>
           <p className="text-xs text-base-content/60">
@@ -380,7 +380,7 @@ export default function AdminPostsClient({
         ) : (
           <table className="table table-sm w-full">
             <thead>
-              <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-200">
+              <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-300">
                 <th>Post</th>
                 <th>Sponsor</th>
                 <th>Placement</th>
@@ -389,9 +389,9 @@ export default function AdminPostsClient({
                 <th className="text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-base-200 text-xs">
+            <tbody className="divide-y divide-base-300 text-xs">
               {posts.map((post) => (
-                <tr key={post.id} className="hover:bg-base-200/50">
+                <tr key={post.id} className="hover:bg-[var(--surface-hover)]">
                   <td>
                     <div className="font-black">{post.title}</div>
                     <div className="text-[10px] text-base-content/50 line-clamp-1">

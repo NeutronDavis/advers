@@ -75,7 +75,7 @@ export default function ReconciliationClient({ data }: { data: ReconciliationDat
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="border-b border-base-200 pb-2">
+      <div className="border-b border-base-300 pb-2">
         <div className="text-[10px] font-black uppercase tracking-widest text-primary">
           Payment operations
         </div>
@@ -128,7 +128,7 @@ export default function ReconciliationClient({ data }: { data: ReconciliationDat
             icon: <ShieldOff className="h-4 w-4" />,
           },
         ].map((item) => (
-          <div key={item.label} className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+          <div key={item.label} className="card border border-base-300 bg-base-200 p-4 shadow-xs">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-base-content/60">
               <span>{item.label}</span>
               <span className="text-primary">{item.icon}</span>
@@ -154,7 +154,7 @@ export default function ReconciliationClient({ data }: { data: ReconciliationDat
       </div>
 
       {tab === "EVENTS" && (
-        <section className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+        <section className="card border border-base-300 bg-base-200 p-4 shadow-xs">
           <div className="overflow-x-auto">
             <table className="table table-sm">
               <thead>
@@ -238,7 +238,7 @@ export default function ReconciliationClient({ data }: { data: ReconciliationDat
       )}
 
       {tab === "WITHDRAWALS" && (
-        <section className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+        <section className="card border border-base-300 bg-base-200 p-4 shadow-xs">
           <div className="overflow-x-auto">
             <table className="table table-sm">
               <thead>
@@ -339,7 +339,7 @@ export default function ReconciliationClient({ data }: { data: ReconciliationDat
       )}
 
       {tab === "FUNDING" && (
-        <section className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+        <section className="card border border-base-300 bg-base-200 p-4 shadow-xs">
           <div className="overflow-x-auto">
             <table className="table table-sm">
               <thead>
@@ -384,7 +384,7 @@ export default function ReconciliationClient({ data }: { data: ReconciliationDat
       )}
 
       {tab === "WALLETS" && (
-        <section className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+        <section className="card border border-base-300 bg-base-200 p-4 shadow-xs">
           <div className="overflow-x-auto">
             <table className="table table-sm">
               <thead>

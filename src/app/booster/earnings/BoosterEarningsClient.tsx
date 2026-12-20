@@ -73,7 +73,7 @@ export default function BoosterEarningsClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Booster earnings
@@ -108,11 +108,11 @@ export default function BoosterEarningsClient({
         {totals.map((total) => (
           <div
             key={total.label}
-            className="card bg-base-100 border border-base-200 rounded-2xl p-4 sm:p-5 shadow-xs"
+            className="card bg-base-200 border border-base-300 rounded-2xl p-4 sm:p-5 shadow-xs"
           >
             <div className="flex items-center justify-between text-base-content/60 text-[10px] font-bold uppercase">
               <span>{total.label}</span>
-              <div className="w-7 h-7 rounded-lg bg-base-200 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-[var(--surface-hover)] flex items-center justify-center">
                 {total.icon}
               </div>
             </div>
@@ -125,7 +125,7 @@ export default function BoosterEarningsClient({
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 space-y-6">
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
             <div>
               <h2 className="text-base font-bold">Earnings history</h2>
               <p className="text-xs text-base-content/60">
@@ -138,7 +138,7 @@ export default function BoosterEarningsClient({
                 No earnings yet. Complete an assigned job and submit proof.
               </div>
             ) : (
-              <div className="divide-y divide-base-200">
+              <div className="divide-y divide-base-300">
                 {data.earnings.map((earning) => (
                   <div
                     key={earning.id}
@@ -178,7 +178,7 @@ export default function BoosterEarningsClient({
             )}
           </div>
 
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
             <div>
               <h2 className="text-base font-bold">Withdrawal history</h2>
               <p className="text-xs text-base-content/60">
@@ -191,7 +191,7 @@ export default function BoosterEarningsClient({
                 No withdrawal requests yet.
               </div>
             ) : (
-              <div className="divide-y divide-base-200">
+              <div className="divide-y divide-base-300">
                 {data.withdrawals.map((withdrawal) => (
                   <div
                     key={withdrawal.id}
@@ -232,7 +232,7 @@ export default function BoosterEarningsClient({
         <div className="space-y-6">
           <form
             onSubmit={submit}
-            className="card bg-base-100 border border-primary/20 rounded-3xl p-5 shadow-xs space-y-4"
+            className="card bg-base-200 border border-primary/20 rounded-3xl p-5 shadow-xs space-y-4"
           >
             <div>
               <h2 className="text-base font-bold flex items-center gap-2">
@@ -259,7 +259,7 @@ export default function BoosterEarningsClient({
                 required
                 value={amount}
                 onChange={(event) => setAmount(event.target.value)}
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
 
@@ -271,7 +271,7 @@ export default function BoosterEarningsClient({
                 id="withdraw-method"
                 value={method}
                 onChange={(event) => setMethod(event.target.value)}
-                className="select select-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               >
                 <option value="BANK_TRANSFER">Bank transfer</option>
                 <option value="PAYSTACK">Paystack transfer</option>
@@ -288,7 +288,7 @@ export default function BoosterEarningsClient({
                 value={accountDetails}
                 onChange={(event) => setAccountDetails(event.target.value)}
                 placeholder="Bank name, account name and account number"
-                className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+                className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
               />
             </div>
 
@@ -306,7 +306,7 @@ export default function BoosterEarningsClient({
             </button>
           </form>
 
-          <div className="p-4 rounded-2xl bg-base-200/50 text-[11px] text-base-content/60">
+          <div className="p-4 rounded-2xl bg-[var(--surface-hover)] text-[11px] text-base-content/60">
             Earnings become withdrawable after Advers approves your deliverable.
             Withdrawals are not paid automatically; finance reviews each request.
           </div>

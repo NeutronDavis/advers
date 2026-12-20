@@ -557,7 +557,7 @@ export default function WalletClient({ overview }: { overview: WalletOverview })
                   required
                 />
               </label>
-              <div className="rounded-xl bg-base-200 p-3 text-xs">
+              <div className="rounded-xl bg-[var(--surface-hover)] p-3 text-xs">
                 You will receive{" "}
                 <span className="font-black text-base-content">{fundEstimate}</span>
                 {overview.provider === "mock" && (
@@ -622,7 +622,7 @@ export default function WalletClient({ overview }: { overview: WalletOverview })
               </label>
 
               {withdrawTotal && (
-                <div className="rounded-xl bg-base-200 p-3 text-xs">
+                <div className="rounded-xl bg-[var(--surface-hover)] p-3 text-xs">
                   Total debit:{" "}
                   <span className="font-black">{formatMoney(withdrawTotal)}</span>{" "}
                   including fee

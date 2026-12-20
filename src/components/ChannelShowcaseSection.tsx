@@ -30,7 +30,7 @@ export default function ChannelShowcaseSection() {
         {CHANNEL_CATALOG.map((channel) => (
           <div
             key={channel.slug}
-            className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-3d hover:border-primary/40 hover:-translate-y-0.5 transition-all"
+            className="card bg-base-200 border border-base-300 rounded-2xl p-5 sm:p-6 transition-colors hover:border-primary/40"
           >
             <div className="flex items-center justify-between">
               <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-lg">

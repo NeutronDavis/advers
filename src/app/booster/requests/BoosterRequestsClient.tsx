@@ -60,7 +60,7 @@ export default function BoosterRequestsClient({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-base-200 pb-2">
+      <div className="border-b border-base-300 pb-2">
         <div className="text-[10px] font-black uppercase tracking-widest text-primary">
           Direct engagements
         </div>
@@ -76,7 +76,7 @@ export default function BoosterRequestsClient({
       {notice && <div className="alert alert-success text-xs">{notice}</div>}
 
       {requests.length === 0 ? (
-        <div className="card border border-dashed border-base-300 bg-base-100 p-10 text-center">
+        <div className="card border border-dashed border-base-300 bg-base-200 p-10 text-center">
           <MessageSquare className="mx-auto h-8 w-8 text-primary" />
           <h2 className="mt-3 text-base font-bold">No direct requests yet</h2>
           <p className="mt-1 text-xs text-base-content/60">
@@ -90,7 +90,7 @@ export default function BoosterRequestsClient({
               request.status
             );
             return (
-              <div key={request.id} className="card border border-base-200 bg-base-100 p-5 shadow-xs">
+              <div key={request.id} className="card border border-base-300 bg-base-200 p-5 shadow-xs">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -163,7 +163,7 @@ export default function BoosterRequestsClient({
                   )}
                 </div>
                 {request.responseNote && (
-                  <div className="mt-3 rounded-xl bg-base-200 p-3 text-[11px]">
+                  <div className="mt-3 rounded-xl bg-[var(--surface-hover)] p-3 text-[11px]">
                     <span className="font-bold">Your response:</span>{" "}
                     {request.responseNote}
                   </div>

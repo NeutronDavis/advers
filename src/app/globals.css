@@ -204,6 +204,9 @@
 
   --portal-avatar-bg: color-mix(in oklab, var(--advers-orange) 24%, var(--surface-card));
   --portal-avatar-ink: var(--advers-orange);
+
+  /* Filled dark action hover (#17243A -> #223247) */
+  --portal-obsidian-hover: #223247;
 }
 
 [data-theme="dark"] {
@@ -246,6 +249,20 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Spec: visible orange focus ring in both themes */
+:where(a, button, input, select, textarea, summary, [tabindex], [role="button"]):focus-visible {
+  outline: 2px solid var(--advers-orange);
+  outline-offset: 2px;
+}
+
+/* Spec: disabled/inactive controls use the approved inactive grey with reduced emphasis */
+:where(button, input, select, textarea):disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  border-color: var(--status-disabled);
+}
+
 /* Global Hiding of Visible Scrollbars while maintaining scrollability */
 ::-webkit-scrollbar {
   display: none !important;
@@ -259,84 +276,31 @@ body {
   scrollbar-width: none !important;
 }
 
-/* Theme Adaptive Hero Overlay Gradients */
-[data-theme="dark"] .hero-overlay-gradient {
-  background: linear-gradient(to right, #0d1420, rgba(13, 20, 32, 0.94) 55%, rgba(13, 20, 32, 0.35));
+/* Minimal card surfaces (Spec: subtle borders, no glass/glow effects) */
+.glass-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
 }
 
-[data-theme="light"] .hero-overlay-gradient {
-  background: linear-gradient(to right, #f5f6f8, rgba(245, 246, 248, 0.92) 55%, rgba(245, 246, 248, 0.3));
+/* Spec: inputs, selects and textareas use the input surface token in both themes */
+.input,
+.select,
+.textarea {
+  background-color: var(--surface-input);
+  border-color: var(--border-default);
 }
 
-/* Glass & Card Adaptive Styles */
-[data-theme="dark"] .glass-card {
-  background: rgba(21, 31, 46, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(43, 57, 75, 0.9);
-}
-
-[data-theme="light"] .glass-card {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(230, 232, 236, 0.9);
-}
-
+/* Spec: restrained elevation, no heavy shadows */
 [data-theme="dark"] .shadow-3d {
   box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.5),
-    0 4px 6px -2px rgba(0, 0, 0, 0.3),
-    0 30px 60px -12px rgba(0, 0, 0, 0.7);
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 8px 24px -16px rgba(0, 0, 0, 0.55);
 }
 
 [data-theme="light"] .shadow-3d {
   box-shadow:
-    0 10px 15px -3px rgba(23, 36, 58, 0.08),
-    0 4px 6px -2px rgba(23, 36, 58, 0.04),
-    0 30px 60px -12px rgba(23, 36, 58, 0.12);
-}
-
-/* Animations */
-@keyframes heroEntranceBg {
-  0% {
-    opacity: 0;
-    transform: scale(1.08) translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.02) translateY(0);
-  }
-}
-
-.hero-animate-bg {
-  animation: heroEntranceBg 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes heroContentEntrance {
-  0% {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-animate-title {
-  animation: heroContentEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
-  opacity: 0;
-}
-
-.hero-animate-sub {
-  animation: heroContentEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-  opacity: 0;
-}
-
-.hero-animate-btns {
-  animation: heroContentEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
-  opacity: 0;
+    0 1px 2px rgba(16, 17, 19, 0.04),
+    0 6px 20px -12px rgba(23, 36, 58, 0.14);
 }
 
 /* Scroll Section Animator */
@@ -364,15 +328,6 @@ body {
 .is-visible .stagger-child:nth-child(3) { transition-delay: 0.28s; opacity: 1; transform: translateY(0); }
 .is-visible .stagger-child:nth-child(4) { transition-delay: 0.38s; opacity: 1; transform: translateY(0); }
 .is-visible .stagger-child:nth-child(5) { transition-delay: 0.48s; opacity: 1; transform: translateY(0); }
-
-.floating-shape {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(1px);
-  opacity: 0.45;
-  will-change: transform;
-}
 
 /* Legal documents: readable print/PDF output */
 @media print {

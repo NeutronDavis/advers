@@ -28,6 +28,10 @@ import {
   normalizeCampaignStatus,
 } from "@/lib/campaign-status";
 import {
+  radioBookingStatusBadgeClass,
+  radioBookingStatusLabel,
+} from "@/lib/radio-status";
+import {
   approveQuoteAction,
   cancelCampaignAction,
   payCampaignInvoiceAction,
@@ -51,6 +55,13 @@ export default function CampaignDetailClient({
   const latestQuote = campaign.quotes[0];
   const latestInvoice = campaign.invoices[0];
   const normalizedStatus = normalizeCampaignStatus(campaign.status);
+  const radioBooking = campaign.radioBooking;
+  const displayStatusLabel = radioBooking
+    ? radioBookingStatusLabel(radioBooking.status)
+    : campaign.statusLabel;
+  const displayStatusClass = radioBooking
+    ? radioBookingStatusBadgeClass(radioBooking.status)
+    : campaignStatusBadgeClass(campaign.status);
 
   const canApproveQuote = Boolean(
     latestQuote &&
@@ -127,11 +138,9 @@ export default function CampaignDetailClient({
                   {campaign.name}
                 </h1>
                 <span
-                  className={`badge badge-sm font-bold ${campaignStatusBadgeClass(
-                    campaign.status
-                  )}`}
+                  className={`badge badge-sm font-bold ${displayStatusClass}`}
                 >
-                  {campaign.statusLabel}
+                  {displayStatusLabel}
                 </span>
               </div>
               <div className="text-[11px] text-[var(--portal-muted)] font-mono mt-1">
@@ -244,6 +253,149 @@ export default function CampaignDetailClient({
             </ul>
           </div>
 
+          {/* Radio booking details */}
+          {radioBooking && (
+            <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--portal-line-soft)]">
+                <div>
+                  <h2 className="text-base font-bold text-[var(--portal-ink)] flex items-center gap-2">
+                    <Megaphone className="w-4 h-4 text-[var(--portal-gold-ink)]" />
+                    Radio booking details
+                  </h2>
+                  <p className="text-[11px] text-[var(--portal-muted)]">
+                    Your selected radio station, advert options, schedule and stored price breakdown.
+                  </p>
+                </div>
+                <span
+                  className={`badge badge-sm font-bold ${radioBookingStatusBadgeClass(
+                    radioBooking.status
+                  )}`}
+                >
+                  {radioBookingStatusLabel(radioBooking.status)}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
+                  <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
+                    Station
+                  </div>
+                  <div className="font-bold text-[var(--portal-ink)] mt-1">
+                    {radioBooking.stationName}
+                    {radioBooking.stationFrequency
+                      ? ` ${radioBooking.stationFrequency}`
+                      : ""}
+                  </div>
+                  <div className="text-[11px] text-[var(--portal-muted)]">
+                    {radioBooking.stationCity || "—"}
+                  </div>
+                </div>
+                <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
+                  <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
+                    Category &amp; option
+                  </div>
+                  <div className="font-bold text-[var(--portal-ink)] mt-1">
+                    {radioBooking.categoryName}
+                  </div>
+                  <div className="text-[11px] text-[var(--portal-muted)]">
+                    {radioBooking.optionLabel} ({radioBooking.optionCode}) ×{" "}
+                    {radioBooking.quantity}
+                  </div>
+                </div>
+                <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
+                  <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
+                    Schedule &amp; slot
+                  </div>
+                  <div className="font-bold text-[var(--portal-ink)] mt-1">
+                    {radioBooking.airDate} at {radioBooking.airTime}
+                  </div>
+                  <div className="text-[11px] text-[var(--portal-muted)]">
+                    {radioBooking.timeSlotName
+                      ? `${radioBooking.timeSlotName}${
+                          radioBooking.timeSlotStart && radioBooking.timeSlotEnd
+                            ? ` (${radioBooking.timeSlotStart}–${radioBooking.timeSlotEnd})`
+                            : ""
+                        }`
+                      : "Flat / no time slot"}
+                    {radioBooking.slotWasAlcoholOverride
+                      ? " · alcohol override applied"
+                      : ""}
+                  </div>
+                </div>
+                <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
+                  <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
+                    Brand type
+                  </div>
+                  <div className="font-bold text-[var(--portal-ink)] mt-1">
+                    {radioBooking.isAlcoholic ? "Alcoholic brand" : "Non-alcoholic brand"}
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[var(--portal-line)] overflow-hidden">
+                <div className="divide-y divide-[var(--portal-line-soft)] text-[11px]">
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-[var(--portal-body)]">
+                      Unit price × {radioBooking.quantity}
+                    </span>
+                    <span className="font-bold text-[var(--portal-ink)]">
+                      {formatNaira(Number(radioBooking.subtotal))}
+                    </span>
+                  </div>
+                  {radioBooking.surcharges.map((line) => (
+                    <div
+                      key={line.code}
+                      className="flex items-center justify-between px-3 py-2"
+                    >
+                      <span className="text-[var(--portal-body)]">
+                        {line.name} ({line.percent}%)
+                      </span>
+                      <span className="font-bold text-[var(--portal-ink)]">
+                        {formatNaira(Number(line.amount))}
+                      </span>
+                    </div>
+                  ))}
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-[var(--portal-body)]">
+                      Volume discount ({radioBooking.discountPercent}%)
+                    </span>
+                    <span className="font-bold text-[var(--portal-ink)]">
+                      − {formatNaira(Number(radioBooking.discountAmount))}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-[var(--portal-body)]">
+                      VAT ({radioBooking.vatPercent}%)
+                    </span>
+                    <span className="font-bold text-[var(--portal-ink)]">
+                      {formatNaira(Number(radioBooking.vatAmount))}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <span className="text-[var(--portal-body)]">
+                      NBC levy ({radioBooking.levyPercent}%)
+                    </span>
+                    <span className="font-bold text-[var(--portal-ink)]">
+                      {formatNaira(Number(radioBooking.levyAmount))}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between px-3 py-2.5 bg-[var(--portal-soft)] text-xs font-black">
+                    <span className="text-[var(--portal-ink)]">Grand total</span>
+                    <span className="font-mono text-[var(--portal-ink)]">
+                      {formatNaira(Number(radioBooking.grandTotal))}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {radioBooking.rejectionReason && (
+                <div className="p-3 rounded-2xl bg-error/10 border border-error/30 text-[11px] text-[var(--portal-body)]">
+                  Rejection reason: {radioBooking.rejectionReason}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Quote */}
           <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-[var(--portal-line-soft)]">
@@ -267,8 +419,9 @@ export default function CampaignDetailClient({
             {!latestQuote ? (
               <div className="p-6 rounded-2xl bg-[var(--portal-soft)] text-center text-xs text-[var(--portal-muted)]">
                 <ShieldCheck className="w-7 h-7 text-[var(--portal-gold-ink)] mx-auto mb-2" />
-                No quote has been issued yet. Advers will review the campaign
-                brief and send an itemised quote.
+                {radioBooking
+                  ? "Radio bookings are priced from the live rate card and approved directly by the Advers media desk. Your submitted breakdown is shown above."
+                  : "No quote has been issued yet. Advers will review the campaign brief and send an itemised quote."}
               </div>
             ) : (
               <div className="space-y-4">
@@ -372,7 +525,9 @@ export default function CampaignDetailClient({
                   Campaign payment
                 </h2>
                 <p className="text-[11px] text-[var(--portal-muted)]">
-                  Media and service payments are separate from your campaign bookings.
+                  {radioBooking
+                    ? "Payment for your scheduled radio campaign becomes available after admin approval."
+                    : "Media and service payments are separate from your campaign bookings."}
                 </p>
               </div>
               {latestInvoice && (
@@ -391,7 +546,9 @@ export default function CampaignDetailClient({
             {!latestInvoice ? (
               <div className="p-6 rounded-2xl bg-[var(--portal-soft)] text-center text-xs text-[var(--portal-muted)]">
                 <CreditCard className="w-7 h-7 text-[var(--portal-muted)] mx-auto mb-2" />
-                An invoice will appear here after you approve a quote.
+                {radioBooking
+                  ? "An invoice will appear here once the Advers media desk approves your radio booking."
+                  : "An invoice will appear here after you approve a quote."}
               </div>
             ) : (
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -420,14 +577,14 @@ export default function CampaignDetailClient({
                       )
                     }
                     disabled={isPending}
-                    className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5"
+                    className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5"
                   >
                     {isPending ? (
                       <span className="loading loading-spinner loading-xs" />
                     ) : (
                       <CreditCard className="w-4 h-4" />
                     )}
-                    Pay now (mock)
+                    {radioBooking ? "Pay for scheduled campaign (mock)" : "Pay now (mock)"}
                   </button>
                 )}
               </div>

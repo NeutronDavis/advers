@@ -44,9 +44,9 @@ export default function CoreValuesSection() {
         {values.map((v, idx) => (
           <div
             key={idx}
-            className="stagger-child group hover:-translate-y-2 transition-transform duration-300 bg-base-100 p-6 rounded-3xl border border-base-200 shadow-sm hover:shadow-xl hover:border-primary/30"
+            className="stagger-child group bg-base-200 p-6 rounded-2xl border border-base-300 transition-colors hover:border-primary/40"
           >
-            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-primary group-hover:text-primary-content transition-colors shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4 sm:mb-5 transition-colors group-hover:bg-primary group-hover:text-primary-content">
               {v.icon}
             </div>
             <h4 className="text-lg sm:text-xl font-bold text-base-content mb-1.5 sm:mb-2">{v.title}</h4>

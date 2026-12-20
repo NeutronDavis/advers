@@ -65,7 +65,7 @@ export default function ProofOfPerformanceDeskPage() {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Verification & Compliance
@@ -82,7 +82,7 @@ export default function ProofOfPerformanceDeskPage() {
       {/* Two Column: Upload Form & Verified Records */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Upload Form */}
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-6 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-6 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
             <Camera className="w-5 h-5 text-primary" />
             <h3 className="text-base font-bold text-base-content">
@@ -149,8 +149,8 @@ export default function ProofOfPerformanceDeskPage() {
         </div>
 
         {/* Verified Records Table (2 cols) */}
-        <div className="lg:col-span-2 card bg-base-100 border border-base-200 rounded-3xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-base-200">
+        <div className="lg:col-span-2 card bg-base-200 border border-base-300 rounded-3xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-base-300">
             <div>
               <h3 className="text-base font-bold text-base-content">
                 Recent Verification Deliveries
@@ -164,11 +164,11 @@ export default function ProofOfPerformanceDeskPage() {
             </span>
           </div>
 
-          <div className="divide-y divide-base-200">
+          <div className="divide-y divide-base-300">
             {popRecords.map((pop) => (
               <div
                 key={pop.id}
-                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-base-200/50 px-2 rounded-2xl transition-colors"
+                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--surface-hover)] px-2 rounded-2xl transition-colors"
               >
                 <div>
                   <div className="flex items-center gap-2">

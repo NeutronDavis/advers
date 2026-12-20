@@ -207,7 +207,7 @@ export default function ExploreClient({
             className={`btn btn-xs sm:btn-sm rounded-xl text-xs font-bold transition-all ${
               selectedCategory === cat.id
                 ? "bg-[var(--portal-obsidian)] text-[var(--color-neutral-content)] shadow-xs"
-                : "bg-[var(--portal-surface)] text-[var(--portal-muted)] border-[var(--portal-line)] hover:bg-base-200"
+                : "bg-[var(--portal-surface)] text-[var(--portal-muted)] border-[var(--portal-line)] hover:bg-[var(--surface-hover)]"
             }`}
           >
             {cat.label}
@@ -297,7 +297,7 @@ export default function ExploreClient({
               </span>
               <Link
                 href={`/portal/channels/${channel.slug}`}
-                className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold px-4"
+                className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold px-4"
               >
                 View partners
               </Link>

@@ -156,7 +156,7 @@ export default function AdminBoosterJobsClient({
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Booster marketplace administration
@@ -195,7 +195,7 @@ export default function AdminBoosterJobsClient({
       {showCreate && (
         <form
           onSubmit={createJob}
-          className="card bg-base-100 border border-primary/30 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
+          className="card bg-base-200 border border-primary/30 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
         >
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-primary" />
@@ -213,7 +213,7 @@ export default function AdminBoosterJobsClient({
                   setForm((current) => ({ ...current, title: event.target.value }))
                 }
                 placeholder="e.g. Design 3 campaign flyers"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -223,7 +223,7 @@ export default function AdminBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, category: event.target.value }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               >
                 {Object.entries(BOOSTER_JOB_CATEGORY_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -244,7 +244,7 @@ export default function AdminBoosterJobsClient({
                 setForm((current) => ({ ...current, description: event.target.value }))
               }
               placeholder="What needs to be done, expected quality and context."
-              className="textarea textarea-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
 
@@ -257,7 +257,7 @@ export default function AdminBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, scope: event.target.value }))
                 }
-                className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+                className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -272,7 +272,7 @@ export default function AdminBoosterJobsClient({
                   }))
                 }
                 placeholder="Photos, delivery note, GPS evidence"
-                className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+                className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
               />
             </div>
           </div>
@@ -288,7 +288,7 @@ export default function AdminBoosterJobsClient({
                   setForm((current) => ({ ...current, location: event.target.value }))
                 }
                 placeholder="Lagos / Remote"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -301,7 +301,7 @@ export default function AdminBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, budget: event.target.value }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -314,7 +314,7 @@ export default function AdminBoosterJobsClient({
                     paymentModel: event.target.value,
                   }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               >
                 {Object.entries(BOOSTER_PAYMENT_MODEL_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -334,7 +334,7 @@ export default function AdminBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, deadline: event.target.value }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -349,7 +349,7 @@ export default function AdminBoosterJobsClient({
                   }))
                 }
                 placeholder="Photoshop, delivery, reporting"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -364,7 +364,7 @@ export default function AdminBoosterJobsClient({
                   }))
                 }
                 placeholder="Standard / Verified"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
           </div>
@@ -377,7 +377,7 @@ export default function AdminBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, clientId: event.target.value }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               >
                 <option value="">No client link</option>
                 {clients.map((client) => (
@@ -394,7 +394,7 @@ export default function AdminBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, campaignId: event.target.value }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               >
                 <option value="">No campaign link</option>
                 {campaigns.map((campaign) => (
@@ -414,7 +414,7 @@ export default function AdminBoosterJobsClient({
                     businessProfileId: event.target.value,
                   }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               >
                 <option value="">No profile link</option>
                 {businessProfiles.map((profile) => (
@@ -431,7 +431,7 @@ export default function AdminBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, teamId: event.target.value }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               >
                 <option value="">No team (individual assignment)</option>
                 {teams.map((team) => (
@@ -446,7 +446,7 @@ export default function AdminBoosterJobsClient({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-base-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-base-300">
             <label className="flex items-center gap-2 cursor-pointer text-xs font-bold">
               <input
                 type="checkbox"
@@ -504,16 +504,16 @@ export default function AdminBoosterJobsClient({
 
       <div className="space-y-4">
         {filtered.length === 0 ? (
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-12 text-center text-xs text-base-content/60">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-12 text-center text-xs text-base-content/60">
             No Booster jobs in this stage.
           </div>
         ) : (
           filtered.map((job) => (
             <div
               key={job.id}
-              className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
+              className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
             >
-              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-3 border-b border-base-200">
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-3 border-b border-base-300">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-mono text-xs font-bold text-primary">
@@ -553,7 +553,7 @@ export default function AdminBoosterJobsClient({
                   {job.requiredSkills.map((skill) => (
                     <span
                       key={skill}
-                      className="badge badge-xs bg-base-200 border-none font-medium"
+                      className="badge badge-xs bg-[var(--surface-hover)] border-none font-medium"
                     >
                       {skill}
                     </span>
@@ -562,7 +562,7 @@ export default function AdminBoosterJobsClient({
               )}
 
               {job.applications.length > 0 && (
-                <div className="p-3 rounded-2xl bg-base-200/40 space-y-2">
+                <div className="p-3 rounded-2xl bg-[var(--surface-hover)] space-y-2">
                   <div className="text-[10px] font-bold uppercase text-base-content/50">
                     Applications ({job.applications.length})
                   </div>
@@ -606,7 +606,7 @@ export default function AdminBoosterJobsClient({
               )}
 
               {job.deliverables.length > 0 && (
-                <div className="p-3 rounded-2xl bg-base-200/40 space-y-3">
+                <div className="p-3 rounded-2xl bg-[var(--surface-hover)] space-y-3">
                   <div className="text-[10px] font-bold uppercase text-base-content/50">
                     Deliverables / proof
                   </div>
@@ -639,7 +639,7 @@ export default function AdminBoosterJobsClient({
                             href={file}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="badge badge-sm bg-base-100 border border-base-300 font-medium"
+                            className="badge badge-sm bg-base-200 border border-base-300 font-medium"
                           >
                             Evidence link
                           </a>
@@ -714,7 +714,7 @@ export default function AdminBoosterJobsClient({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-base-200">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-base-300">
                 {["DRAFT", "PUBLISHED"].includes(job.status) && (
                   <button
                     type="button"

@@ -79,7 +79,7 @@ export default function VerificationClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <Link
             href="/booster/profile"
@@ -125,7 +125,7 @@ export default function VerificationClient({
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 space-y-6">
-          <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+          <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-primary" />
               <h2 className="text-sm font-bold">Current status</h2>
@@ -172,7 +172,7 @@ export default function VerificationClient({
             </div>
 
             {profile.verificationSubmittedNote && (
-              <div className="p-3 rounded-xl bg-base-200/50 text-xs text-base-content/70">
+              <div className="p-3 rounded-xl bg-[var(--surface-hover)] text-xs text-base-content/70">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-base-content/45 mb-1">
                   Your submission note
                 </div>
@@ -185,7 +185,7 @@ export default function VerificationClient({
                 className={`p-3 rounded-xl text-xs ${
                   profile.verificationStatus === "REJECTED"
                     ? "bg-error/5 border border-error/20 text-error"
-                    : "bg-base-200/50 text-base-content/70"
+                    : "bg-[var(--surface-hover)] text-base-content/70"
                 }`}
               >
                 <div className="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-1">
@@ -195,7 +195,7 @@ export default function VerificationClient({
               </div>
             )}
 
-            <div className="pt-3 border-t border-base-200 space-y-2">
+            <div className="pt-3 border-t border-base-300 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold">
                 <FileText className="w-3.5 h-3.5 text-primary" />
                 Documents on file
@@ -212,7 +212,7 @@ export default function VerificationClient({
                       href={document}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="badge badge-sm bg-base-200 border-none font-medium gap-1 hover:bg-base-300"
+                      className="badge badge-sm bg-[var(--surface-hover)] border-none font-medium gap-1 hover:bg-[var(--surface-hover)]"
                     >
                       Document {index + 1}
                       <ExternalLink className="w-3 h-3" />
@@ -226,7 +226,7 @@ export default function VerificationClient({
           {canSubmit ? (
             <form
               onSubmit={submit}
-              className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-5"
+              className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-5"
             >
               <div>
                 <h2 className="text-sm font-bold">Submit verification documents</h2>
@@ -252,7 +252,7 @@ export default function VerificationClient({
                   placeholder={
                     "https://.../government-id.pdf\nhttps://.../business-registration.pdf\nhttps://.../portfolio.pdf"
                   }
-                  className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+                  className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
                 />
                 <p className="text-[10px] text-base-content/50">
                   Upload files to your secure storage first, then paste the links
@@ -272,7 +272,7 @@ export default function VerificationClient({
                     id="verification-level"
                     value={level}
                     onChange={(event) => setLevel(event.target.value)}
-                    className="select select-bordered w-full text-sm rounded-xl bg-base-200/50"
+                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
                   >
                     {VERIFICATION_LEVELS.map((item) => (
                       <option key={item} value={item}>
@@ -294,12 +294,12 @@ export default function VerificationClient({
                     value={note}
                     onChange={(event) => setNote(event.target.value)}
                     placeholder="e.g. Business registration is in my trading name"
-                    className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-base-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-base-300">
                 <p className="text-[10px] text-base-content/50 max-w-lg">
                   Submitting moves your profile into the verification queue. You
                   will be notified when a decision is made.
@@ -319,7 +319,7 @@ export default function VerificationClient({
               </div>
             </form>
           ) : (
-            <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+            <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
               <div className="flex items-center gap-2">
                 {profile.verificationStatus === "VERIFIED" ? (
                   <CheckCircle2 className="w-4 h-4 text-success" />
@@ -342,7 +342,7 @@ export default function VerificationClient({
         </div>
 
         <div className="space-y-6">
-          <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+          <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
             <h2 className="text-sm font-bold">What you may need</h2>
             <ul className="space-y-2 text-xs text-base-content/70">
               {[
@@ -360,7 +360,7 @@ export default function VerificationClient({
             </ul>
           </section>
 
-          <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+          <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
             <h2 className="text-sm font-bold">How review works</h2>
             <ol className="space-y-3 text-xs text-base-content/70">
               <li className="flex gap-2">

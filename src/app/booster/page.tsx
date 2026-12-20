@@ -37,7 +37,7 @@ export default async function BoosterDashboardPage() {
   if (!profile) {
     return (
       <div className="max-w-3xl mx-auto space-y-6 py-6">
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-8 shadow-3d text-center space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-8 shadow-3d text-center space-y-4">
           <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary mx-auto flex items-center justify-center">
             <Sparkles className="w-7 h-7" />
           </div>
@@ -60,7 +60,7 @@ export default async function BoosterDashboardPage() {
             ].map((item) => (
               <div
                 key={item}
-                className="p-3 rounded-xl bg-base-200/60 text-[11px] font-bold flex items-center gap-2"
+                className="p-3 rounded-xl bg-[var(--surface-hover)] text-[11px] font-bold flex items-center gap-2"
               >
                 <BadgeCheck className="w-3.5 h-3.5 text-primary shrink-0" />
                 {item}
@@ -112,7 +112,7 @@ export default async function BoosterDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Booster workspace
@@ -143,11 +143,11 @@ export default async function BoosterDashboardPage() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="card bg-base-100 border border-base-200 rounded-2xl p-4 sm:p-5 shadow-xs hover:border-primary/40 transition-colors"
+            className="card bg-base-200 border border-base-300 rounded-2xl p-4 sm:p-5 shadow-xs hover:border-primary/40 transition-colors"
           >
             <div className="flex items-center justify-between text-base-content/60 text-[11px] font-bold">
               <span>{stat.label}</span>
-              <div className="w-7 h-7 rounded-lg bg-base-200 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-[var(--surface-hover)] flex items-center justify-center">
                 {stat.icon}
               </div>
             </div>
@@ -163,8 +163,8 @@ export default async function BoosterDashboardPage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 space-y-6">
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-base-200">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-base-300">
               <div>
                 <h2 className="text-base font-bold flex items-center gap-2">
                   <Briefcase className="w-4 h-4 text-primary" />
@@ -183,17 +183,17 @@ export default async function BoosterDashboardPage() {
             </div>
 
             {assignedJobs.length === 0 ? (
-              <div className="p-6 rounded-2xl bg-base-200/40 text-center text-xs text-base-content/60">
+              <div className="p-6 rounded-2xl bg-[var(--surface-hover)] text-center text-xs text-base-content/60">
                 No assigned jobs yet. Apply to open opportunities in the
                 marketplace.
               </div>
             ) : (
-              <div className="divide-y divide-base-200">
+              <div className="divide-y divide-base-300">
                 {assignedJobs.slice(0, 4).map((job) => (
                   <Link
                     key={job.id}
                     href={`/booster/jobs/${job.id}`}
-                    className="py-3 flex items-center justify-between gap-3 hover:bg-base-200/40 px-2 rounded-xl transition-colors"
+                    className="py-3 flex items-center justify-between gap-3 hover:bg-[var(--surface-hover)] px-2 rounded-xl transition-colors"
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-bold truncate">{job.title}</div>
@@ -216,8 +216,8 @@ export default async function BoosterDashboardPage() {
             )}
           </div>
 
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-base-200">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-base-300">
               <div>
                 <h2 className="text-base font-bold flex items-center gap-2">
                   <Compass className="w-4 h-4 text-primary" />
@@ -236,7 +236,7 @@ export default async function BoosterDashboardPage() {
             </div>
 
             {openJobs.length === 0 ? (
-              <div className="p-6 rounded-2xl bg-base-200/40 text-center text-xs text-base-content/60">
+              <div className="p-6 rounded-2xl bg-[var(--surface-hover)] text-center text-xs text-base-content/60">
                 No open jobs right now. Check back soon.
               </div>
             ) : (
@@ -245,7 +245,7 @@ export default async function BoosterDashboardPage() {
                   <Link
                     key={job.id}
                     href={`/booster/jobs/${job.id}`}
-                    className="p-4 rounded-2xl border border-base-200 hover:border-primary/40 transition-colors space-y-2"
+                    className="p-4 rounded-2xl border border-base-300 hover:border-primary/40 transition-colors space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="badge badge-xs badge-primary badge-soft font-bold">
@@ -271,7 +271,7 @@ export default async function BoosterDashboardPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 shadow-xs space-y-3">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 shadow-xs space-y-3">
             <h2 className="text-sm font-bold flex items-center gap-2">
               <Star className="w-4 h-4 text-warning" />
               Reputation
@@ -297,7 +297,7 @@ export default async function BoosterDashboardPage() {
               {profile.categories.map((category) => (
                 <span
                   key={category}
-                  className="badge badge-xs bg-base-200 border-none font-bold"
+                  className="badge badge-xs bg-[var(--surface-hover)] border-none font-bold"
                 >
                   {category.replace(/_/g, " ")}
                 </span>
@@ -305,7 +305,7 @@ export default async function BoosterDashboardPage() {
             </div>
           </div>
 
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 shadow-xs space-y-3">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 shadow-xs space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold flex items-center gap-2">
                 <Bell className="w-4 h-4 text-primary" />
@@ -329,7 +329,7 @@ export default async function BoosterDashboardPage() {
                     key={notification.id}
                     className={`p-2.5 rounded-xl text-[11px] ${
                       notification.readAt
-                        ? "bg-base-200/40"
+                        ? "bg-[var(--surface-hover)]"
                         : "bg-primary/5 border border-primary/20"
                     }`}
                   >

@@ -34,7 +34,7 @@ export default function AdminCharts({ chartsData, isStaff = false }: AdminCharts
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Chart 1: Signups per day */}
-      <div className="bg-base-100 p-6 rounded-3xl border border-base-200 shadow-3d space-y-4">
+      <div className="bg-base-200 p-6 rounded-3xl border border-base-300 shadow-3d space-y-4">
         <div className="flex justify-between items-center">
           <div>
             <h3 className="text-base font-extrabold text-base-content flex items-center gap-2">
@@ -80,7 +80,7 @@ export default function AdminCharts({ chartsData, isStaff = false }: AdminCharts
       </div>
 
       {/* Chart 2: Revenue per month split by service type */}
-      <div className="bg-base-100 p-6 rounded-3xl border border-base-200 shadow-3d space-y-4">
+      <div className="bg-base-200 p-6 rounded-3xl border border-base-300 shadow-3d space-y-4">
         <div className="flex justify-between items-center">
           <div>
             <h3 className="text-base font-extrabold text-base-content flex items-center gap-2">
@@ -95,7 +95,7 @@ export default function AdminCharts({ chartsData, isStaff = false }: AdminCharts
         </div>
 
         {isStaff ? (
-          <div className="h-64 flex flex-col items-center justify-center bg-base-200/40 rounded-2xl p-6 text-center space-y-2">
+          <div className="h-64 flex flex-col items-center justify-center bg-[var(--surface-hover)] rounded-2xl p-6 text-center space-y-2">
             <span className="text-2xl">🔒</span>
             <p className="text-xs font-bold text-base-content/70">Revenue figures hidden for Staff role</p>
             <p className="text-[11px] text-base-content/50">Contact Admin for financial report permissions</p>
@@ -142,7 +142,7 @@ export default function AdminCharts({ chartsData, isStaff = false }: AdminCharts
       </div>
 
       {/* Chart 3: Conversion Funnel */}
-      <div className="bg-base-100 p-6 rounded-3xl border border-base-200 shadow-3d space-y-4">
+      <div className="bg-base-200 p-6 rounded-3xl border border-base-300 shadow-3d space-y-4">
         <div>
           <h3 className="text-base font-extrabold text-base-content flex items-center gap-2">
             <Filter className="w-5 h-5 text-warning" />
@@ -168,7 +168,7 @@ export default function AdminCharts({ chartsData, isStaff = false }: AdminCharts
                   </span>
                 </span>
               </div>
-              <div className="w-full bg-base-200 h-2.5 rounded-full overflow-hidden">
+              <div className="w-full bg-[var(--surface-hover)] h-2.5 rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full bg-primary transition-all duration-500"
                   style={{ width: `${Math.min(Math.max(step.conversionRate, 0), 100)}%` }}

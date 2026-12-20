@@ -133,7 +133,7 @@ export default function AdvertiserBoosterJobsClient({
         <button
           type="button"
           onClick={() => setShowForm((current) => !current)}
-          className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5 self-start sm:self-auto"
+          className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5 self-start sm:self-auto"
         >
           {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
           {showForm ? "Close form" : "Request Booster job"}
@@ -178,7 +178,7 @@ export default function AdvertiserBoosterJobsClient({
                   setForm((current) => ({ ...current, title: event.target.value }))
                 }
                 placeholder="e.g. Print and deliver 500 flyers"
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
             <div className="space-y-1">
@@ -190,7 +190,7 @@ export default function AdvertiserBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, category: event.target.value }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               >
                 {Object.entries(BOOSTER_JOB_CATEGORY_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -213,7 +213,7 @@ export default function AdvertiserBoosterJobsClient({
                 setForm((current) => ({ ...current, description: event.target.value }))
               }
               placeholder="Describe the work, quantity, quality and location."
-              className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+              className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
             />
           </div>
 
@@ -228,7 +228,7 @@ export default function AdvertiserBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, scope: event.target.value }))
                 }
-                className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
             <div className="space-y-1">
@@ -245,7 +245,7 @@ export default function AdvertiserBoosterJobsClient({
                   }))
                 }
                 placeholder="Photos, delivery note, GPS evidence"
-                className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
           </div>
@@ -263,7 +263,7 @@ export default function AdvertiserBoosterJobsClient({
                   setForm((current) => ({ ...current, location: event.target.value }))
                 }
                 placeholder="Lagos / Remote"
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
             <div className="space-y-1">
@@ -278,7 +278,7 @@ export default function AdvertiserBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, budget: event.target.value }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
             <div className="space-y-1">
@@ -293,7 +293,7 @@ export default function AdvertiserBoosterJobsClient({
                     paymentModel: event.target.value,
                   }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               >
                 {Object.entries(BOOSTER_PAYMENT_MODEL_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -315,7 +315,7 @@ export default function AdvertiserBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, deadline: event.target.value }))
                 }
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
             <div className="space-y-1">
@@ -332,7 +332,7 @@ export default function AdvertiserBoosterJobsClient({
                   }))
                 }
                 placeholder="Printing, delivery, reporting"
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
             <div className="space-y-1">
@@ -349,7 +349,7 @@ export default function AdvertiserBoosterJobsClient({
                   }))
                 }
                 placeholder="Standard / Verified"
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               />
             </div>
           </div>
@@ -364,7 +364,7 @@ export default function AdvertiserBoosterJobsClient({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, campaignId: event.target.value }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               >
                 <option value="">No campaign link</option>
                 {campaigns.map((campaign) => (
@@ -386,7 +386,7 @@ export default function AdvertiserBoosterJobsClient({
                     businessProfileId: event.target.value,
                   }))
                 }
-                className="select select-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
               >
                 <option value="">Account default</option>
                 {businessProfiles.map((profile) => (
@@ -413,7 +413,7 @@ export default function AdvertiserBoosterJobsClient({
             <button
               type="submit"
               disabled={isPending}
-              className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5"
+              className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5"
             >
               {isPending ? (
                 <span className="loading loading-spinner loading-xs" />

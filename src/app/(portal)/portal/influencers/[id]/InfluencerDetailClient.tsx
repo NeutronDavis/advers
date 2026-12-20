@@ -178,7 +178,7 @@ export default function InfluencerDetailClient({
                 value={brief}
                 onChange={(event) => setBrief(event.target.value)}
                 placeholder="Campaign goal, deliverables, timeline and key messages."
-                className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--portal-obsidian-2)] border-[var(--portal-obsidian-line)] text-[var(--color-neutral-content)]"
+                className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)] border-[var(--border-default)] text-[var(--text-primary)]"
               />
             </div>
 
@@ -193,7 +193,7 @@ export default function InfluencerDetailClient({
                 required
                 value={budget}
                 onChange={(event) => setBudget(event.target.value)}
-                className="input input-bordered w-full text-xs rounded-xl bg-[var(--portal-obsidian-2)] border-[var(--portal-obsidian-line)] text-[var(--color-neutral-content)]"
+                className="input input-bordered w-full text-xs rounded-xl bg-[var(--surface-input)] border-[var(--border-default)] text-[var(--text-primary)]"
               />
             </div>
 
@@ -205,7 +205,7 @@ export default function InfluencerDetailClient({
                 id="influencer-campaign"
                 value={campaignId}
                 onChange={(event) => setCampaignId(event.target.value)}
-                className="select select-bordered w-full text-xs rounded-xl bg-[var(--portal-obsidian-2)] border-[var(--portal-obsidian-line)] text-[var(--color-neutral-content)]"
+                className="select select-bordered w-full text-xs rounded-xl bg-[var(--surface-input)] border-[var(--border-default)] text-[var(--text-primary)]"
               >
                 <option value="">Standalone request</option>
                 {campaigns.map((campaign) => (

@@ -43,3 +43,69 @@ Remaining production blockers
 1. X :https://x.com/ADVERS_ad?s=20
 2. Message Advers.com.ng on WhatsApp. https://wa.me/2347076128264
 3. YouTube: https://youtube.com/@advers_ad?si=lSw4dEu-0FMSgdN9
+
+
+- using the `PH Modified Advert Rate Card January 2026.pdf` i want to impliment 
+
+Note: this update i to bring in a perfect parameter to register radio stations and thier advertisment serssions at the admin section of this appliction so it will be displayed in a particuler radio channel view page when for the client to see
+Note: when a client is booking a particuler radio session, the selected options from the fam details page should make up a campaign booking and it will be sent to the admin then the booking status becomes `In Review`, when the admin approves it, it changes to approve, then a payment buton will be enabled for the client to pay fr the sheduled campaign
+
+You are working on the Radio Adverts module of my application. I'm attaching
+radio_adverts_schema.sql. Treat it as the source of truth for the database design.
+
+GOAL
+Admins must be able to register radio stations, their advert categories, and the
+time slots in which each category is available, with a price for each combination.
+Customers then get a price for an advert based on station, category option, air
+date/time and brand type.
+
+HOW THE SCHEMA WORKS
+- radio_stations: the channels (Cool FM, Wazobia FM, Nigeria Info, Kids FM).
+- ad_categories: advert types (Spot, Hype, Sponsorship, Announcement, etc.).
+  pricing_mode = TIMED means price depends on the time slot. FLAT means one price,
+  no slot (news mention, outdoor broadcast, jingle production).
+- ad_category_options: sizes inside a category (15s/30s/45s/60s, 5/10/15/30 mins,
+  1-50 words).
+- time_slots: Morning 5am-12pm, Afternoon 12pm-4pm, Evening 4pm-10pm, Night
+  10pm-5am (crosses midnight), Weekend (all day). Shared by all stations.
+- station_categories: switches a category on or off for a station.
+- ad_rates: the price for (station, option, time slot). A row existing means that
+  slot is available. A missing row means it is not. time_slot_id NULL = flat item.
+- alcohol_rules: for alcoholic brands, anything aired 8pm-12am on weekdays is
+  charged at the EVENING slot rate.
+- surcharges, volume_discounts, tax_settings: percentages stored as data, never
+  hardcoded.
+
+RULES YOU MUST FOLLOW
+1. Never hardcode prices, slots, surcharges, discounts or tax rates. Read them from
+   the tables.
+2. Never overwrite a rate. To change a price, set effective_to on the old row and
+   insert a new row with a new effective_from.
+3. Resolve the time slot from air date + air time. Weekdays are Mon-Fri, weekends
+   are Sat-Sun. Handle the Night slot crossing midnight.
+4. Apply the alcohol rule before normal slot resolution.
+5. Only show slots that have an active ad_rates row for the chosen station and
+   option. Hide the slot picker for FLAT categories.
+6. Price calculation order:
+   a) unit price from the lookup query (at the bottom of the SQL file)
+   b) multiply by quantity
+   c) add selected surcharges (percent of the subtotal)
+   d) subtract the volume discount matching the subtotal
+   e) add VAT 7.5% and NBC levy 1.5% (read from tax_settings)
+   Currency is NGN.
+
+BUILD THESE (in order)
+1. Run the schema and seed data. Create models/entities for every table.
+2. Admin CRUD: stations, categories, category options, time slots, surcharges,
+   volume discounts, tax settings.
+3. Admin rate matrix: choose a station and a category, then show a grid with time
+   slots as rows and options as columns. Saving creates or updates ad_rates rows.
+   Blank cells mean not available. Show an "end-date old rate" flow when a price
+   changes.
+4. A price quote endpoint taking: station_id, option_id, quantity, air_date,
+   air_time, is_alcoholic, surcharge_codes[]. It returns the unit price, slot used,
+   surcharges, discount, VAT, levy and grand total.
+5. Validation: reject prices below 0, overlapping effective dates for the same
+   station/option/slot, and quotes for unavailable slots.
+
+Ask me before changing the schema. If something is unclear, ask instead of guessing.

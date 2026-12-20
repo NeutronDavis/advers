@@ -74,7 +74,7 @@ export default function MobileMoreDrawer({
       </div>
       <button
         type="button"
-        className="modal-backdrop bg-black/40"
+        className="modal-backdrop bg-[var(--advers-navy)]/40"
         onClick={onClose}
         aria-label="Close menu"
       >

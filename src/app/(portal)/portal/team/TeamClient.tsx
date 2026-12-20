@@ -189,7 +189,7 @@ export default function TeamClient({
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   placeholder="e.g. Bisi Akande"
-                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                 />
               </div>
               <div className="space-y-1">
@@ -206,13 +206,13 @@ export default function TeamClient({
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="colleague@company.ng"
-                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--portal-soft)] border-[var(--portal-line)]"
+                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isPending}
-                className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold w-full gap-1.5 disabled:opacity-60"
+                className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold w-full gap-1.5 disabled:opacity-60"
               >
                 {isPending ? (
                   <span className="loading loading-spinner loading-xs" />

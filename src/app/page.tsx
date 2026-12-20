@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import BackgroundParallax from "@/components/BackgroundParallax";
 import SectionAnimator from "@/components/SectionAnimator";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -18,10 +17,7 @@ import { Sparkles, ArrowRight } from "lucide-react";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-base-100 text-base-content flex flex-col transition-colors duration-300">
-      {/* Scroll-Driven Floating Parallax Background Elements */}
-      <BackgroundParallax />
-
+    <div className="relative min-h-screen bg-[var(--surface-page)] text-[var(--text-primary)] flex flex-col transition-colors duration-300">
       <Navbar />
 
       <main className="relative z-10 flex-1">

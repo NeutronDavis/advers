@@ -6,7 +6,7 @@ import { COMPANY } from "@/content/legal/company";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="relative z-10 bg-base-100 border-t border-base-200 w-full py-12 sm:py-20">
+    <footer id="contact" className="relative z-10 bg-base-200 border-t border-base-300 w-full py-12 sm:py-20">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 sm:gap-10 max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="sm:col-span-2 lg:col-span-2 space-y-4">
           <Link href="/" className="flex items-center gap-3">

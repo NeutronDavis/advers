@@ -9,7 +9,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen w-full bg-base-100 text-base-content flex flex-col lg:flex-row transition-colors duration-300">
+    <div className="min-h-screen w-full bg-[var(--surface-page)] text-[var(--text-primary)] flex flex-col lg:flex-row transition-colors duration-300">
       {/* Left Column: Full-Height Showcase Panel (Desktop lg+) */}
       <div className="hidden lg:flex lg:w-1/2 xl:w-5/12 relative min-h-screen bg-cover bg-center p-12 flex-col justify-between overflow-hidden select-none">
         {/* Background Image & Gradient Overlay */}
@@ -59,7 +59,7 @@ export default function AuthLayout({
       </div>
 
       {/* Right Column: Clean Form Container (No floating card box) */}
-      <div className="flex-1 flex flex-col justify-between p-6 sm:p-12 lg:p-16 min-h-screen bg-base-100">
+      <div className="flex-1 flex flex-col justify-between p-6 sm:p-12 lg:p-16 min-h-screen bg-[var(--surface-page)]">
         {/* Top Header Row */}
         <div className="flex justify-between items-center w-full">
           {/* Mobile Logo */}

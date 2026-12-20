@@ -74,7 +74,7 @@ function AcceptInviteForm() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="John Doe"
-              className="input input-bordered w-full pl-10 bg-base-200/50 text-sm h-11"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-11"
             />
             <User className="w-4 h-4 text-base-content/40 absolute left-3.5 top-3.5" />
           </div>
@@ -96,7 +96,7 @@ function AcceptInviteForm() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+234 800 000 0000"
-              className="input input-bordered w-full pl-10 bg-base-200/50 text-sm h-11"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-11"
             />
             <Phone className="w-4 h-4 text-base-content/40 absolute left-3.5 top-3.5" />
           </div>
@@ -118,7 +118,7 @@ function AcceptInviteForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="input input-bordered w-full pl-10 bg-base-200/50 text-sm h-11"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-11"
             />
             <Lock className="w-4 h-4 text-base-content/40 absolute left-3.5 top-3.5" />
           </div>

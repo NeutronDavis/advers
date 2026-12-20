@@ -58,7 +58,7 @@ export default function SignupPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Olumide Adebayo"
-              className="input input-bordered w-full pl-10 bg-base-200/40 text-sm h-12 rounded-xl focus:border-primary"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-12 rounded-xl focus:border-primary"
             />
             <User className="w-4 h-4 text-base-content/40 absolute left-3.5 top-4" />
           </div>
@@ -80,7 +80,7 @@ export default function SignupPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="olumide@company.ng"
-              className="input input-bordered w-full pl-10 bg-base-200/40 text-sm h-12 rounded-xl focus:border-primary"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-12 rounded-xl focus:border-primary"
             />
             <Mail className="w-4 h-4 text-base-content/40 absolute left-3.5 top-4" />
           </div>
@@ -102,7 +102,7 @@ export default function SignupPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+234 801 234 5678"
-              className="input input-bordered w-full pl-10 bg-base-200/40 text-sm h-12 rounded-xl focus:border-primary"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-12 rounded-xl focus:border-primary"
             />
             <Phone className="w-4 h-4 text-base-content/40 absolute left-3.5 top-4" />
           </div>
@@ -124,7 +124,7 @@ export default function SignupPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="input input-bordered w-full pl-10 bg-base-200/40 text-sm h-12 rounded-xl focus:border-primary"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-12 rounded-xl focus:border-primary"
             />
             <Lock className="w-4 h-4 text-base-content/40 absolute left-3.5 top-4" />
           </div>

@@ -50,7 +50,7 @@ export default function RecentCampaignsList({
         <button
           type="button"
           onClick={onCreate}
-          className="btn btn-sm rounded-xl border-none bg-[var(--advers-orange)] text-white font-bold gap-1.5"
+          className="btn btn-sm rounded-xl border-none bg-[var(--advers-orange)] text-[var(--color-primary-content)] font-bold gap-1.5"
         >
           <Plus className="w-3.5 h-3.5" aria-hidden />
           Create Campaign

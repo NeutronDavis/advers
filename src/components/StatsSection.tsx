@@ -93,7 +93,7 @@ export default function StatsSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-12 sm:py-16 border-y border-base-200 bg-base-200/50 backdrop-blur-sm transition-colors duration-300"
+      className="py-12 sm:py-16 border-y border-base-300 bg-[var(--surface-page)] transition-colors duration-300"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">

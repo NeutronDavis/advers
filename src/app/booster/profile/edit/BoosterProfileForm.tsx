@@ -130,7 +130,7 @@ export default function BoosterProfileForm({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <Link
             href="/booster/profile"
@@ -173,9 +173,9 @@ export default function BoosterProfileForm({
 
       <form
         onSubmit={submit}
-        className="card bg-base-100 border border-base-200 rounded-3xl p-6 shadow-3d space-y-5"
+        className="card bg-base-200 border border-base-300 rounded-3xl p-6 shadow-3d space-y-5"
       >
-        <div className="flex items-center gap-3 pb-3 border-b border-base-200">
+        <div className="flex items-center gap-3 pb-3 border-b border-base-300">
           <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
             <UserCircle className="w-5 h-5" />
           </div>
@@ -198,7 +198,7 @@ export default function BoosterProfileForm({
               required
               value={displayName}
               onChange={(event) => setDisplayName(event.target.value)}
-              className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
           <div className="space-y-1">
@@ -210,7 +210,7 @@ export default function BoosterProfileForm({
               type="text"
               value={businessName}
               onChange={(event) => setBusinessName(event.target.value)}
-              className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
           <div className="space-y-1">
@@ -223,7 +223,7 @@ export default function BoosterProfileForm({
               value={logoUrl}
               onChange={(event) => setLogoUrl(event.target.value)}
               placeholder="https://..."
-              className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
           <div className="space-y-1">
@@ -236,12 +236,12 @@ export default function BoosterProfileForm({
               value={availableHours}
               onChange={(event) => setAvailableHours(event.target.value)}
               placeholder="e.g. Mon–Fri, 9am–6pm WAT"
-              className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
         </div>
 
-        <div className="pt-3 border-t border-base-200 space-y-3">
+        <div className="pt-3 border-t border-base-300 space-y-3">
           <div>
             <h2 className="text-sm font-bold flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-primary" />
@@ -265,7 +265,7 @@ export default function BoosterProfileForm({
                   value={handle}
                   onChange={(event) => setHandle(event.target.value)}
                   placeholder="ada-creates"
-                  className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                  className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
                 />
               </div>
               <p className="text-[10px] text-base-content/50">
@@ -282,7 +282,7 @@ export default function BoosterProfileForm({
                 value={location}
                 onChange={(event) => setLocation(event.target.value)}
                 placeholder="Lagos, Nigeria"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
           </div>
@@ -297,7 +297,7 @@ export default function BoosterProfileForm({
               value={coverUrl}
               onChange={(event) => setCoverUrl(event.target.value)}
               placeholder="https://..."
-              className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
 
@@ -310,7 +310,7 @@ export default function BoosterProfileForm({
                 id="booster-availability"
                 value={availabilityStatus}
                 onChange={(event) => setAvailabilityStatus(event.target.value)}
-                className="select select-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               >
                 <option value="AVAILABLE">Available now</option>
                 <option value="BUSY">Limited availability</option>
@@ -329,7 +329,7 @@ export default function BoosterProfileForm({
                 value={responseTimeHours}
                 onChange={(event) => setResponseTimeHours(event.target.value)}
                 placeholder="e.g. 24"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -344,7 +344,7 @@ export default function BoosterProfileForm({
                 value={startingPrice}
                 onChange={(event) => setStartingPrice(event.target.value)}
                 placeholder="e.g. 50000"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
           </div>
@@ -370,7 +370,7 @@ export default function BoosterProfileForm({
             value={bio}
             onChange={(event) => setBio(event.target.value)}
             placeholder="Describe your skills, experience and the work you enjoy."
-            className="textarea textarea-bordered w-full text-sm rounded-xl bg-base-200/50"
+            className="textarea textarea-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
           />
         </div>
 
@@ -386,7 +386,7 @@ export default function BoosterProfileForm({
           </span>
         </label>
 
-        <div className="pt-3 border-t border-base-200 space-y-3">
+        <div className="pt-3 border-t border-base-300 space-y-3">
           <div>
             <h2 className="text-sm font-bold flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-primary" />
@@ -405,7 +405,7 @@ export default function BoosterProfileForm({
                 className={`p-3 rounded-xl border text-left text-xs font-bold transition-all ${
                   categories.includes(value)
                     ? "bg-primary/10 border-primary text-primary"
-                    : "bg-base-200/40 border-base-300 text-base-content/70 hover:bg-base-200"
+                    : "bg-[var(--surface-hover)] border-base-300 text-base-content/70 hover:bg-[var(--surface-hover)]"
                 }`}
               >
                 {categories.includes(value) ? "✓ " : ""}
@@ -415,7 +415,7 @@ export default function BoosterProfileForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-base-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-base-300">
           <div className="space-y-1">
             <label htmlFor="booster-skills" className="text-xs font-bold">
               Skills (comma separated)
@@ -426,7 +426,7 @@ export default function BoosterProfileForm({
               value={skills}
               onChange={(event) => setSkills(event.target.value)}
               placeholder="Graphic design, video editing, copywriting"
-              className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
           <div className="space-y-1">
@@ -439,7 +439,7 @@ export default function BoosterProfileForm({
               value={coverage}
               onChange={(event) => setCoverage(event.target.value)}
               placeholder="Lagos, Port Harcourt, Abuja, Remote"
-              className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+              className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
             />
           </div>
         </div>
@@ -455,7 +455,7 @@ export default function BoosterProfileForm({
               value={portfolio}
               onChange={(event) => setPortfolio(event.target.value)}
               placeholder={"Brand campaign | https://... | 3-week launch\nProduct photos | https://... | 40 edited images"}
-              className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+              className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
             />
           </div>
           <div className="space-y-1">
@@ -468,7 +468,7 @@ export default function BoosterProfileForm({
               value={rates}
               onChange={(event) => setRates(event.target.value)}
               placeholder={"Logo design | ₦80,000 | Three concepts\nFlyer design | ₦25,000"}
-              className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+              className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
             />
           </div>
         </div>
@@ -483,11 +483,11 @@ export default function BoosterProfileForm({
             value={packages}
             onChange={(event) => setPackages(event.target.value)}
             placeholder={"Launch kit | ₦250,000 | 7 | Launch campaign | Two posters, 30s video, 3 revisions"}
-            className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+            className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
           />
         </div>
 
-        <div className="space-y-1 pt-3 border-t border-base-200">
+        <div className="space-y-1 pt-3 border-t border-base-300">
           <label htmlFor="booster-payment" className="text-xs font-bold flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-success" />
             Payment details (private)
@@ -498,7 +498,7 @@ export default function BoosterProfileForm({
             value={paymentInfo}
             onChange={(event) => setPaymentInfo(event.target.value)}
             placeholder="Bank name, account name and account number. Only authorised Advers finance staff can see this."
-            className="textarea textarea-bordered w-full text-xs rounded-xl bg-base-200/50"
+            className="textarea textarea-bordered w-full text-xs rounded-xl bg-[var(--surface-input)]"
           />
           <p className="text-[10px] text-base-content/50">
             Never share payment details publicly. This field is not shown on your
@@ -506,7 +506,7 @@ export default function BoosterProfileForm({
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-base-200">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-base-300">
           <p className="text-[11px] text-base-content/60">
             Identity, business and portfolio documents are handled on the{" "}
             <Link

@@ -33,7 +33,7 @@ export default function Navbar() {
       className={`sticky top-0 w-full z-[100] transition-all duration-300 ${
         isTransparent
           ? "bg-transparent border-b border-transparent shadow-none"
-          : "bg-base-100/90 backdrop-blur-xl border-b border-base-200 shadow-sm"
+          : "bg-[var(--surface-card)] border-b border-[var(--border-default)] shadow-sm"
       }`}
     >
       <div className="flex justify-between items-center max-w-[1200px] mx-auto px-4 sm:px-6 h-16 sm:h-20">
@@ -44,7 +44,7 @@ export default function Navbar() {
             alt="Advers"
             className="h-7 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform filter drop-shadow-sm"
           />
-          <span className="text-xl sm:text-2xl font-extrabold text-base-content tracking-tight">
+          <span className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">
             Advers
           </span>
         </Link>
@@ -66,8 +66,8 @@ export default function Navbar() {
             href="/visibility-journey"
             className={`inline-flex items-center gap-1.5 text-sm lg:text-base font-semibold px-3.5 py-1.5 rounded-full transition-colors ${
               pathname === "/visibility-journey"
-                ? "bg-primary text-primary-content"
-                : "text-primary bg-base-200 hover:text-secondary"
+                ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)]"
+                : "text-[var(--advers-orange)] bg-[var(--surface-hover)] hover:bg-[var(--surface-active-nav)]"
             }`}
           >
             <Package className="w-4 h-4" />
@@ -107,7 +107,7 @@ export default function Navbar() {
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="p-2.5 text-base-content rounded-xl hover:bg-base-200 transition-colors"
+            className="p-2.5 text-base-content rounded-xl hover:bg-[var(--surface-hover)] transition-colors"
             aria-label="Toggle Navigation"
           >
             {mobileOpen ? <X className="w-6 h-6 text-primary" /> : <Menu className="w-6 h-6" />}
@@ -117,13 +117,13 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-base-100/98 backdrop-blur-2xl border-b border-base-200 px-5 pt-3 pb-6 space-y-4 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto animate-fadeIn">
+        <div className="md:hidden bg-[var(--surface-card)] border-b border-[var(--border-default)] px-5 pt-3 pb-6 space-y-4 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
           <nav className="flex flex-col space-y-2">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
               className={`text-base font-semibold py-2 px-3 rounded-xl transition-colors ${
-                pathname === "/" ? "bg-primary/10 text-primary" : "text-base-content hover:bg-base-200"
+                pathname === "/" ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)]" : "text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
               }`}
             >
               Home
@@ -132,7 +132,7 @@ export default function Navbar() {
               href="/about"
               onClick={() => setMobileOpen(false)}
               className={`text-base font-semibold py-2 px-3 rounded-xl transition-colors ${
-                pathname === "/about" ? "bg-primary/10 text-primary" : "text-base-content/80 hover:bg-base-200"
+                pathname === "/about" ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)]" : "text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
               }`}
             >
               About
@@ -142,8 +142,8 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
               className={`inline-flex items-center gap-2.5 text-base font-semibold px-3.5 py-2.5 rounded-xl transition-all ${
                 pathname === "/visibility-journey"
-                  ? "bg-primary text-primary-content shadow-md"
-                  : "text-primary bg-primary/10 hover:bg-primary/20"
+                  ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)]"
+                  : "text-[var(--advers-orange)] bg-[var(--surface-hover)] hover:bg-[var(--surface-active-nav)]"
               }`}
             >
               <Sparkles className="w-4 h-4 shrink-0" />
@@ -153,18 +153,18 @@ export default function Navbar() {
               href="/contact"
               onClick={() => setMobileOpen(false)}
               className={`text-base font-semibold py-2 px-3 rounded-xl transition-colors ${
-                pathname === "/contact" ? "bg-primary/10 text-primary" : "text-base-content/80 hover:bg-base-200"
+                pathname === "/contact" ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)]" : "text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
               }`}
             >
               Contact
             </Link>
           </nav>
 
-          <div className="pt-3 border-t border-base-200 flex flex-col gap-2.5">
+          <div className="pt-3 border-t border-[var(--border-default)] flex flex-col gap-2.5">
             <Link
               href="/login"
               onClick={() => setMobileOpen(false)}
-              className="w-full text-center py-2.5 font-semibold text-base-content/80 hover:bg-base-200 rounded-xl transition-colors block"
+              className="w-full text-center py-2.5 font-semibold text-base-content/80 hover:bg-[var(--surface-hover)] rounded-xl transition-colors block"
             >
               Log In
             </Link>

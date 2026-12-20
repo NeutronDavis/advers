@@ -51,7 +51,7 @@ export default function MyCampaignsPage() {
 
         <button
           onClick={() => openCreateModal()}
-          className="btn bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl px-5 text-xs font-bold shadow-md flex items-center gap-2 self-start sm:self-auto"
+          className="btn bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl px-5 text-xs font-bold shadow-md flex items-center gap-2 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Launch new campaign</span>
@@ -74,7 +74,7 @@ export default function MyCampaignsPage() {
               className={`btn btn-xs sm:btn-sm rounded-xl text-xs font-bold transition-all ${
                 filterStatus === tab.id
                   ? "bg-[var(--portal-obsidian)] text-[var(--color-neutral-content)] shadow-xs"
-                  : "bg-[var(--portal-surface)] text-[var(--portal-muted)] border-[var(--portal-line)] hover:bg-base-200"
+                  : "bg-[var(--portal-surface)] text-[var(--portal-muted)] border-[var(--portal-line)] hover:bg-[var(--surface-hover)]"
               }`}
             >
               {tab.label}
@@ -90,7 +90,7 @@ export default function MyCampaignsPage() {
             placeholder="Search campaigns..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="input input-sm w-full bg-[var(--portal-surface)] border-[var(--portal-line)] rounded-xl pl-8 text-xs focus:outline-none"
+            className="input input-sm w-full bg-[var(--surface-input)] border-[var(--portal-line)] rounded-xl pl-8 text-xs focus:outline-none"
           />
         </div>
       </div>

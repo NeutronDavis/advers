@@ -55,7 +55,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Financial clearinghouse
@@ -123,11 +123,11 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className="card bg-base-100 border border-base-200 rounded-2xl p-4 shadow-xs"
+            className="card bg-base-200 border border-base-300 rounded-2xl p-4 shadow-xs"
           >
             <div className="flex items-center justify-between text-base-content/60 text-[10px] font-bold uppercase">
               <span>{kpi.label}</span>
-              <div className="w-7 h-7 rounded-lg bg-base-200 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-[var(--surface-hover)] flex items-center justify-center">
                 {kpi.icon}
               </div>
             </div>
@@ -154,8 +154,8 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
       </div>
 
       {tab === "LEDGER" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-base-200">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-base-300">
             <div>
               <h2 className="text-base font-bold">Unified ledger</h2>
               <p className="text-xs text-base-content/60">
@@ -174,7 +174,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
           ) : (
             <table className="table table-sm w-full">
               <thead>
-                <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-200">
+                <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-300">
                   <th>Type / Status</th>
                   <th>Reference</th>
                   <th>Related</th>
@@ -184,9 +184,9 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
                   <th>Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-base-200 text-xs">
+              <tbody className="divide-y divide-base-300 text-xs">
                 {data.ledger.map((entry) => (
-                  <tr key={entry.id} className="hover:bg-base-200/50">
+                  <tr key={entry.id} className="hover:bg-[var(--surface-hover)]">
                     <td>
                       <div className="font-bold text-base-content">
                         {entry.type.replace(/_/g, " ")}
@@ -230,7 +230,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
       )}
 
       {tab === "EARNINGS" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
           <div>
             <h2 className="text-base font-bold">Booster earnings</h2>
             <p className="text-xs text-base-content/60">
@@ -246,7 +246,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
           ) : (
             <table className="table table-sm w-full">
               <thead>
-                <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-200">
+                <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-300">
                   <th>Booster</th>
                   <th>Job</th>
                   <th>Amount</th>
@@ -254,9 +254,9 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
                   <th>Created</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-base-200 text-xs">
+              <tbody className="divide-y divide-base-300 text-xs">
                 {data.earnings.map((earning) => (
-                  <tr key={earning.id} className="hover:bg-base-200/50">
+                  <tr key={earning.id} className="hover:bg-[var(--surface-hover)]">
                     <td className="font-bold">{earning.boosterName}</td>
                     <td className="text-base-content/70">{earning.jobTitle}</td>
                     <td className="font-mono font-black">
@@ -287,7 +287,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
       )}
 
       {tab === "WITHDRAWALS" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto space-y-4">
           <div>
             <h2 className="text-base font-bold">Withdrawal requests</h2>
             <p className="text-xs text-base-content/60">
@@ -303,7 +303,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
           ) : (
             <table className="table table-sm w-full">
               <thead>
-                <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-200">
+                <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-300">
                   <th>Booster</th>
                   <th>Amount</th>
                   <th>Method</th>
@@ -312,9 +312,9 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
                   <th className="text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-base-200 text-xs">
+              <tbody className="divide-y divide-base-300 text-xs">
                 {data.withdrawals.map((withdrawal) => (
-                  <tr key={withdrawal.id} className="hover:bg-base-200/50">
+                  <tr key={withdrawal.id} className="hover:bg-[var(--surface-hover)]">
                     <td>
                       <div className="font-bold">{withdrawal.boosterName}</div>
                       <div className="text-[10px] font-mono text-base-content/50">
@@ -406,7 +406,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
       )}
 
       {tab === "DISPUTES" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
           <div>
             <h2 className="text-base font-bold">Disputes</h2>
             <p className="text-xs text-base-content/60">
@@ -419,7 +419,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
               No disputes.
             </div>
           ) : (
-            <div className="divide-y divide-base-200">
+            <div className="divide-y divide-base-300">
               {data.disputes.map((dispute) => (
                 <div key={dispute.id} className="py-4 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -449,7 +449,7 @@ export default function AdminFinanceClient({ data }: { data: AdminFinanceData })
                     </div>
                   )}
                   {dispute.resolution && (
-                    <div className="p-2 rounded-lg bg-base-200/50 text-[11px]">
+                    <div className="p-2 rounded-lg bg-[var(--surface-hover)] text-[11px]">
                       Resolution: {dispute.resolution}
                     </div>
                   )}

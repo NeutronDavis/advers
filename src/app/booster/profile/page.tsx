@@ -62,7 +62,7 @@ export default async function BoosterProfilePage() {
             Set up your Booster profile to start applying for paid marketing work.
           </p>
         </div>
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-8 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-8 shadow-xs space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
             <UserCircle className="w-6 h-6" />
           </div>
@@ -105,7 +105,7 @@ export default async function BoosterProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Booster workspace
@@ -135,13 +135,13 @@ export default async function BoosterProfilePage() {
         </div>
       </div>
 
-      <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-7 shadow-xs">
+      <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-7 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-start gap-5">
           {profile.logoUrl ? (
             <img
               src={profile.logoUrl}
               alt={`${profile.displayName} profile picture`}
-              className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border border-base-200 shrink-0"
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border border-base-300 shrink-0"
             />
           ) : (
             <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-primary/10 text-primary flex items-center justify-center text-3xl font-black shrink-0">
@@ -224,7 +224,7 @@ export default async function BoosterProfilePage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 space-y-6">
-          <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+          <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
               <UserCircle className="w-4 h-4 text-primary" />
               <h2 className="text-sm font-bold">About</h2>
@@ -235,7 +235,7 @@ export default async function BoosterProfilePage() {
           </section>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+            <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-primary" />
                 <h2 className="text-sm font-bold">Skills</h2>
@@ -245,7 +245,7 @@ export default async function BoosterProfilePage() {
                   {profile.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="badge badge-sm bg-base-200 border-none font-medium"
+                      className="badge badge-sm bg-[var(--surface-hover)] border-none font-medium"
                     >
                       {skill}
                     </span>
@@ -256,7 +256,7 @@ export default async function BoosterProfilePage() {
               )}
             </section>
 
-            <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+            <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-primary" />
                 <h2 className="text-sm font-bold">Coverage</h2>
@@ -266,7 +266,7 @@ export default async function BoosterProfilePage() {
                   {profile.coverage.map((area) => (
                     <span
                       key={area}
-                      className="badge badge-sm bg-base-200 border-none font-medium"
+                      className="badge badge-sm bg-[var(--surface-hover)] border-none font-medium"
                     >
                       {area}
                     </span>
@@ -280,7 +280,7 @@ export default async function BoosterProfilePage() {
             </section>
           </div>
 
-          <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+          <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Briefcase className="w-4 h-4 text-primary" />
@@ -296,7 +296,7 @@ export default async function BoosterProfilePage() {
                 Add past work so advertisers can see the quality of your delivery.
               </p>
             ) : (
-              <div className="divide-y divide-base-200">
+              <div className="divide-y divide-base-300">
                 {profile.portfolio.map((item, index) => (
                   <div
                     key={`${item.url}-${index}`}
@@ -325,7 +325,7 @@ export default async function BoosterProfilePage() {
             )}
           </section>
 
-          <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+          <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
             <div className="flex items-center gap-2">
               <Star className="w-4 h-4 text-primary" />
               <h2 className="text-sm font-bold">Rates</h2>
@@ -337,7 +337,7 @@ export default async function BoosterProfilePage() {
                 {profile.rates.map((rate, index) => (
                   <div
                     key={`${rate.label}-${index}`}
-                    className="flex items-center justify-between gap-3 p-3 rounded-xl bg-base-200/50 border border-base-200"
+                    className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--surface-hover)] border border-base-300"
                   >
                     <span className="text-xs font-medium text-base-content/70">
                       {rate.label}
@@ -351,7 +351,7 @@ export default async function BoosterProfilePage() {
         </div>
 
         <div className="space-y-6">
-          <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+          <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-primary" />
               <h2 className="text-sm font-bold">Verification</h2>
@@ -367,7 +367,7 @@ export default async function BoosterProfilePage() {
 
             {profile.verificationStatus === "PENDING" &&
               profile.verificationSubmittedNote && (
-                <div className="p-2.5 rounded-xl bg-base-200/50 text-[11px] text-base-content/70">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-hover)] text-[11px] text-base-content/70">
                   <span className="font-bold">Your note: </span>
                   {profile.verificationSubmittedNote}
                 </div>
@@ -393,7 +393,7 @@ export default async function BoosterProfilePage() {
             </Link>
           </section>
 
-          <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+          <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-primary" />
               <h2 className="text-sm font-bold">Availability</h2>
@@ -406,7 +406,7 @@ export default async function BoosterProfilePage() {
             </p>
           </section>
 
-          <section className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
+          <section className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
             <div className="flex items-center gap-2">
               <CalendarDays className="w-4 h-4 text-primary" />
               <h2 className="text-sm font-bold">Account</h2>

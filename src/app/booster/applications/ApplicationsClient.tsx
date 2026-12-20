@@ -49,7 +49,7 @@ export default function ApplicationsClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Booster work management
@@ -114,7 +114,7 @@ export default function ApplicationsClient({
       </div>
 
       {tab === "APPLICATIONS" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
           <div>
             <h2 className="text-base font-bold">Job applications</h2>
             <p className="text-[11px] text-base-content/60">
@@ -123,11 +123,11 @@ export default function ApplicationsClient({
           </div>
 
           {applications.length === 0 ? (
-            <div className="p-10 rounded-2xl bg-base-200/40 text-center text-xs text-base-content/60">
+            <div className="p-10 rounded-2xl bg-[var(--surface-hover)] text-center text-xs text-base-content/60">
               No applications yet. Browse the marketplace and apply to a job.
             </div>
           ) : (
-            <div className="divide-y divide-base-200">
+            <div className="divide-y divide-base-300">
               {applications.map((application) => (
                 <div
                   key={application.id}
@@ -198,7 +198,7 @@ export default function ApplicationsClient({
       )}
 
       {tab === "ASSIGNED" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
           <div>
             <h2 className="text-base font-bold">Assigned work</h2>
             <p className="text-[11px] text-base-content/60">
@@ -208,7 +208,7 @@ export default function ApplicationsClient({
           </div>
 
           {assignedJobs.length === 0 ? (
-            <div className="p-10 rounded-2xl bg-base-200/40 text-center text-xs text-base-content/60">
+            <div className="p-10 rounded-2xl bg-[var(--surface-hover)] text-center text-xs text-base-content/60">
               No assigned work yet.
             </div>
           ) : (
@@ -217,7 +217,7 @@ export default function ApplicationsClient({
                 <Link
                   key={job.id}
                   href={`/booster/jobs/${job.id}`}
-                  className="p-4 rounded-2xl border border-base-200 hover:border-primary/40 transition-colors space-y-2"
+                  className="p-4 rounded-2xl border border-base-300 hover:border-primary/40 transition-colors space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="badge badge-xs badge-primary badge-soft font-bold">

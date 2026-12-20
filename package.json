@@ -9,6 +9,7 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "seed": "npx tsx prisma/seed.ts",
+    "seed:radio": "node scripts/seed-radio-adverts.ts",
     "seed:marketplace": "npx tsx scripts/seed-marketplace.ts",
     "seed:dual-role": "npx tsx scripts/seed-dual-role.ts",
     "seed:channel-specs": "npx tsx scripts/seed-channel-specs.ts",

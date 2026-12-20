@@ -89,8 +89,8 @@ export default function InboxClient({
               onClick={() => setFilter(f)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 filter === f
-                  ? "bg-primary text-primary-content shadow-xs"
-                  : "bg-base-200/80 text-base-content/70 hover:bg-base-300"
+                  ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)]"
+                  : "bg-[var(--surface-hover)] text-[var(--text-secondary)] hover:border-primary/40"
               }`}
             >
               {f.replace("_", " ")}
@@ -100,10 +100,10 @@ export default function InboxClient({
       </div>
 
       {/* Unified Single Panel Split-Screen View (Left List + Vertical Divider + Right Body) */}
-      <div className="bg-base-100 rounded-3xl border border-base-200 shadow-3d overflow-hidden flex flex-col lg:flex-row min-h-[650px]">
+      <div className="bg-base-200 rounded-3xl border border-base-300 shadow-3d overflow-hidden flex flex-col lg:flex-row min-h-[650px]">
         {/* Left Column: Messages List Container */}
         <div
-          className={`w-full lg:w-5/12 xl:w-4/12 border-b lg:border-b-0 lg:border-r border-base-200 p-4 flex flex-col space-y-4 shrink-0 ${
+          className={`w-full lg:w-5/12 xl:w-4/12 border-b lg:border-b-0 lg:border-r border-base-300 p-4 flex flex-col space-y-4 shrink-0 ${
             mobileDetailOpen ? "hidden lg:flex" : "flex"
           }`}
         >
@@ -114,7 +114,7 @@ export default function InboxClient({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search leads, names, or messages..."
-              className="input input-bordered w-full pl-10 bg-base-200/50 text-xs h-10 rounded-xl focus:border-primary"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-xs h-10 rounded-xl focus:border-primary"
             />
             <Search className="w-4 h-4 text-base-content/40 absolute left-3.5 top-3" />
           </div>
@@ -135,7 +135,7 @@ export default function InboxClient({
                     className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 flex flex-col space-y-2 ${
                       isSelected
                         ? "bg-primary/10 border-primary shadow-sm"
-                        : "bg-base-100 border-base-200 hover:border-primary/40 hover:bg-base-200/40"
+                        : "bg-base-200 border-base-300 hover:border-primary/40 hover:bg-[var(--surface-hover)]"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -205,7 +205,7 @@ export default function InboxClient({
                 </button>
 
                 {/* Top Header Card */}
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-base-200">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-base-300">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-extrabold text-base shrink-0">
                       {selectedInquiry.name.slice(0, 2).toUpperCase()}
@@ -246,7 +246,7 @@ export default function InboxClient({
 
                 {/* Contact Quick Details */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
-                  <div className="p-3.5 bg-base-200/40 rounded-2xl border border-base-200 text-xs space-y-1">
+                  <div className="p-3.5 bg-[var(--surface-hover)] rounded-2xl border border-base-300 text-xs space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-base-content/60 block">
                       Email Address
                     </span>
@@ -258,7 +258,7 @@ export default function InboxClient({
                     </a>
                   </div>
 
-                  <div className="p-3.5 bg-base-200/40 rounded-2xl border border-base-200 text-xs space-y-1">
+                  <div className="p-3.5 bg-[var(--surface-hover)] rounded-2xl border border-base-300 text-xs space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-base-content/60 block">
                       Phone Number
                     </span>
@@ -286,7 +286,7 @@ export default function InboxClient({
                   <span className="text-xs font-bold uppercase tracking-wider text-base-content/70 block">
                     Message Body
                   </span>
-                  <div className="p-5 rounded-2xl bg-base-200/50 border border-base-200 text-xs leading-relaxed text-base-content/90 font-medium">
+                  <div className="p-5 rounded-2xl bg-[var(--surface-hover)] border border-base-300 text-xs leading-relaxed text-base-content/90 font-medium">
                     &ldquo;{selectedInquiry.message}&rdquo;
                   </div>
                 </div>
@@ -300,13 +300,13 @@ export default function InboxClient({
                     value={staffNote || selectedInquiry.internalNote || ""}
                     onChange={(e) => setStaffNote(e.target.value)}
                     placeholder="Add internal notes for staff backoffice team..."
-                    className="textarea textarea-bordered w-full text-xs bg-base-200/40 rounded-xl h-20"
+                    className="textarea textarea-bordered w-full text-xs bg-[var(--surface-input)] rounded-xl h-20"
                   />
                 </div>
               </div>
 
               {/* Action Buttons Toolbar */}
-              <div className="pt-4 border-t border-base-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="pt-4 border-t border-base-300 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="flex items-center gap-2 w-full sm:w-auto">
                   <button className="btn btn-outline border-base-300 text-xs font-bold rounded-xl h-10 px-3.5 gap-1.5 flex-1 sm:flex-none">
                     <Archive className="w-4 h-4 text-base-content/60" />

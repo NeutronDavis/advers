@@ -5,34 +5,29 @@ import Link from "next/link";
 
 export default function CtaBanner() {
   return (
-    <section id="cta" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-24 perspective-2000">
-      <div className="bg-primary rounded-[2rem] sm:rounded-[3.5rem] p-6 sm:p-16 lg:p-24 text-center text-primary-content relative overflow-hidden shadow-3d group">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/95 to-secondary opacity-90 pointer-events-none" />
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[var(--color-neutral-content)]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-secondary/30 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 space-y-6 sm:space-y-8 max-w-3xl mx-auto">
-
-          <h2 className="text-2xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-[var(--color-neutral-content)]">
+    <section id="cta" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 sm:py-24">
+      <div className="card bg-[var(--surface-card)] border border-[var(--border-default)] rounded-3xl p-6 sm:p-12 lg:p-16 text-center">
+        <div className="space-y-6 sm:space-y-7 max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">
             Your competitors aren&apos;t better than you. <br className="hidden sm:block" />
-            <span className="text-accent underline decoration-accent/40 decoration-wavy">They&apos;re just more visible.</span>
+            <span className="text-primary">They&apos;re just more visible.</span>
           </h2>
 
-          <p className="text-base sm:text-xl text-[var(--color-neutral-content)]/90 max-w-2xl mx-auto font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto font-normal leading-relaxed">
             Stop losing customers to louder competitors. Plan billboard, broadcast, press, creator and community campaigns with one accountable advertising platform.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
+          <div className="flex flex-col sm:flex-row gap-3.5 justify-center pt-2">
             <Link
               href="/visibility-journey"
-              className="btn btn-neutral bg-base-100 text-primary hover:bg-base-200 border-none px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-2xl font-black text-base sm:text-lg shadow-2xl hover:scale-105 hover:-translate-y-0.5 transition-all active:scale-95 text-center"
+              className="btn btn-primary rounded-xl font-bold text-base px-8 py-3.5 h-auto"
             >
               Explore Advertising Channels
             </Link>
 
             <Link
               href="/contact"
-              className="btn btn-outline border-[var(--color-neutral-content)]/30 backdrop-blur-md text-[var(--color-neutral-content)] hover:bg-[var(--color-neutral-content)]/15 hover:border-[var(--color-neutral-content)] px-8 sm:px-10 py-3.5 sm:py-4.5 rounded-2xl font-black text-base sm:text-lg transition-all text-center"
+              className="btn rounded-xl font-bold bg-[var(--btn-secondary-bg)] text-[var(--btn-secondary-text)] border border-[var(--btn-secondary-border)] hover:bg-[var(--surface-hover)] text-base px-8 py-3.5 h-auto"
             >
               Talk to the Media Team
             </Link>

@@ -117,7 +117,7 @@ export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${slides.length}`}
           >
-            <div className="relative h-44 sm:h-52 w-full overflow-hidden rounded-3xl bg-[var(--advers-orange)] text-white">
+            <div className="relative h-44 sm:h-52 w-full overflow-hidden rounded-3xl bg-[var(--advers-orange)] text-[var(--color-primary-content)]">
               {slide.imageUrl ? (
                 <img
                   src={slide.imageUrl}
@@ -128,19 +128,19 @@ export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
               ) : (
                 <>
                   {/* TODO: replace with approved Advers Posts artwork when supplied. */}
-                  <div className="absolute -right-8 -top-10 h-40 w-40 rounded-full border border-white/20" />
-                  <div className="absolute -right-2 -bottom-14 h-44 w-44 rounded-full bg-white/10" />
+                  <div className="absolute -right-8 -top-10 h-40 w-40 rounded-full border border-[var(--color-primary-content)]/20" />
+                  <div className="absolute -right-2 -bottom-14 h-44 w-44 rounded-full bg-[var(--color-primary-content)]/10" />
                   <Megaphone
                     aria-hidden
-                    className="absolute right-5 bottom-5 h-20 w-20 text-white/20"
+                    className="absolute right-5 bottom-5 h-20 w-20 text-[var(--color-primary-content)]/20"
                   />
                 </>
               )}
-              <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/15 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[var(--advers-navy)]/35 via-[var(--advers-navy)]/15 to-transparent" />
 
               <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
                 <div className="space-y-1.5 max-w-[78%]">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-white/85">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-[var(--color-primary-content)]/85">
                     {slide.isIntro ? (
                       <Sparkles className="w-3 h-3" aria-hidden />
                     ) : (
@@ -151,7 +151,7 @@ export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
                   <h2 className="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight">
                     {slide.title}
                   </h2>
-                  <p className="text-[11px] sm:text-xs text-white/85 leading-relaxed line-clamp-2">
+                  <p className="text-[11px] sm:text-xs text-[var(--color-primary-content)]/85 leading-relaxed line-clamp-2">
                     {slide.body}
                   </p>
                 </div>
@@ -159,7 +159,7 @@ export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
                 <SlideCta
                   href={slide.ctaHref}
                   label={slide.ctaLabel}
-                  className="btn btn-xs sm:btn-sm w-fit rounded-xl border-none bg-white text-[var(--advers-orange)] hover:bg-white/90 font-bold gap-1.5"
+                  className="btn btn-xs sm:btn-sm w-fit rounded-xl border-none bg-[var(--color-primary-content)] text-[var(--advers-orange)] hover:bg-[var(--color-primary-content)]/90 font-bold gap-1.5"
                 />
               </div>
             </div>

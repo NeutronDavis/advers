@@ -93,13 +93,13 @@ export default async function LegalDocumentPage({
   const channels = legalContactChannels();
 
   return (
-    <div id="top" className="relative flex min-h-screen flex-col bg-base-100 text-base-content">
+    <div id="top" className="relative flex min-h-screen flex-col bg-[var(--surface-page)] text-[var(--text-primary)]">
       <div className="legal-no-print">
         <Navbar />
       </div>
 
       <main className="relative z-10 flex-1">
-        <header className="border-b border-base-200 bg-base-200/40">
+        <header className="border-b border-base-300 bg-[var(--surface-page)]">
           <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-14">
             <nav aria-label="Breadcrumb" className="breadcrumbs mb-5 text-[11px] text-base-content/50">
               <ul>
@@ -193,7 +193,7 @@ export default async function LegalDocumentPage({
             <div className="divider my-2" />
 
             {doc.sections.map((section) => (
-              <div key={section.id} className="border-b border-base-200 pb-8 last:border-none">
+              <div key={section.id} className="border-b border-base-300 pb-8 last:border-none">
                 <LegalSectionBody section={section} />
               </div>
             ))}
@@ -204,14 +204,14 @@ export default async function LegalDocumentPage({
                   Schedules
                 </h2>
                 {schedules.map((schedule) => (
-                  <div key={schedule.id} className="border-b border-base-200 pb-8 last:border-none">
+                  <div key={schedule.id} className="border-b border-base-300 pb-8 last:border-none">
                     <LegalSectionBody section={schedule} />
                   </div>
                 ))}
               </section>
             ) : null}
 
-            <div className="card rounded-3xl border border-base-300 bg-base-200/50 p-5 sm:p-7">
+            <div className="card rounded-3xl border border-base-300 bg-base-200 p-5 sm:p-7">
               <h2 className="text-sm font-black uppercase tracking-wider text-base-content">
                 Contact and notices
               </h2>
@@ -234,7 +234,7 @@ export default async function LegalDocumentPage({
                         href={channel.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group rounded-2xl border border-base-300 bg-base-100 p-3.5 transition-colors hover:border-primary/40"
+                        className="group rounded-2xl border border-base-300 bg-base-200 p-3.5 transition-colors hover:border-primary/40"
                       >
                         <span className="flex items-center justify-between gap-2">
                           <span className="flex items-center gap-2 text-xs font-bold text-base-content">
@@ -272,7 +272,7 @@ export default async function LegalDocumentPage({
                     return (
                       <div
                         key={channel.label}
-                        className="flex items-start gap-2.5 rounded-2xl border border-base-300 bg-base-100 p-3"
+                        className="flex items-start gap-2.5 rounded-2xl border border-base-300 bg-base-200 p-3"
                       >
                         <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
                         <div className="min-w-0">
@@ -312,7 +312,7 @@ export default async function LegalDocumentPage({
             {other ? (
               <Link
                 href={`/legal/${other.slug}`}
-                className="group flex items-center justify-between gap-4 rounded-3xl border border-base-300 p-5 transition-colors hover:border-primary/40 hover:bg-base-200/60"
+                className="group flex items-center justify-between gap-4 rounded-3xl border border-base-300 p-5 transition-colors hover:border-primary/40 hover:bg-[var(--surface-hover)]"
               >
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-widest text-base-content/40">
@@ -325,7 +325,7 @@ export default async function LegalDocumentPage({
               </Link>
             ) : null}
 
-            <div className="flex items-center justify-between border-t border-base-200 pt-6 text-[11px] text-base-content/50">
+            <div className="flex items-center justify-between border-t border-base-300 pt-6 text-[11px] text-base-content/50">
               <span>
                 {doc.title} · Version {doc.version} · Effective {doc.effectiveLabel}
               </span>

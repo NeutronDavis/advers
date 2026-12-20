@@ -20,13 +20,13 @@ const ICONS = {
 
 export default function LegalIndexPage() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-base-100 text-base-content">
+    <div className="relative flex min-h-screen flex-col bg-[var(--surface-page)] text-[var(--text-primary)]">
       <div className="legal-no-print">
         <Navbar />
       </div>
 
       <main className="relative z-10 flex-1">
-        <section className="border-b border-base-200 bg-base-200/40">
+        <section className="border-b border-base-300 bg-[var(--surface-page)]">
           <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-20">
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
               Advers legal
@@ -52,7 +52,7 @@ export default function LegalIndexPage() {
                 <Link
                   key={doc.slug}
                   href={`/legal/${doc.slug}`}
-                  className="group card rounded-3xl border border-base-300 bg-base-100 p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl sm:p-8"
+                  className="group card rounded-3xl border border-base-300 bg-base-200 p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-xl sm:p-8"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
@@ -76,7 +76,7 @@ export default function LegalIndexPage() {
                   </p>
                   <p className="mt-3 text-sm leading-7 text-base-content/70">{doc.summary}</p>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-base-200 pt-4">
+                  <div className="mt-5 flex items-center justify-between border-t border-base-300 pt-4">
                     <span className="text-[11px] font-semibold text-base-content/50">
                       {doc.sections.length} sections
                     </span>
@@ -90,7 +90,7 @@ export default function LegalIndexPage() {
             })}
           </div>
 
-          <div className="rounded-3xl border border-base-300 bg-base-200/40 p-5 text-xs leading-6 text-base-content/70 sm:p-7">
+          <div className="rounded-3xl border border-base-300 bg-base-200 p-5 text-xs leading-6 text-base-content/70 sm:p-7">
             <p className="font-bold uppercase tracking-wider text-base-content">Questions</p>
             <p className="mt-2">
               Questions about these documents, a privacy rights request or a suspected fraudulent

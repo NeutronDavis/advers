@@ -68,7 +68,7 @@ export default function AdminInfluencersClient({
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Creator marketplace administration
@@ -103,7 +103,7 @@ export default function AdminInfluencersClient({
       </div>
 
       {tab === "PROFILES" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold">Creator profiles</h2>
@@ -117,7 +117,7 @@ export default function AdminInfluencersClient({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search creators..."
-                className="input input-bordered input-sm w-full pl-9 text-xs rounded-xl bg-base-200/50"
+                className="input input-bordered input-sm w-full pl-9 text-xs rounded-xl bg-[var(--surface-input)]"
               />
               <Search className="w-3.5 h-3.5 text-base-content/40 absolute left-3 top-3" />
             </div>
@@ -126,7 +126,7 @@ export default function AdminInfluencersClient({
           <div className="overflow-x-auto">
             <table className="table table-sm w-full">
               <thead>
-                <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-200">
+                <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-300">
                   <th>Creator</th>
                   <th>Niche / platform</th>
                   <th>Followers</th>
@@ -135,9 +135,9 @@ export default function AdminInfluencersClient({
                   <th className="text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-base-200 text-xs">
+              <tbody className="divide-y divide-base-300 text-xs">
                 {filteredProfiles.map((profile) => (
-                  <tr key={profile.id} className="hover:bg-base-200/50">
+                  <tr key={profile.id} className="hover:bg-[var(--surface-hover)]">
                     <td>
                       <div className="font-black text-base-content">
                         {profile.displayName}
@@ -195,7 +195,7 @@ export default function AdminInfluencersClient({
       )}
 
       {tab === "REQUESTS" && (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
           <div>
             <h2 className="text-base font-bold">Collaboration requests</h2>
             <p className="text-xs text-base-content/60">
@@ -208,7 +208,7 @@ export default function AdminInfluencersClient({
               No collaboration requests yet.
             </div>
           ) : (
-            <div className="divide-y divide-base-200">
+            <div className="divide-y divide-base-300">
               {requests.map((request) => (
                 <div key={request.id} className="py-4 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">

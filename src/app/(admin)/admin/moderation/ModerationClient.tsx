@@ -25,6 +25,14 @@ import {
   requestCampaignRevisionAction,
   startCampaignReviewAction,
 } from "@/server/actions/admin-campaigns";
+import {
+  approveRadioBookingAction,
+  rejectRadioBookingAction,
+} from "@/server/actions/radio-bookings";
+import {
+  radioBookingStatusBadgeClass,
+  radioBookingStatusLabel,
+} from "@/lib/radio-status";
 
 export interface ModerationCampaign {
   id: string;
@@ -55,6 +63,34 @@ export interface ModerationCampaign {
     amount: number;
     status: string;
     sentAt: string;
+  } | null;
+  radioBooking: {
+    id: string;
+    stationName: string;
+    stationFrequency: string | null;
+    stationCity: string | null;
+    categoryName: string;
+    optionLabel: string;
+    timeSlotName: string | null;
+    airDate: string;
+    airTime: string;
+    quantity: number;
+    isAlcoholic: boolean;
+    status: string;
+    rejectionReason: string | null;
+    unitPrice: string;
+    subtotal: string;
+    surchargeTotal: string;
+    discountPercent: string;
+    discountAmount: string;
+    vatPercent: string;
+    vatAmount: string;
+    levyPercent: string;
+    levyAmount: string;
+    grandTotal: string;
+    currency: string;
+    slotWasAlcoholOverride: boolean;
+    invoiceStatus: string | null;
   } | null;
 }
 
@@ -185,7 +221,7 @@ export default function ModerationClient({
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Compliance &amp; Media Booking
@@ -244,27 +280,31 @@ export default function ModerationClient({
       {/* Campaign cards */}
       <div className="space-y-4">
         {filtered.length === 0 ? (
-          <div className="card bg-base-100 border border-base-200 rounded-3xl p-12 text-center text-xs text-base-content/60">
+          <div className="card bg-base-200 border border-base-300 rounded-3xl p-12 text-center text-xs text-base-content/60">
             No campaigns in this moderation stage.
           </div>
         ) : (
           filtered.map((campaign) => {
             const normalized = normalizeCampaignStatus(campaign.status);
-            const canStartReview = normalized === "SUBMITTED";
-            const canQuote = ["UNDER_REVIEW", "QUOTE_REQUIRED"].includes(
-              normalized
-            );
-            const canDecide = ["SUBMITTED", "UNDER_REVIEW", "QUOTE_REQUIRED", "PENDING_REVIEW", "REVISION_REQUESTED"].includes(
-              normalized
-            );
+            const radioBooking = campaign.radioBooking;
+            const isRadioBooking = Boolean(radioBooking);
+            const canStartReview = !isRadioBooking && normalized === "SUBMITTED";
+            const canQuote =
+              !isRadioBooking &&
+              ["UNDER_REVIEW", "QUOTE_REQUIRED"].includes(normalized);
+            const canDecide =
+              !isRadioBooking &&
+              ["SUBMITTED", "UNDER_REVIEW", "QUOTE_REQUIRED", "PENDING_REVIEW", "REVISION_REQUESTED"].includes(
+                normalized
+              );
             const isQuoteOpen = quoteFor === campaign.id;
 
             return (
               <div
                 key={campaign.id}
-                className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
+                className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
               >
-                <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-3 border-b border-base-200">
+                <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-3 border-b border-base-300">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-mono text-xs font-bold text-primary">
@@ -300,7 +340,7 @@ export default function ModerationClient({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-base-200/50 rounded-2xl text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-[var(--surface-hover)] rounded-2xl text-xs">
                   <div>
                     <div className="text-[10px] text-base-content/50 font-bold uppercase">
                       Channel &amp; location
@@ -356,6 +396,134 @@ export default function ModerationClient({
                   </div>
                 </div>
 
+                {campaign.radioBooking && (
+                  <div className="p-4 rounded-2xl border border-primary/30 bg-primary/5 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-xs font-black text-base-content flex items-center gap-1.5">
+                        <FileText className="w-4 h-4 text-primary" />
+                        Radio booking details
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`badge badge-sm font-bold ${radioBookingStatusBadgeClass(
+                            campaign.radioBooking.status
+                          )}`}
+                        >
+                          {radioBookingStatusLabel(campaign.radioBooking.status)}
+                        </span>
+                        {campaign.radioBooking.invoiceStatus && (
+                          <span className="badge badge-sm badge-warning badge-soft font-bold">
+                            Invoice {campaign.radioBooking.invoiceStatus}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                      <div className="p-3 rounded-xl bg-base-200 border border-base-300">
+                        <div className="text-[10px] font-bold uppercase text-base-content/50">
+                          Station &amp; option
+                        </div>
+                        <div className="font-bold text-base-content mt-0.5">
+                          {campaign.radioBooking.stationName}
+                          {campaign.radioBooking.stationFrequency
+                            ? ` ${campaign.radioBooking.stationFrequency}`
+                            : ""}
+                        </div>
+                        <div className="text-[11px] text-base-content/60">
+                          {campaign.radioBooking.categoryName} ·{" "}
+                          {campaign.radioBooking.optionLabel}
+                        </div>
+                        <div className="text-[11px] text-base-content/60">
+                          {campaign.radioBooking.timeSlotName || "Flat / no time slot"}
+                          {campaign.radioBooking.slotWasAlcoholOverride
+                            ? " (alcohol override)"
+                            : ""}
+                        </div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-base-200 border border-base-300">
+                        <div className="text-[10px] font-bold uppercase text-base-content/50">
+                          Schedule &amp; quantity
+                        </div>
+                        <div className="font-bold text-base-content mt-0.5">
+                          {campaign.radioBooking.airDate} at {campaign.radioBooking.airTime}
+                        </div>
+                        <div className="text-[11px] text-base-content/60">
+                          Qty {campaign.radioBooking.quantity} ·{" "}
+                          {campaign.radioBooking.isAlcoholic
+                            ? "Alcoholic brand"
+                            : "Non-alcoholic brand"}
+                        </div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-base-200 border border-base-300">
+                        <div className="text-[10px] font-bold uppercase text-base-content/50">
+                          Stored quote
+                        </div>
+                        <div className="font-bold text-base-content mt-0.5">
+                          {formatNaira(Number(campaign.radioBooking.grandTotal))}
+                        </div>
+                        <div className="text-[11px] text-base-content/60">
+                          Unit {formatNaira(Number(campaign.radioBooking.unitPrice))} ×{" "}
+                          {campaign.radioBooking.quantity} · Sur {formatNaira(Number(campaign.radioBooking.surchargeTotal))}
+                        </div>
+                        <div className="text-[11px] text-base-content/60">
+                          Disc {campaign.radioBooking.discountPercent}% · VAT{" "}
+                          {campaign.radioBooking.vatPercent}% · Levy{" "}
+                          {campaign.radioBooking.levyPercent}%
+                        </div>
+                      </div>
+                    </div>
+                    {campaign.radioBooking.rejectionReason && (
+                      <div className="text-[11px] text-error font-bold">
+                        Rejection reason: {campaign.radioBooking.rejectionReason}
+                      </div>
+                    )}
+                    {campaign.radioBooking.status === "IN_REVIEW" && (
+                      <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-primary/20">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const reason = window.prompt(
+                              "Reason for rejecting this radio booking:"
+                            );
+                            if (!reason) return;
+                            run(
+                              () =>
+                                rejectRadioBookingAction({
+                                  bookingId: campaign.radioBooking!.id,
+                                  reason,
+                                }),
+                              `${campaign.name} radio booking rejected.`
+                            );
+                          }}
+                          disabled={isPending}
+                          className="btn btn-sm btn-ghost text-error rounded-xl text-xs font-bold gap-1.5"
+                        >
+                          <XCircle className="w-4 h-4" />
+                          Reject booking
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            run(
+                              () => approveRadioBookingAction(campaign.radioBooking!.id),
+                              "Radio booking approved. Pending invoice created for client payment."
+                            )
+                          }
+                          disabled={isPending}
+                          className="btn btn-sm btn-primary rounded-xl text-xs font-bold gap-1.5"
+                        >
+                          {isPending ? (
+                            <span className="loading loading-spinner loading-xs" />
+                          ) : (
+                            <CheckCircle2 className="w-4 h-4" />
+                          )}
+                          Approve radio booking
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {campaign.notes && (
                   <div className="p-3 rounded-2xl bg-warning/10 border border-warning/20 text-[11px] text-base-content/80">
                     <span className="font-bold">Advertiser notes: </span>
@@ -364,7 +532,7 @@ export default function ModerationClient({
                 )}
 
                 {campaign.quote && (
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-base-200/50 text-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-[var(--surface-hover)] text-xs">
                     <div>
                       <span className="font-mono font-bold text-primary">
                         {campaign.quote.quoteNumber}
@@ -563,7 +731,9 @@ export default function ModerationClient({
                   {!canStartReview && !canQuote && !canDecide && (
                     <span className="badge badge-sm badge-ghost font-bold gap-1">
                       <ShieldCheck className="w-3.5 h-3.5" />
-                      {campaign.statusLabel}
+                      {campaign.radioBooking
+                        ? radioBookingStatusLabel(campaign.radioBooking.status)
+                        : campaign.statusLabel}
                     </span>
                   )}
                 </div>

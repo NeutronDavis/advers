@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   Tv,
   Radio,
@@ -99,7 +100,7 @@ export default function MediaInventoryPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Asset Registry
@@ -112,13 +113,22 @@ export default function MediaInventoryPage() {
           </p>
         </div>
 
-        <button
-          onClick={() => alert("Add Screen / Media Partner Modal")}
-          className="btn btn-sm btn-primary rounded-xl text-xs font-bold px-4 flex items-center gap-1.5 self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Media Inventory Asset</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <Link
+            href="/admin/radio"
+            className="btn btn-sm btn-primary rounded-xl text-xs font-bold px-4 flex items-center gap-1.5"
+          >
+            <Radio className="w-4 h-4" />
+            <span>Manage Radio Stations &amp; Rates</span>
+          </Link>
+          <button
+            onClick={() => alert("Add Screen / Media Partner Modal")}
+            className="btn btn-sm btn-ghost border border-base-300 rounded-xl text-xs font-bold px-4 flex items-center gap-1.5"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Media Inventory Asset</span>
+          </button>
+        </div>
       </div>
 
       {/* Filters and Search */}
@@ -152,16 +162,16 @@ export default function MediaInventoryPage() {
             placeholder="Search inventory, city..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="input input-sm w-full bg-base-100 border-base-300 rounded-xl pl-8 text-xs"
+            className="input input-sm w-full bg-[var(--surface-input)] border-base-300 rounded-xl pl-8 text-xs"
           />
         </div>
       </div>
 
       {/* Inventory Table */}
-      <div className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto">
+      <div className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs overflow-x-auto">
         <table className="table table-sm w-full">
           <thead>
-            <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-200">
+            <tr className="text-[10px] font-bold uppercase text-base-content/60 border-b border-base-300">
               <th>Asset & Specs</th>
               <th>Channel & City</th>
               <th>Media Partner / Owner</th>
@@ -171,9 +181,9 @@ export default function MediaInventoryPage() {
               <th className="text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-base-200 text-xs">
+          <tbody className="divide-y divide-base-300 text-xs">
             {filtered.map((item) => (
-              <tr key={item.id} className="hover:bg-base-200/50 transition-colors">
+              <tr key={item.id} className="hover:bg-[var(--surface-hover)] transition-colors">
                 <td>
                   <div className="font-black text-base-content">
                     {item.name}

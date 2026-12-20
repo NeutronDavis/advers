@@ -154,7 +154,7 @@ export default function ProfileInteractions({
       {!isOwner && (
         <form
           onSubmit={submitComment}
-          className="rounded-2xl border border-base-300 bg-base-100 p-4"
+          className="rounded-2xl border border-base-300 bg-base-200 p-4"
         >
           <label className="text-xs font-bold flex items-center gap-2">
             <MessageSquare className="h-4 w-4 text-primary" />

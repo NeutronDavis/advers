@@ -120,8 +120,8 @@ export default async function AdminUserDetailPage({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Column 1: Profile & Account Meta */}
         <div className="space-y-6">
-          <div className="bg-base-100 p-6 rounded-3xl border border-base-200 shadow-3d space-y-4">
-            <div className="flex items-center gap-3 pb-4 border-b border-base-200">
+          <div className="bg-base-200 p-6 rounded-3xl border border-base-300 shadow-3d space-y-4">
+            <div className="flex items-center gap-3 pb-4 border-b border-base-300">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-extrabold text-lg">
                 {user.name.slice(0, 2).toUpperCase()}
               </div>
@@ -157,11 +157,11 @@ export default async function AdminUserDetailPage({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-base-200 space-y-2">
+            <div className="pt-4 border-t border-base-300 space-y-2">
               <div className="text-[11px] font-bold text-base-content/60 uppercase tracking-wider">
                 Acquisition Attribution
               </div>
-              <div className="p-3 bg-base-200/50 rounded-2xl text-xs space-y-1">
+              <div className="p-3 bg-[var(--surface-hover)] rounded-2xl text-xs space-y-1">
                 <div className="flex justify-between">
                   <span className="text-base-content/60">Source:</span>
                   <span className="font-bold text-base-content">{user.source || "WEBSITE"}</span>
@@ -186,14 +186,14 @@ export default async function AdminUserDetailPage({
         {/* Column 2 & 3: Engagements, Invoices & Activity Timeline */}
         <div className="lg:col-span-2 space-y-6">
           {/* Engagements Section */}
-          <div className="bg-base-100 p-6 rounded-3xl border border-base-200 shadow-3d space-y-4">
+          <div className="bg-base-200 p-6 rounded-3xl border border-base-300 shadow-3d space-y-4">
             <h3 className="text-base font-extrabold text-base-content flex items-center gap-2">
               <Briefcase className="w-5 h-5 text-primary" />
               <span>Active Engagements &amp; Projects</span>
             </h3>
 
             {!user.client?.engagements || user.client.engagements.length === 0 ? (
-              <div className="p-6 text-center bg-base-200/30 rounded-2xl text-xs text-base-content/60">
+              <div className="p-6 text-center bg-[var(--surface-hover)] rounded-2xl text-xs text-base-content/60">
                 No active service engagements created for this account yet.
               </div>
             ) : (
@@ -201,7 +201,7 @@ export default async function AdminUserDetailPage({
                 {user.client.engagements.map((eng) => (
                   <div
                     key={eng.id}
-                    className="p-4 rounded-2xl bg-base-200/40 border border-base-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3"
+                    className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-base-300 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3"
                   >
                     <div>
                       <div className="flex items-center gap-2">
@@ -222,7 +222,7 @@ export default async function AdminUserDetailPage({
                         <span>Progress</span>
                         <span>{eng.onboardingProgress}%</span>
                       </div>
-                      <div className="w-full bg-base-200 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-[var(--surface-hover)] h-2 rounded-full overflow-hidden">
                         <div
                           className="bg-primary h-full rounded-full"
                           style={{ width: `${eng.onboardingProgress}%` }}
@@ -236,14 +236,14 @@ export default async function AdminUserDetailPage({
           </div>
 
           {/* Invoices Section */}
-          <div className="bg-base-100 p-6 rounded-3xl border border-base-200 shadow-3d space-y-4">
+          <div className="bg-base-200 p-6 rounded-3xl border border-base-300 shadow-3d space-y-4">
             <h3 className="text-base font-extrabold text-base-content flex items-center gap-2">
               <Receipt className="w-5 h-5 text-[var(--color-success)]" />
               <span>Billing &amp; Invoices</span>
             </h3>
 
             {!user.client?.invoices || user.client.invoices.length === 0 ? (
-              <div className="p-6 text-center bg-base-200/30 rounded-2xl text-xs text-base-content/60">
+              <div className="p-6 text-center bg-[var(--surface-hover)] rounded-2xl text-xs text-base-content/60">
                 No invoices generated for this client.
               </div>
             ) : (
@@ -251,7 +251,7 @@ export default async function AdminUserDetailPage({
                 {user.client.invoices.map((inv) => (
                   <div
                     key={inv.id}
-                    className="p-3.5 rounded-2xl bg-base-200/30 border border-base-200 flex items-center justify-between text-xs"
+                    className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-base-300 flex items-center justify-between text-xs"
                   >
                     <div>
                       <span className="font-extrabold text-base-content">{inv.invoiceNumber}</span>

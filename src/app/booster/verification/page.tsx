@@ -25,7 +25,7 @@ export default async function BoosterVerificationPage() {
             Create your Booster profile before submitting verification documents.
           </p>
         </div>
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-8 shadow-xs space-y-4">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-8 shadow-xs space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
             <ShieldCheck className="w-6 h-6" />
           </div>

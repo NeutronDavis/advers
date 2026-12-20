@@ -59,7 +59,7 @@ export default function JobsClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Booster marketplace
@@ -91,7 +91,7 @@ export default function JobsClient({
       )}
 
       {/* Filters */}
-      <div className="card bg-base-100 border border-base-200 rounded-3xl p-4 shadow-xs space-y-3">
+      <div className="card bg-base-200 border border-base-300 rounded-3xl p-4 shadow-xs space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="relative sm:col-span-2">
             <input
@@ -99,7 +99,7 @@ export default function JobsClient({
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search title, skills or description..."
-              className="input input-bordered w-full pl-10 bg-base-200/50 text-xs h-10 rounded-xl"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-xs h-10 rounded-xl"
             />
             <Search className="w-4 h-4 text-base-content/40 absolute left-3.5 top-3" />
           </div>
@@ -107,7 +107,7 @@ export default function JobsClient({
           <select
             value={category}
             onChange={(event) => setCategory(event.target.value)}
-            className="select select-bordered w-full bg-base-200/50 text-xs h-10 min-h-0 rounded-xl"
+            className="select select-bordered w-full bg-[var(--surface-input)] text-xs h-10 min-h-0 rounded-xl"
           >
             <option value="ALL">All categories</option>
             {Object.entries(BOOSTER_JOB_CATEGORY_LABELS).map(([value, label]) => (
@@ -120,7 +120,7 @@ export default function JobsClient({
           <select
             value={paymentModel}
             onChange={(event) => setPaymentModel(event.target.value)}
-            className="select select-bordered w-full bg-base-200/50 text-xs h-10 min-h-0 rounded-xl"
+            className="select select-bordered w-full bg-[var(--surface-input)] text-xs h-10 min-h-0 rounded-xl"
           >
             <option value="ALL">All payment models</option>
             {Object.entries(BOOSTER_PAYMENT_MODEL_LABELS).map(([value, label]) => (
@@ -137,7 +137,7 @@ export default function JobsClient({
             <select
               value={location}
               onChange={(event) => setLocation(event.target.value)}
-              className="select select-bordered select-sm bg-base-200/50 text-[11px] h-8 min-h-0 rounded-lg"
+              className="select select-bordered select-sm bg-[var(--surface-input)] text-[11px] h-8 min-h-0 rounded-lg"
             >
               <option value="ALL">All locations</option>
               {locations.map((item) => (
@@ -164,7 +164,7 @@ export default function JobsClient({
 
       {/* Jobs */}
       {filtered.length === 0 ? (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-12 text-center space-y-3">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-12 text-center space-y-3">
           <Compass className="w-8 h-8 text-base-content/30 mx-auto" />
           <h2 className="text-base font-bold">No matching opportunities</h2>
           <p className="text-xs text-base-content/60 max-w-sm mx-auto">
@@ -179,7 +179,7 @@ export default function JobsClient({
               <Link
                 key={job.id}
                 href={`/booster/jobs/${job.id}`}
-                className="card bg-base-100 border border-base-200 hover:border-primary/40 rounded-3xl p-5 shadow-xs transition-all space-y-3"
+                className="card bg-base-200 border border-base-300 hover:border-primary/40 rounded-3xl p-5 shadow-xs transition-all space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -239,7 +239,7 @@ export default function JobsClient({
                     {job.requiredSkills.slice(0, 5).map((skill) => (
                       <span
                         key={skill}
-                        className="badge badge-xs bg-base-200 border-none font-medium"
+                        className="badge badge-xs bg-[var(--surface-hover)] border-none font-medium"
                       >
                         {skill}
                       </span>
@@ -247,7 +247,7 @@ export default function JobsClient({
                   </div>
                 )}
 
-                <div className="flex items-center justify-between pt-2 border-t border-base-200">
+                <div className="flex items-center justify-between pt-2 border-t border-base-300">
                   <span className="text-[10px] text-base-content/50">
                     {job.proofRequirements.length} proof requirement
                     {job.proofRequirements.length === 1 ? "" : "s"}

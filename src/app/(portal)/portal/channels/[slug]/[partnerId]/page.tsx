@@ -4,7 +4,9 @@ import type { ChannelType } from "@prisma/client";
 import { requireUser } from "@/lib/auth";
 import { getChannelBySlug } from "@/lib/channels";
 import { getChannelPartner } from "@/server/data/channels";
+import { getRadioStationCatalogForClient } from "@/server/data/radio";
 import PartnerDetailClient from "./PartnerDetailClient";
+import RadioStationBookingClient from "./RadioStationBookingClient";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +23,14 @@ export default async function ChannelPartnerDetailPage({
   if (channel.partnerKind === "BOOSTER") redirect("/portal/adboosters");
   if (channel.partnerKind === "INFLUENCER") {
     redirect(`/portal/influencers/${partnerId}`);
+  }
+
+  if (channel.channelType === "FM_RADIO") {
+    const stationId = Number(partnerId);
+    if (!Number.isInteger(stationId) || stationId <= 0) notFound();
+    const station = await getRadioStationCatalogForClient(stationId);
+    if (!station) notFound();
+    return <RadioStationBookingClient channel={channel} station={station} />;
   }
 
   const partner = await getChannelPartner(

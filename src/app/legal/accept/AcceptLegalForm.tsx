@@ -39,7 +39,7 @@ export default function AcceptLegalForm({
           href="/legal/terms"
           target="_blank"
           rel="noreferrer"
-          className="flex items-start justify-between gap-4 rounded-2xl border border-base-300 bg-base-100 p-4 transition-colors hover:border-primary/40"
+          className="flex items-start justify-between gap-4 rounded-2xl border border-base-300 bg-base-200 p-4 transition-colors hover:border-primary/40"
         >
           <div>
             <p className="text-sm font-bold text-base-content">Terms of Service</p>
@@ -54,7 +54,7 @@ export default function AcceptLegalForm({
           href="/legal/privacy"
           target="_blank"
           rel="noreferrer"
-          className="flex items-start justify-between gap-4 rounded-2xl border border-base-300 bg-base-100 p-4 transition-colors hover:border-primary/40"
+          className="flex items-start justify-between gap-4 rounded-2xl border border-base-300 bg-base-200 p-4 transition-colors hover:border-primary/40"
         >
           <div>
             <p className="text-sm font-bold text-base-content">Privacy Policy</p>
@@ -68,7 +68,7 @@ export default function AcceptLegalForm({
 
       <label
         htmlFor="legal-accept"
-        className="flex cursor-pointer items-start gap-3 rounded-2xl border border-base-300 bg-base-200/40 p-4"
+        className="flex cursor-pointer items-start gap-3 rounded-2xl border border-base-300 bg-[var(--surface-hover)] p-4"
       >
         <input
           id="legal-accept"

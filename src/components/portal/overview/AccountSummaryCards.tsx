@@ -34,19 +34,19 @@ export default function AccountSummaryCards({
 
   return (
     <div className="grid grid-cols-2 gap-3">
-      <div className="card bg-[var(--advers-navy)] text-white rounded-2xl p-4 shadow-sm">
+      <div className="card bg-[var(--advers-navy)] text-[var(--advers-white)] rounded-2xl p-4 shadow-sm">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--advers-white)]/70">
             Total Balance
           </span>
-          <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-[var(--advers-white)]/10 flex items-center justify-center">
             <Wallet className="w-3.5 h-3.5" aria-hidden />
           </div>
         </div>
         <div className="mt-2.5 text-lg sm:text-xl font-black tracking-tight break-words">
           {totalBalance}
         </div>
-        <div className="mt-1.5 flex items-center gap-1 text-[10px] font-bold text-white/60">
+        <div className="mt-1.5 flex items-center gap-1 text-[10px] font-bold text-[var(--advers-white)]/60">
           <Minus className="w-3 h-3" aria-hidden />
           <span>— vs last month</span>
         </div>

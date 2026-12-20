@@ -72,7 +72,7 @@ export default function DesktopDashboard({
 
         <button
           onClick={() => openCreateModal()}
-          className="btn bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl px-5 py-2.5 h-auto text-xs font-bold shadow-md flex items-center gap-2 self-start sm:self-auto"
+          className="btn bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl px-5 py-2.5 h-auto text-xs font-bold shadow-md flex items-center gap-2 self-start sm:self-auto"
         >
           <span className="text-base leading-none">＋</span>
           <span>Create campaign</span>
@@ -219,7 +219,7 @@ export default function DesktopDashboard({
               placeholder="Filter recent campaigns..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="input input-sm w-full bg-[var(--portal-soft)] border-[var(--portal-line)] rounded-xl pl-8 text-xs focus:outline-none"
+              className="input input-sm w-full bg-[var(--surface-input)] border-[var(--portal-line)] rounded-xl pl-8 text-xs focus:outline-none"
             />
           </div>
 
@@ -290,7 +290,7 @@ export default function DesktopDashboard({
               </p>
               <Link
                 href="/portal/adboosters"
-                className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-black text-[var(--color-neutral-content)] border-none rounded-xl text-[10px] font-bold w-full"
+                className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-[10px] font-bold w-full"
               >
                 Explore AdBoosters →
               </Link>

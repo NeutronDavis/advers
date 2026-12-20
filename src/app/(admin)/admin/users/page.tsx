@@ -100,7 +100,7 @@ export default async function AdminUsersPage({
       </div>
 
       {/* Mobile App Vibe Filter Section */}
-      <div className="bg-base-100 p-4 rounded-3xl border border-base-200 shadow-3d space-y-3">
+      <div className="bg-base-200 p-4 rounded-3xl border border-base-300 shadow-3d space-y-3">
         {/* Search Bar */}
         <form className="flex items-center gap-2">
           <div className="relative flex-1">
@@ -109,7 +109,7 @@ export default async function AdminUsersPage({
               name="search"
               defaultValue={search}
               placeholder="Search by name, email, or company..."
-              className="input input-bordered w-full pl-10 bg-base-200/50 text-xs h-10 rounded-xl focus:border-primary"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-xs h-10 rounded-xl focus:border-primary"
             />
             <Search className="w-4 h-4 text-base-content/40 absolute left-3.5 top-3" />
           </div>
@@ -134,8 +134,8 @@ export default async function AdminUsersPage({
                 href={`/admin/users?role=${f.value}&status=${status}&search=${search}`}
                 className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all whitespace-nowrap shrink-0 ${
                   role === f.value
-                    ? "bg-primary text-primary-content shadow-xs"
-                    : "bg-base-200/60 text-base-content/70 hover:bg-base-300"
+                    ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)]"
+                    : "bg-[var(--surface-hover)] text-[var(--text-secondary)] hover:border-primary/40"
                 }`}
               >
                 {f.label}
@@ -154,8 +154,8 @@ export default async function AdminUsersPage({
                 href={`/admin/users?role=${role}&status=${f.value}&search=${search}`}
                 className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all whitespace-nowrap shrink-0 ${
                   status === f.value
-                    ? "bg-primary text-primary-content shadow-xs"
-                    : "bg-base-200/60 text-base-content/70 hover:bg-base-300"
+                    ? "bg-[var(--surface-active-nav)] text-[var(--advers-orange)]"
+                    : "bg-[var(--surface-hover)] text-[var(--text-secondary)] hover:border-primary/40"
                 }`}
               >
                 {f.label}
@@ -168,14 +168,14 @@ export default async function AdminUsersPage({
       {/* Mobile Stacked Card View (< md) */}
       <div className="block md:hidden space-y-3">
         {users.length === 0 ? (
-          <div className="bg-base-100 p-8 rounded-3xl border border-base-200 text-center text-xs text-base-content/60">
+          <div className="bg-base-200 p-8 rounded-3xl border border-base-300 text-center text-xs text-base-content/60">
             No users matching the specified filter criteria.
           </div>
         ) : (
           users.map((user) => (
             <div
               key={user.id}
-              className="bg-base-100 p-4 rounded-3xl border border-base-200 shadow-3d space-y-3"
+              className="bg-base-200 p-4 rounded-3xl border border-base-300 shadow-3d space-y-3"
             >
               <div className="flex justify-between items-start">
                 <div>
@@ -231,7 +231,7 @@ export default async function AdminUsersPage({
                 )}
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-base-200 text-xs font-medium text-base-content/60">
+              <div className="flex items-center justify-between pt-2 border-t border-base-300 text-xs font-medium text-base-content/60">
                 <span>
                   Source: <strong className="text-base-content">{user.source || "WEBSITE"}</strong>
                 </span>
@@ -249,11 +249,11 @@ export default async function AdminUsersPage({
       </div>
 
       {/* Desktop Data Table View (>= md) */}
-      <div className="hidden md:block bg-base-100 rounded-3xl border border-base-200 shadow-3d overflow-hidden">
+      <div className="hidden md:block bg-base-200 rounded-3xl border border-base-300 shadow-3d overflow-hidden">
         <div className="overflow-x-auto">
           <table className="table table-zebra w-full text-left border-collapse">
             <thead>
-              <tr className="bg-base-200/60 text-[11px] font-extrabold uppercase tracking-wider text-base-content/70">
+              <tr className="bg-[var(--surface-hover)] text-[11px] font-extrabold uppercase tracking-wider text-base-content/70">
                 <th className="py-3.5 px-4">User / Account</th>
                 <th className="py-3.5 px-4">Company</th>
                 <th className="py-3.5 px-4">Role</th>
@@ -264,7 +264,7 @@ export default async function AdminUsersPage({
                 <th className="py-3.5 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-base-200 text-xs font-medium">
+            <tbody className="divide-y divide-base-300 text-xs font-medium">
               {users.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-12 text-center text-base-content/60">
@@ -273,7 +273,7 @@ export default async function AdminUsersPage({
                 </tr>
               ) : (
                 users.map((user) => (
-                  <tr key={user.id} className="hover:bg-base-200/30 transition-colors">
+                  <tr key={user.id} className="hover:bg-[var(--surface-hover)] transition-colors">
                     <td className="py-3.5 px-4">
                       <div>
                         <Link
@@ -367,7 +367,7 @@ export default async function AdminUsersPage({
 
       {/* Pagination Footer */}
       {totalPages > 1 && (
-        <div className="p-4 bg-base-100 rounded-3xl border border-base-200 shadow-3d flex justify-between items-center text-xs font-bold text-base-content/70">
+        <div className="p-4 bg-base-200 rounded-3xl border border-base-300 shadow-3d flex justify-between items-center text-xs font-bold text-base-content/70">
           <span>
             Page {currentPage} of {totalPages} ({totalCount} items)
           </span>

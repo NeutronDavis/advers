@@ -79,9 +79,9 @@ export default function WhyAdversSection() {
           {benefits.map((benefit) => (
             <div
               key={benefit.title}
-              className="card bg-base-100 p-5 sm:p-6 rounded-3xl border border-base-200 shadow-sm hover:shadow-md transition-all"
+              className="card bg-base-200 p-5 sm:p-6 rounded-2xl border border-base-300 hover:border-primary/40 transition-colors"
             >
-              <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
                 {benefit.icon}
               </div>
               <h3 className="text-base font-bold text-base-content mt-4">

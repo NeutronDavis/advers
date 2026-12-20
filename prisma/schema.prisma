@@ -803,6 +803,7 @@ model Campaign {
   influencerRequests        InfluencerRequest[]
   disputes                  Dispute[]
   ledgerEntries             LedgerEntry[]
+  radioBooking              RadioBooking?
   createdAt                 DateTime                   @default(now())
   updatedAt                 DateTime                   @updatedAt
 
@@ -1959,4 +1960,203 @@ model LegalAcceptance {
 
   @@index([userId, document])
   @@index([document, version])
+}
+
+// ==========================================
+// RADIO ADVERTS MODULE
+// Source of truth: doc/radio_adverts_schema.sql (MySQL adaptation)
+// ==========================================
+
+enum RadioPricingMode {
+  TIMED
+  FLAT
+}
+
+enum RadioDayType {
+  WEEKDAY
+  WEEKEND
+}
+
+enum RadioBookingStatus {
+  IN_REVIEW
+  APPROVED
+  AWAITING_PAYMENT
+  PAID
+  CANCELLED
+  REJECTED
+}
+
+model RadioStation {
+  id                Int               @id @default(autoincrement())
+  name              String            @db.VarChar(100)
+  frequency         String?           @db.VarChar(20)
+  city              String?           @db.VarChar(100)
+  reachNote         String?           @db.VarChar(255) @map("reach_note")
+  isActive          Boolean           @default(true) @map("is_active")
+  createdAt         DateTime          @default(now()) @map("created_at")
+  stationCategories StationCategory[]
+  rates             AdRate[]
+  alcoholRules      AlcoholRule[]
+  bookings          RadioBooking[]
+
+  @@unique([name, frequency, city])
+  @@map("radio_stations")
+}
+
+model AdCategory {
+  id                Int               @id @default(autoincrement())
+  code              String            @unique @db.VarChar(30)
+  name              String            @db.VarChar(100)
+  unitLabel         String?           @db.VarChar(20) @map("unit_label")
+  pricingMode       RadioPricingMode  @map("pricing_mode")
+  sortOrder         Int               @default(0) @map("sort_order")
+  isActive          Boolean           @default(true) @map("is_active")
+  options           AdCategoryOption[]
+  stationCategories StationCategory[]
+  bookings          RadioBooking[]
+
+  @@map("ad_categories")
+}
+
+model AdCategoryOption {
+  id         Int            @id @default(autoincrement())
+  categoryId Int            @map("category_id")
+  category   AdCategory     @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  code       String         @db.VarChar(30)
+  label      String         @db.VarChar(50)
+  valueFrom  Int?           @map("value_from")
+  valueTo    Int?           @map("value_to")
+  sortOrder  Int            @default(0) @map("sort_order")
+  rates      AdRate[]
+  bookings   RadioBooking[]
+
+  @@unique([categoryId, code])
+  @@map("ad_category_options")
+}
+
+model TimeSlot {
+  id           Int           @id @default(autoincrement())
+  code         String        @unique @db.VarChar(20)
+  name         String        @db.VarChar(50)
+  dayType      RadioDayType  @map("day_type")
+  startTime    DateTime      @db.Time(0) @map("start_time")
+  endTime      DateTime      @db.Time(0) @map("end_time")
+  tierLabel    String?       @db.VarChar(5) @map("tier_label")
+  sortOrder    Int           @default(0) @map("sort_order")
+  rates        AdRate[]
+  alcoholRules AlcoholRule[] @relation("AlcoholChargeSlot")
+  bookings     RadioBooking[]
+
+  @@map("time_slots")
+}
+
+model StationCategory {
+  stationId   Int          @map("station_id")
+  station     RadioStation @relation(fields: [stationId], references: [id], onDelete: Cascade)
+  categoryId  Int          @map("category_id")
+  category    AdCategory   @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  isAvailable Boolean      @default(true) @map("is_available")
+
+  @@id([stationId, categoryId])
+  @@map("station_categories")
+}
+
+model AdRate {
+  id            Int              @id @default(autoincrement())
+  stationId     Int              @map("station_id")
+  station       RadioStation     @relation(fields: [stationId], references: [id], onDelete: Cascade)
+  optionId      Int              @map("option_id")
+  option        AdCategoryOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  timeSlotId    Int?             @map("time_slot_id")
+  timeSlot      TimeSlot?        @relation(fields: [timeSlotId], references: [id])
+  price         Decimal          @db.Decimal(14, 2)
+  currency      String           @default("NGN") @db.Char(3)
+  effectiveFrom DateTime         @db.Date @map("effective_from")
+  effectiveTo   DateTime?        @db.Date @map("effective_to")
+  isActive      Boolean          @default(true) @map("is_active")
+
+  @@unique([stationId, optionId, timeSlotId, effectiveFrom])
+  @@index([stationId, optionId, timeSlotId, effectiveFrom])
+  @@map("ad_rates")
+}
+
+model AlcoholRule {
+  id             Int          @id @default(autoincrement())
+  stationId      Int?         @map("station_id")
+  station        RadioStation? @relation(fields: [stationId], references: [id])
+  windowStart    DateTime     @db.Time(0) @map("window_start")
+  windowEnd      DateTime     @db.Time(0) @map("window_end")
+  chargeAsSlotId Int          @map("charge_as_slot")
+  chargeAsSlot   TimeSlot     @relation("AlcoholChargeSlot", fields: [chargeAsSlotId], references: [id])
+
+  @@map("alcohol_rules")
+}
+
+model Surcharge {
+  id       Int     @id @default(autoincrement())
+  code     String  @unique @db.VarChar(30)
+  name     String  @db.VarChar(100)
+  percent  Decimal @db.Decimal(5, 2)
+  isActive Boolean @default(true) @map("is_active")
+
+  @@map("surcharges")
+}
+
+model VolumeDiscount {
+  id        Int      @id @default(autoincrement())
+  minAmount Decimal  @db.Decimal(14, 2) @map("min_amount")
+  maxAmount Decimal? @db.Decimal(14, 2) @map("max_amount")
+  percent   Decimal  @db.Decimal(5, 2)
+
+  @@map("volume_discounts")
+}
+
+model TaxSetting {
+  code    String  @id @db.VarChar(20)
+  percent Decimal @db.Decimal(5, 2)
+
+  @@map("tax_settings")
+}
+
+model RadioBooking {
+  id                      String             @id @default(cuid())
+  campaignId              String             @unique @map("campaign_id")
+  campaign                Campaign           @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  stationId               Int                @map("station_id")
+  station                 RadioStation       @relation(fields: [stationId], references: [id])
+  categoryId              Int                @map("category_id")
+  category                AdCategory         @relation(fields: [categoryId], references: [id])
+  optionId                Int                @map("option_id")
+  option                  AdCategoryOption  @relation(fields: [optionId], references: [id])
+  timeSlotId              Int?               @map("time_slot_id")
+  timeSlot                TimeSlot?          @relation(fields: [timeSlotId], references: [id])
+  airDate                 DateTime           @db.Date @map("air_date")
+  airTime                 String             @db.VarChar(5) @map("air_time")
+  quantity                Int
+  isAlcoholic             Boolean            @default(false) @map("is_alcoholic")
+  status                  RadioBookingStatus @default(IN_REVIEW)
+  rejectionReason         String?            @db.Text @map("rejection_reason")
+  unitPrice               Decimal            @db.Decimal(14, 2) @map("unit_price")
+  subtotal                Decimal            @db.Decimal(14, 2)
+  surchargeTotal          Decimal            @db.Decimal(14, 2) @map("surcharge_total")
+  discountPercent         Decimal            @default(0) @db.Decimal(5, 2) @map("discount_percent")
+  discountAmount          Decimal            @default(0) @db.Decimal(14, 2) @map("discount_amount")
+  vatPercent              Decimal            @default(0) @db.Decimal(5, 2) @map("vat_percent")
+  vatAmount               Decimal            @default(0) @db.Decimal(14, 2) @map("vat_amount")
+  levyPercent             Decimal            @default(0) @db.Decimal(5, 2) @map("levy_percent")
+  levyAmount              Decimal            @default(0) @db.Decimal(14, 2) @map("levy_amount")
+  grandTotal              Decimal            @db.Decimal(14, 2) @map("grand_total")
+  currency                String             @default("NGN") @db.Char(3)
+  surchargesJson          String             @db.Text @map("surcharges_json")
+  rateSnapshotJson        String?            @db.Text @map("rate_snapshot_json")
+  slotWasAlcoholOverride  Boolean            @default(false) @map("slot_was_alcohol_override")
+  approvedAt              DateTime?          @map("approved_at")
+  paidAt                  DateTime?          @map("paid_at")
+  createdAt               DateTime           @default(now()) @map("created_at")
+  updatedAt               DateTime           @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([stationId])
+  @@index([airDate])
+  @@map("radio_bookings")
 }

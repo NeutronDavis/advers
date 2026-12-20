@@ -123,7 +123,7 @@ export default function AdversPostsWidget({
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.35),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(212,175,55,0.18),transparent_40%)] bg-[var(--portal-obsidian-3)] flex items-center justify-center">
+                  <div className="absolute inset-0 bg-[var(--portal-obsidian-3)] flex items-center justify-center">
                     <div className="text-center">
                       <Sparkles className="w-10 h-10 text-[var(--portal-gold)] mx-auto" />
                       <div className="text-[10px] font-black uppercase tracking-widest text-[var(--portal-gold)] mt-2">

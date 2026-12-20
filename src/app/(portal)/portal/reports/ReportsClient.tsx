@@ -104,7 +104,7 @@ export default function ReportsClient({
                   : `/portal/reports?profile=${event.target.value}`
               )
             }
-            className="select select-bordered select-sm text-xs rounded-xl bg-[var(--portal-surface)] border-[var(--portal-line)]"
+            className="select select-bordered select-sm text-xs rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
           >
             <option value="ALL">All profiles</option>
             {profiles.map((profile) => (

@@ -76,7 +76,7 @@ export default function BoosterTeamClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-base-300">
         <div>
           <div className="text-[10px] font-black uppercase tracking-widest text-primary">
             Booster collaboration
@@ -115,7 +115,7 @@ export default function BoosterTeamClient({
       {showCreate && (
         <form
           onSubmit={createTeam}
-          className="card bg-base-100 border border-primary/20 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3"
+          className="card bg-base-200 border border-primary/20 rounded-3xl p-5 sm:p-6 shadow-xs space-y-3"
         >
           <div className="flex items-center gap-2">
             <Users className="w-5 h-5 text-primary" />
@@ -133,7 +133,7 @@ export default function BoosterTeamClient({
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder="e.g. Port Harcourt Launch Crew"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
             <div className="space-y-1">
@@ -146,7 +146,7 @@ export default function BoosterTeamClient({
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder="What this team delivers"
-                className="input input-bordered w-full text-sm rounded-xl bg-base-200/50"
+                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
               />
             </div>
           </div>
@@ -168,7 +168,7 @@ export default function BoosterTeamClient({
       )}
 
       {teams.length === 0 ? (
-        <div className="card bg-base-100 border border-base-200 rounded-3xl p-12 text-center space-y-3">
+        <div className="card bg-base-200 border border-base-300 rounded-3xl p-12 text-center space-y-3">
           <Users className="w-8 h-8 text-base-content/30 mx-auto" />
           <h2 className="text-base font-bold">No Booster teams yet</h2>
           <p className="text-xs text-base-content/60 max-w-sm mx-auto">
@@ -188,9 +188,9 @@ export default function BoosterTeamClient({
           {teams.map((team) => (
             <div
               key={team.id}
-              className="card bg-base-100 border border-base-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
+              className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
             >
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-base-200">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-base-300">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h2 className="text-base font-black">{team.name}</h2>
@@ -244,7 +244,7 @@ export default function BoosterTeamClient({
                   <div className="text-[10px] font-bold uppercase text-base-content/50">
                     Team members
                   </div>
-                  <div className="divide-y divide-base-200">
+                  <div className="divide-y divide-base-300">
                     {team.members.map((member) => (
                       <div
                         key={member.id}
@@ -297,7 +297,7 @@ export default function BoosterTeamClient({
                           }))
                         }
                         placeholder="Booster email"
-                        className="input input-bordered input-sm flex-1 text-xs rounded-lg bg-base-200/50"
+                        className="input input-bordered input-sm flex-1 text-xs rounded-lg bg-[var(--surface-input)]"
                       />
                       <button
                         type="button"
@@ -317,16 +317,16 @@ export default function BoosterTeamClient({
                     Team jobs
                   </div>
                   {team.jobs.length === 0 ? (
-                    <div className="p-3 rounded-xl bg-base-200/40 text-[11px] text-base-content/60">
+                    <div className="p-3 rounded-xl bg-[var(--surface-hover)] text-[11px] text-base-content/60">
                       No jobs assigned to this team yet.
                     </div>
                   ) : (
-                    <div className="divide-y divide-base-200">
+                    <div className="divide-y divide-base-300">
                       {team.jobs.map((job) => (
                         <Link
                           key={job.id}
                           href={`/booster/jobs/${job.id}`}
-                          className="py-2 flex items-center justify-between gap-2 text-xs hover:bg-base-200/40 px-1 rounded-lg"
+                          className="py-2 flex items-center justify-between gap-2 text-xs hover:bg-[var(--surface-hover)] px-1 rounded-lg"
                         >
                           <div className="min-w-0">
                             <div className="font-bold truncate">{job.title}</div>

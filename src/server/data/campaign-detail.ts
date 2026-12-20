@@ -2,6 +2,42 @@ import { prisma } from "@/lib/prisma";
 import type { AuthSessionUser } from "@/lib/types/dto";
 import { campaignStatusLabel } from "@/lib/campaign-status";
 import { CHANNEL_LABELS } from "@/lib/types/campaign";
+import { formatDateOnly, formatTimeHHMM } from "@/lib/radio-pricing";
+import { prismaTimeToHHMM } from "@/server/radio/pricing";
+
+export interface CampaignDetailRadioBooking {
+  id: string;
+  status: string;
+  rejectionReason: string | null;
+  stationName: string;
+  stationFrequency: string | null;
+  stationCity: string | null;
+  categoryName: string;
+  optionCode: string;
+  optionLabel: string;
+  timeSlotName: string | null;
+  timeSlotStart: string | null;
+  timeSlotEnd: string | null;
+  airDate: string;
+  airTime: string;
+  quantity: number;
+  isAlcoholic: boolean;
+  slotWasAlcoholOverride: boolean;
+  unitPrice: string;
+  subtotal: string;
+  surchargeTotal: string;
+  discountPercent: string;
+  discountAmount: string;
+  vatPercent: string;
+  vatAmount: string;
+  levyPercent: string;
+  levyAmount: string;
+  grandTotal: string;
+  currency: string;
+  surcharges: Array<{ code: string; name: string; percent: string; amount: string }>;
+  approvedAt: string | null;
+  paidAt: string | null;
+}
 
 export interface CampaignDetailQuote {
   id: string;
@@ -78,6 +114,7 @@ export interface CampaignDetailData {
   inventoryName: string | null;
   inventoryCity: string | null;
   inventoryRate: number | null;
+  radioBooking: CampaignDetailRadioBooking | null;
   quotes: CampaignDetailQuote[];
   invoices: CampaignDetailInvoice[];
   proofs: CampaignDetailProof[];
@@ -95,6 +132,14 @@ export async function getCampaignDetail(
     include: {
       businessProfile: { select: { name: true } },
       inventory: { select: { name: true, city: true, ratePerUnit: true } },
+      radioBooking: {
+        include: {
+          station: { select: { name: true, frequency: true, city: true } },
+          category: { select: { name: true } },
+          option: { select: { code: true, label: true } },
+          timeSlot: { select: { name: true, startTime: true, endTime: true } },
+        },
+      },
       quotes: { orderBy: { createdAt: "desc" } },
       invoices: { orderBy: { createdAt: "desc" } },
       proofs: { orderBy: { createdAt: "desc" } },
@@ -133,6 +178,61 @@ export async function getCampaignDetail(
     inventoryName: campaign.inventory?.name || null,
     inventoryCity: campaign.inventory?.city || null,
     inventoryRate: campaign.inventory?.ratePerUnit || null,
+    radioBooking: campaign.radioBooking
+      ? {
+          id: campaign.radioBooking.id,
+          status: campaign.radioBooking.status,
+          rejectionReason: campaign.radioBooking.rejectionReason,
+          stationName: campaign.radioBooking.station.name,
+          stationFrequency: campaign.radioBooking.station.frequency,
+          stationCity: campaign.radioBooking.station.city,
+          categoryName: campaign.radioBooking.category.name,
+          optionCode: campaign.radioBooking.option.code,
+          optionLabel: campaign.radioBooking.option.label,
+          timeSlotName: campaign.radioBooking.timeSlot?.name ?? null,
+          timeSlotStart: campaign.radioBooking.timeSlot
+            ? formatTimeHHMM(prismaTimeToHHMM(campaign.radioBooking.timeSlot.startTime))
+            : null,
+          timeSlotEnd: campaign.radioBooking.timeSlot
+            ? formatTimeHHMM(prismaTimeToHHMM(campaign.radioBooking.timeSlot.endTime))
+            : null,
+          airDate: formatDateOnly(campaign.radioBooking.airDate),
+          airTime: campaign.radioBooking.airTime,
+          quantity: campaign.radioBooking.quantity,
+          isAlcoholic: campaign.radioBooking.isAlcoholic,
+          slotWasAlcoholOverride: campaign.radioBooking.slotWasAlcoholOverride,
+          unitPrice: campaign.radioBooking.unitPrice.toString(),
+          subtotal: campaign.radioBooking.subtotal.toString(),
+          surchargeTotal: campaign.radioBooking.surchargeTotal.toString(),
+          discountPercent: campaign.radioBooking.discountPercent.toString(),
+          discountAmount: campaign.radioBooking.discountAmount.toString(),
+          vatPercent: campaign.radioBooking.vatPercent.toString(),
+          vatAmount: campaign.radioBooking.vatAmount.toString(),
+          levyPercent: campaign.radioBooking.levyPercent.toString(),
+          levyAmount: campaign.radioBooking.levyAmount.toString(),
+          grandTotal: campaign.radioBooking.grandTotal.toString(),
+          currency: campaign.radioBooking.currency,
+          surcharges: (() => {
+            try {
+              const parsed = JSON.parse(campaign.radioBooking.surchargesJson);
+              return Array.isArray(parsed)
+                ? parsed.filter(
+                    (item): item is { code: string; name: string; percent: string; amount: string } =>
+                      item && typeof item === "object" && typeof item.code === "string"
+                  )
+                : [];
+            } catch {
+              return [];
+            }
+          })(),
+          approvedAt: campaign.radioBooking.approvedAt
+            ? campaign.radioBooking.approvedAt.toISOString()
+            : null,
+          paidAt: campaign.radioBooking.paidAt
+            ? campaign.radioBooking.paidAt.toISOString()
+            : null,
+        }
+      : null,
     quotes: campaign.quotes.map((quote) => ({
       id: quote.id,
       quoteNumber: quote.quoteNumber,

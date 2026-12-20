@@ -25,7 +25,7 @@ export default function RootLayout({
     <html lang="en" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className="antialiased min-h-screen flex flex-col bg-base-100 text-base-content selection:bg-primary/20 selection:text-primary transition-colors duration-300"
+        className="antialiased min-h-screen flex flex-col bg-[var(--surface-page)] text-[var(--text-primary)] selection:bg-primary/20 selection:text-primary transition-colors duration-300"
       >
         <Script
           id="advers-theme-init"
@@ -34,7 +34,14 @@ export default function RootLayout({
             __html: `
               (function () {
                 try {
-                  var saved = localStorage.getItem('advers-theme') || 'light';
+                  var saved = localStorage.getItem('advers-theme');
+                  if (!saved) {
+                    var match = document.cookie.match(/(?:^|; )advers-theme=(light|dark|system)/);
+                    saved = match ? match[1] : 'light';
+                  }
+                  if (saved !== 'dark' && saved !== 'light' && saved !== 'system') {
+                    saved = 'light';
+                  }
                   var dark = saved === 'dark' || (saved === 'system' &&
                     window.matchMedia('(prefers-color-scheme: dark)').matches);
                   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');

@@ -71,7 +71,7 @@ export default function ChannelPartnersClient({
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder={`Search ${channel.shortLabel.toLowerCase()} partners, stations or locations...`}
-              className="input input-bordered w-full pl-10 bg-[var(--portal-soft)] border-[var(--portal-line)] text-xs h-10 rounded-xl"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] border-[var(--portal-line)] text-xs h-10 rounded-xl"
             />
             <Search className="w-4 h-4 text-[var(--portal-muted)] absolute left-3.5 top-3" />
           </div>
@@ -79,7 +79,7 @@ export default function ChannelPartnersClient({
             <select
               value={city}
               onChange={(event) => setCity(event.target.value)}
-              className="select select-bordered w-full bg-[var(--portal-soft)] border-[var(--portal-line)] text-xs h-10 min-h-0 rounded-xl pl-9"
+              className="select select-bordered w-full bg-[var(--surface-input)] border-[var(--portal-line)] text-xs h-10 min-h-0 rounded-xl pl-9"
             >
               <option value="ALL">All locations</option>
               {cities.map((item) => (

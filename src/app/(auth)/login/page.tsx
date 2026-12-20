@@ -59,7 +59,7 @@ export default function LoginPage() {
       </div>
 
       {/* Quick 1-Click Demo Accounts */}
-      <div className="p-4 bg-base-200/50 rounded-2xl border border-base-200 space-y-2.5">
+      <div className="p-4 bg-base-200 rounded-2xl border border-base-300 space-y-2.5">
         <div className="text-[11px] font-bold text-base-content/70 uppercase tracking-wider flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 text-[var(--color-warning)]" />
           <span>Quick Test Credentials</span>
@@ -70,7 +70,7 @@ export default function LoginPage() {
             type="button"
             disabled={loading}
             onClick={() => handleDemoLogin("admin@advers.ng", "admin")}
-            className="flex items-center justify-between p-3 rounded-xl bg-base-100 border border-base-200 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
+            className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-hover)] border border-base-300 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
           >
             <span className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[var(--color-primary)]" />
@@ -83,7 +83,7 @@ export default function LoginPage() {
             type="button"
             disabled={loading}
             onClick={() => handleDemoLogin("client@advers.ng", "active-client")}
-            className="flex items-center justify-between p-3 rounded-xl bg-base-100 border border-base-200 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
+            className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-hover)] border border-base-300 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
           >
             <span className="flex items-center gap-2">
               <UserCheck className="w-4 h-4 text-[var(--color-success)]" />
@@ -96,7 +96,7 @@ export default function LoginPage() {
             type="button"
             disabled={loading}
             onClick={() => handleDemoLogin("newclient@advers.ng", "new-client")}
-            className="flex items-center justify-between p-3 rounded-xl bg-base-100 border border-base-200 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
+            className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-hover)] border border-base-300 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
           >
             <span className="flex items-center gap-2">
               <LogIn className="w-4 h-4 text-primary" />
@@ -109,7 +109,7 @@ export default function LoginPage() {
             type="button"
             disabled={loading}
             onClick={() => handleDemoLogin("booster@advers.ng", "booster")}
-            className="flex items-center justify-between p-3 rounded-xl bg-base-100 border border-base-200 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
+            className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-hover)] border border-base-300 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
           >
             <span className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--color-warning)]" />
@@ -121,8 +121,8 @@ export default function LoginPage() {
       </div>
 
       <div className="relative flex items-center justify-center my-2">
-        <div className="border-t border-base-200 w-full" />
-        <span className="bg-base-100 px-3 text-[10px] uppercase font-bold text-base-content/40 absolute">
+        <div className="border-t border-base-300 w-full" />
+        <span className="bg-[var(--surface-page)] px-3 text-[10px] uppercase font-bold text-[var(--text-muted)] absolute">
           or sign in with email
         </span>
       </div>
@@ -152,7 +152,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="client@advers.ng"
-              className="input input-bordered w-full pl-10 bg-base-200/40 text-sm h-12 rounded-xl focus:border-primary"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-12 rounded-xl focus:border-primary"
             />
             <Mail className="w-4 h-4 text-base-content/40 absolute left-3.5 top-4" />
           </div>
@@ -176,7 +176,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="input input-bordered w-full pl-10 bg-base-200/40 text-sm h-12 rounded-xl focus:border-primary"
+              className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-12 rounded-xl focus:border-primary"
             />
             <Lock className="w-4 h-4 text-base-content/40 absolute left-3.5 top-4" />
           </div>

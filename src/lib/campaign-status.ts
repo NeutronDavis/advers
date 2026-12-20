@@ -91,6 +91,7 @@ export const CAMPAIGN_TRANSITIONS: Record<string, string[]> = {
   UNDER_REVIEW: [
     "QUOTE_REQUIRED",
     "AWAITING_APPROVAL",
+    "AWAITING_PAYMENT",
     "REJECTED",
     "ON_HOLD",
     "CANCELLED",

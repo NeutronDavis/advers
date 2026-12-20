@@ -72,7 +72,7 @@ export default function ChannelSpecsClient({ specs }: { specs: SpecRow[] }) {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="border-b border-base-200 pb-2">
+      <div className="border-b border-base-300 pb-2">
         <div className="text-[10px] font-black uppercase tracking-widest text-primary">
           Media configuration
         </div>
@@ -88,7 +88,7 @@ export default function ChannelSpecsClient({ specs }: { specs: SpecRow[] }) {
       {error && <div className="alert alert-error text-xs">{error}</div>}
 
       {Object.entries(groups).map(([channel, channelRows]) => (
-        <section key={channel} className="card border border-base-200 bg-base-100 p-4 shadow-xs">
+        <section key={channel} className="card border border-base-300 bg-base-200 p-4 shadow-xs">
           <h2 className="text-sm font-black uppercase tracking-wide text-primary">
             {channel.replace(/_/g, " ")}
           </h2>
@@ -96,7 +96,7 @@ export default function ChannelSpecsClient({ specs }: { specs: SpecRow[] }) {
             {channelRows.map((row) => (
               <div
                 key={row.id}
-                className="rounded-2xl border border-base-200 p-3"
+                className="rounded-2xl border border-base-300 p-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>

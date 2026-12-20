@@ -59,7 +59,7 @@ export default function AdBoostersPreview({
         </div>
         <Link
           href="/portal/adboosters"
-          className="btn btn-xs rounded-lg border-none bg-[var(--advers-orange)] text-white font-bold gap-1 shrink-0"
+          className="btn btn-xs rounded-lg border-none bg-[var(--advers-orange)] text-[var(--color-primary-content)] font-bold gap-1 shrink-0"
         >
           Browse
           <ArrowRight className="w-3 h-3" aria-hidden />
