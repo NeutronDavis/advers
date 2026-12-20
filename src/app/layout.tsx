@@ -2,10 +2,31 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 
+const SITE_URL = "https://advers.com.ng";
+const DESCRIPTION =
+  "Advers connects advertisers to billboards, radio, TV, press, podcasts, creators and community promoters across Nigeria from one platform.";
+
 export const metadata: Metadata = {
-  title: "Advers | Nigeria's Multi-Channel Advertising Platform",
-  description:
-    "Advers connects advertisers to billboards, radio, TV, press, podcasts, creators and community promoters across Nigeria from one platform.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Advers | Nigeria's Multi-Channel Advertising Platform",
+    template: "%s | Advers",
+  },
+  description: DESCRIPTION,
+  applicationName: "Advers",
+  openGraph: {
+    type: "website",
+    locale: "en_NG",
+    siteName: "Advers",
+    title: "Advers | Nigeria's Multi-Channel Advertising Platform",
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@ADVERS_ad",
+    title: "Advers | Nigeria's Multi-Channel Advertising Platform",
+    description: DESCRIPTION,
+  },
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
@@ -14,6 +35,33 @@ export const metadata: Metadata = {
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
+};
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Advers",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
+  description: DESCRIPTION,
+  email: "support@advers.com.ng",
+  telephone: "+234 707 612 8264",
+  areaServed: { "@type": "Country", name: "Nigeria" },
+  address: [
+    {
+      "@type": "PostalAddress",
+      addressLocality: "Woji, Port Harcourt",
+      addressRegion: "Rivers",
+      addressCountry: "NG",
+    },
+    {
+      "@type": "PostalAddress",
+      addressLocality: "Central Business District, Abuja",
+      addressRegion: "FCT",
+      addressCountry: "NG",
+    },
+  ],
+  sameAs: ["https://x.com/ADVERS_ad", "https://youtube.com/@advers_ad"],
 };
 
 export default function RootLayout({
@@ -49,6 +97,12 @@ export default function RootLayout({
                 } catch (e) {}
               })();
             `,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION_JSON_LD).replace(/</g, "\\u003c"),
           }}
         />
         {children}
