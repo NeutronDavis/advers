@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 
 const SITE_URL = "https://advers.com.ng";
+const GA_MEASUREMENT_ID = "G-9NHE3DCP81";
 const DESCRIPTION =
   "Advers connects advertisers to billboards, radio, TV, press, podcasts, creators and community promoters across Nigeria from one platform.";
 
@@ -106,6 +107,18 @@ export default function RootLayout({
           }}
         />
         {children}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
       </body>
     </html>
   );
