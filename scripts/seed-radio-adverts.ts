@@ -45,22 +45,22 @@ export async function seedRadioAdverts(prisma: PrismaClient): Promise<void> {
     },
   ];
 
-  const stations = new Map<string, { id: number; name: string }>();
-  for (const station of stationSeed) {
-    let record = await prisma.radioStation.findFirst({
-      where: {
-        name: station.name,
-        frequency: station.frequency,
-        city: station.city,
-      },
-    });
-    if (!record) {
-      record = await prisma.radioStation.create({
-        data: { ...station, isActive: true },
-      });
-    }
-    stations.set(station.name, { id: record.id, name: record.name });
-  }
+   const stations = new Map<string, { id: number; name: string }>();
+  // for (const station of stationSeed) {
+  //   let record = await prisma.radioStation.findFirst({
+  //     where: {
+  //       name: station.name,
+  //       frequency: station.frequency,
+  //       city: station.city,
+  //     },
+  //   });
+  //   if (!record) {
+  //     record = await prisma.radioStation.create({
+  //       data: { ...station, isActive: true },
+  //     });
+  //   }
+  //   stations.set(station.name, { id: record.id, name: record.name });
+  // }
 
   // 2. Categories
   const categorySeed: Array<{
