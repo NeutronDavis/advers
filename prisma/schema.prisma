@@ -2054,9 +2054,9 @@ model TimeSlot {
 
 model StationCategory {
   stationId   Int          @map("station_id")
-  station     RadioStation @relation(fields: [stationId], references: [id], onDelete: Cascade)
+  station     RadioStation @relation(fields: [stationId], references: [id], onDelete: Cascade, map: "fk_station_categories_station")
   categoryId  Int          @map("category_id")
-  category    AdCategory   @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  category    AdCategory   @relation(fields: [categoryId], references: [id], onDelete: Cascade, map: "fk_station_categories_category")
   isAvailable Boolean      @default(true) @map("is_available")
 
   @@id([stationId, categoryId])
