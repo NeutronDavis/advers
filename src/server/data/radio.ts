@@ -3,6 +3,7 @@ import {
   formatDateOnly,
   formatTimeHHMM,
   type RadioDayType,
+  type RadioPricingMode,
 } from "@/lib/radio-pricing";
 import { prismaTimeToHHMM } from "@/server/radio/pricing";
 
@@ -29,7 +30,7 @@ export interface RadioClientCategoryView {
   code: string;
   name: string;
   unitLabel: string | null;
-  pricingMode: "TIMED" | "FLAT";
+  pricingMode: RadioPricingMode;
   sortOrder: number;
   options: RadioClientOptionView[];
 }
@@ -49,6 +50,7 @@ export interface RadioClientRateView {
   id: number;
   optionId: number;
   timeSlotId: number | null;
+  dayType: RadioDayType | null;
   price: string;
   effectiveFrom: string;
   effectiveTo: string | null;
@@ -150,7 +152,7 @@ export async function getRadioStationCatalogForClient(
       code: category.code,
       name: category.name,
       unitLabel: category.unitLabel,
-      pricingMode: category.pricingMode as "TIMED" | "FLAT",
+      pricingMode: category.pricingMode as RadioPricingMode,
       sortOrder: category.sortOrder,
       options: category.options.map((option) => ({
         id: option.id,
@@ -185,6 +187,7 @@ export async function getRadioStationCatalogForClient(
       id: rate.id,
       optionId: rate.optionId,
       timeSlotId: rate.timeSlotId,
+      dayType: (rate.dayType as RadioDayType | null) ?? null,
       price: rate.price.toString(),
       effectiveFrom: formatDateOnly(rate.effectiveFrom),
       effectiveTo: rate.effectiveTo ? formatDateOnly(rate.effectiveTo) : null,
@@ -223,7 +226,7 @@ export interface AdminRadioCategoryView {
   code: string;
   name: string;
   unitLabel: string | null;
-  pricingMode: "TIMED" | "FLAT";
+  pricingMode: RadioPricingMode;
   sortOrder: number;
   isActive: boolean;
   options: Array<{
@@ -252,6 +255,7 @@ export interface AdminRadioRateView {
   stationId: number;
   optionId: number;
   timeSlotId: number | null;
+  dayType: RadioDayType | null;
   price: string;
   currency: string;
   effectiveFrom: string;
@@ -329,6 +333,12 @@ export interface AdminRadioBookingView {
     invoiceNumber: string;
     amount: number;
     status: string;
+  } | null;
+  mediaAsset: {
+    id: string;
+    url: string;
+    mime: string;
+    bytes: number;
   } | null;
 }
 
@@ -409,6 +419,7 @@ export async function getAdminRadioData(): Promise<AdminRadioData> {
         category: { select: { name: true } },
         option: { select: { label: true } },
         timeSlot: { select: { name: true } },
+        mediaAsset: { select: { id: true, url: true, mime: true, bytes: true } },
         campaign: {
           include: {
             client: { select: { name: true } },
@@ -445,7 +456,7 @@ export async function getAdminRadioData(): Promise<AdminRadioData> {
       code: category.code,
       name: category.name,
       unitLabel: category.unitLabel,
-      pricingMode: category.pricingMode as "TIMED" | "FLAT",
+      pricingMode: category.pricingMode as RadioPricingMode,
       sortOrder: category.sortOrder,
       isActive: category.isActive,
       options: category.options.map((option) => ({
@@ -477,6 +488,7 @@ export async function getAdminRadioData(): Promise<AdminRadioData> {
       stationId: rate.stationId,
       optionId: rate.optionId,
       timeSlotId: rate.timeSlotId,
+      dayType: (rate.dayType as RadioDayType | null) ?? null,
       price: rate.price.toString(),
       currency: rate.currency,
       effectiveFrom: formatDateOnly(rate.effectiveFrom),
@@ -553,6 +565,14 @@ export async function getAdminRadioData(): Promise<AdminRadioData> {
               invoiceNumber: latestInvoice.invoiceNumber,
               amount: latestInvoice.amount,
               status: latestInvoice.status,
+            }
+          : null,
+        mediaAsset: booking.mediaAsset
+          ? {
+              id: booking.mediaAsset.id,
+              url: booking.mediaAsset.url,
+              mime: booking.mediaAsset.mime,
+              bytes: booking.mediaAsset.bytes,
             }
           : null,
       };

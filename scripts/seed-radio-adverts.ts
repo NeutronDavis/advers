@@ -46,21 +46,21 @@ export async function seedRadioAdverts(prisma: PrismaClient): Promise<void> {
   ];
 
    const stations = new Map<string, { id: number; name: string }>();
-  // for (const station of stationSeed) {
-  //   let record = await prisma.radioStation.findFirst({
-  //     where: {
-  //       name: station.name,
-  //       frequency: station.frequency,
-  //       city: station.city,
-  //     },
-  //   });
-  //   if (!record) {
-  //     record = await prisma.radioStation.create({
-  //       data: { ...station, isActive: true },
-  //     });
-  //   }
-  //   stations.set(station.name, { id: record.id, name: record.name });
-  // }
+  for (const station of stationSeed) {
+    let record = await prisma.radioStation.findFirst({
+      where: {
+        name: station.name,
+        frequency: station.frequency,
+        city: station.city,
+      },
+    });
+    if (!record) {
+      record = await prisma.radioStation.create({
+        data: { ...station, isActive: true },
+      });
+    }
+    stations.set(station.name, { id: record.id, name: record.name });
+  }
 
   // 2. Categories
   const categorySeed: Array<{
@@ -75,7 +75,7 @@ export async function seedRadioAdverts(prisma: PrismaClient): Promise<void> {
     { code: "SPONSORSHIP", name: "Program Sponsorship", unitLabel: "mins", pricingMode: "TIMED", sortOrder: 3 },
     { code: "PRERECORDED", name: "Pre-recorded Program", unitLabel: "mins", pricingMode: "TIMED", sortOrder: 4 },
     { code: "ANNOUNCEMENT", name: "Announcement", unitLabel: "words", pricingMode: "TIMED", sortOrder: 5 },
-    { code: "LIVE_APPEARANCE", name: "Live Appearance", unitLabel: "mins", pricingMode: "FLAT", sortOrder: 6 },
+    { code: "LIVE_APPEARANCE", name: "Live Appearance", unitLabel: "mins", pricingMode: "FLAT_BY_DAY", sortOrder: 6 },
     { code: "TIME_CHECK", name: "Time Check", unitLabel: null, pricingMode: "FLAT", sortOrder: 7 },
     { code: "NEWS_MENTION", name: "News Mention", unitLabel: null, pricingMode: "FLAT", sortOrder: 8 },
     { code: "NEWS_COVERAGE", name: "News Coverage", unitLabel: null, pricingMode: "FLAT", sortOrder: 9 },
@@ -88,7 +88,16 @@ export async function seedRadioAdverts(prisma: PrismaClient): Promise<void> {
   for (const category of categorySeed) {
     const record = await prisma.adCategory.upsert({
       where: { code: category.code },
-      update: {},
+      update:
+        category.code === "LIVE_APPEARANCE"
+          ? {
+              name: category.name,
+              unitLabel: category.unitLabel,
+              pricingMode: category.pricingMode,
+              sortOrder: category.sortOrder,
+              isActive: true,
+            }
+          : {},
       create: { ...category, isActive: true },
     });
     categories.set(record.code, {

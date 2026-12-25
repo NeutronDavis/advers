@@ -332,6 +332,27 @@ export default function CampaignDetailClient({
                 </div>
               </div>
 
+              {radioBooking.mediaAsset && (
+                <div className="p-3 rounded-2xl bg-[var(--portal-soft)] space-y-2">
+                  <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
+                    Submitted media — MP3 audio
+                  </div>
+                  <audio
+                    controls
+                    src={radioBooking.mediaAsset.url}
+                    className="w-full h-9"
+                  />
+                  <a
+                    href={radioBooking.mediaAsset.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[11px] font-bold text-[var(--portal-gold-ink)] underline"
+                  >
+                    Open / download audio
+                  </a>
+                </div>
+              )}
+
               <div className="rounded-2xl border border-[var(--portal-line)] overflow-hidden">
                 <div className="divide-y divide-[var(--portal-line-soft)] text-[11px]">
                   <div className="flex items-center justify-between px-3 py-2">

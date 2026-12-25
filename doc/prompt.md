@@ -109,3 +109,9 @@ BUILD THESE (in order)
    station/option/slot, and quotes for unavailable slots.
 
 Ask me before changing the schema. If something is unclear, ask instead of guessing.
+
+### UPDATE
+
+- At the admin app, the `/admin/radio` screen in the Rate Matrix tab. The Live Appearance(FLAT) category is not Flat totally, is has a price diffrent in Weekday and Weekend for it's bothe time slot
+
+- At the `/portal/channels/fm-radio` page are the list of the radio stations. To make things looks seamlessly siple for the users, when a radio station is clicked, it should display all the categorys in a card, and since some category have diffrent parameters this will be so nice, so doing this, when a category is cliked it should open another page showing the parameters belonging to that category for booking also note that each booking should have an optional field for media submission for the radio booking and they should be mp3 formart

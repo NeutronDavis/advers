@@ -1,5 +1,6 @@
 "use server";
 
+import { createHash } from "crypto";
 import { revalidatePath } from "next/cache";
 import { CampaignStatus, ChannelType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -7,6 +8,7 @@ import { getSession } from "@/lib/session";
 import { normalizeCampaignStatus } from "@/lib/campaign-status";
 import { dispatchNotificationSafe } from "@/lib/notifications";
 import { decimalToScaled, parseDateOnly } from "@/lib/radio-pricing";
+import { MAX_MEDIA_BYTES, hasMp3Signature, isMp3Upload } from "@/lib/media";
 import {
   createRadioBookingSchema,
   radioBookingRejectSchema,
@@ -14,10 +16,122 @@ import {
 } from "@/lib/validations/radio";
 import { priceRadioAd, RadioPricingError } from "@/server/radio/pricing";
 import { enforceRateLimit } from "@/server/security/rate-limit";
+import { deleteUploadedFile, saveUploadedFile } from "@/server/storage";
 
 export type RadioBookingActionResult =
   | { success: true; campaignId?: string; invoiceId?: string }
   | { success: false; error: string };
+
+export type RadioMediaUploadResult =
+  | {
+      success: true;
+      asset: {
+        id: string;
+        url: string;
+        name: string;
+        mime: string;
+        bytes: number;
+      };
+    }
+  | { success: false; error: string };
+
+export async function uploadRadioBookingAudioAction(
+  formData: FormData
+): Promise<RadioMediaUploadResult> {
+  const session = await getSession();
+  if (!session) {
+    return { success: false, error: "Please sign in to upload media." };
+  }
+  if (!session.clientId) {
+    return {
+      success: false,
+      error: "Complete your account setup before uploading radio media.",
+    };
+  }
+
+  const limited = await enforceRateLimit(
+    `radio-media-upload:${session.id}`,
+    20,
+    60_000
+  );
+  if (!limited.allowed) {
+    return {
+      success: false,
+      error: `Too many uploads. Try again in ${Math.ceil(limited.retryAfterMs / 1000)}s.`,
+    };
+  }
+
+  const file = formData.get("file");
+  if (!(file instanceof File)) {
+    return { success: false, error: "Choose an MP3 file to upload." };
+  }
+  if (file.size <= 0) {
+    return { success: false, error: "The file is empty." };
+  }
+  const maxBytes = Number(process.env.MAX_MEDIA_BYTES ?? MAX_MEDIA_BYTES);
+  if (file.size > maxBytes) {
+    return {
+      success: false,
+      error: `File is too large. Maximum is ${Math.round(maxBytes / 1024 / 1024)} MB.`,
+    };
+  }
+  if (!isMp3Upload(file.name, file.type)) {
+    return {
+      success: false,
+      error: "Only MP3 audio files (.mp3, audio/mpeg) are accepted.",
+    };
+  }
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+  if (!hasMp3Signature(buffer)) {
+    return {
+      success: false,
+      error: "The uploaded file is not a valid MP3 audio file.",
+    };
+  }
+
+  const stored = await saveUploadedFile({
+    buffer,
+    originalName: file.name,
+    userId: session.id,
+  });
+
+  try {
+    const asset = await prisma.mediaAsset.create({
+      data: {
+        ownerId: session.id,
+        kind: "AUDIO",
+        storageKey: stored.storageKey,
+        url: stored.url,
+        mime: "audio/mpeg",
+        bytes: file.size,
+        metadataSource: "SERVER",
+        checksum: createHash("sha256").update(buffer).digest("hex"),
+        scanStatus: "PENDING",
+        status: "VALIDATED",
+      },
+    });
+    return {
+      success: true,
+      asset: {
+        id: asset.id,
+        url: asset.url,
+        name: file.name,
+        mime: asset.mime,
+        bytes: asset.bytes,
+      },
+    };
+  } catch (error) {
+    await deleteUploadedFile(stored.storageKey);
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not save the radio media file.",
+    };
+  }
+}
 
 async function getStaffSession() {
   const session = await getSession();
@@ -72,6 +186,24 @@ export async function createRadioBookingAction(
 
   try {
     const result = await prisma.$transaction(async (tx) => {
+      const mediaAsset = data.media_asset_id
+        ? await tx.mediaAsset.findFirst({
+            where: {
+              id: data.media_asset_id,
+              ownerId: session.id,
+              kind: "AUDIO",
+              mime: { in: ["audio/mpeg", "audio/mp3"] },
+            },
+          })
+        : null;
+      if (data.media_asset_id && !mediaAsset) {
+        throw new RadioPricingError(
+          "The uploaded MP3 could not be found. Please upload it again.",
+          "MEDIA_UNAVAILABLE",
+          400
+        );
+      }
+
       const priced = await priceRadioAd(tx, data);
       const { quote, context } = priced;
       const airDate = parseDateOnly(data.air_date);
@@ -102,6 +234,8 @@ export async function createRadioBookingAction(
           duration: `${data.quantity} × ${context.option.label} · ${data.air_date} ${data.air_time}`,
           startDate: airDate,
           endDate: airDate,
+          creativeAssetUrl: mediaAsset?.url ?? null,
+          creativeAssetType: mediaAsset ? "MP3 Audio (audio/mpeg)" : null,
           productService: context.category.name,
           targetAudience: context.station.reachNote || null,
           notes:
@@ -113,11 +247,13 @@ export async function createRadioBookingAction(
             category: context.category,
             option: context.option,
             timeSlot: context.timeSlot,
+            dayType: context.dayType,
             airDate: data.air_date,
             airTime: data.air_time,
             quantity: data.quantity,
             isAlcoholic: data.is_alcoholic,
             surchargeCodes: data.surcharge_codes,
+            mediaAssetId: mediaAsset?.id ?? null,
             quote,
           }),
           userId: session.id,
@@ -151,6 +287,7 @@ export async function createRadioBookingAction(
           surchargesJson: JSON.stringify(quote.surcharges),
           rateSnapshotJson: JSON.stringify(quote.effectiveRate),
           slotWasAlcoholOverride: quote.resolvedSlot?.alcoholOverride ?? false,
+          mediaAssetId: mediaAsset?.id ?? null,
         },
       });
 
@@ -176,6 +313,7 @@ export async function createRadioBookingAction(
             optionId: context.option.id,
             airDate: data.air_date,
             airTime: data.air_time,
+            mediaAssetId: mediaAsset?.id ?? null,
           }),
         },
       });

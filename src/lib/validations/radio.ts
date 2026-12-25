@@ -51,6 +51,7 @@ export type RadioQuoteInput = z.input<typeof radioQuoteSchema>;
 
 export const createRadioBookingSchema = radioQuoteSchema.extend({
   notes: z.string().trim().max(1000).optional(),
+  media_asset_id: z.string().trim().min(1).optional(),
 });
 
 export type CreateRadioBookingInput = z.input<typeof createRadioBookingSchema>;
@@ -75,7 +76,7 @@ export const radioCategorySchema = z.object({
     .transform((value) => value.toUpperCase()),
   name: z.string().trim().min(1, "Category name is required.").max(100),
   unitLabel: z.string().trim().max(20).nullable().optional(),
-  pricingMode: z.enum(["TIMED", "FLAT"]),
+  pricingMode: z.enum(["TIMED", "FLAT", "FLAT_BY_DAY"]),
   sortOrder: z.coerce.number().int().min(0).optional().default(0),
   isActive: z.boolean().optional().default(true),
 });
@@ -193,6 +194,7 @@ export const rateMatrixSchema = z.object({
       z.object({
         optionId: z.coerce.number().int().positive(),
         timeSlotId: z.coerce.number().int().positive().nullable(),
+        dayType: z.enum(["WEEKDAY", "WEEKEND"]).nullable().optional(),
         price: priceField.nullable(),
       })
     )

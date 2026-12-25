@@ -1,6 +1,7 @@
 import type { Prisma, PrismaClient } from "@prisma/client";
 import {
   calculateRadioQuote,
+  dayTypeForDate,
   formatDateOnly,
   formatTimeHHMM,
   parseDateOnly,
@@ -8,6 +9,7 @@ import {
   selectEffectiveRadioRate,
   type RadioAlcoholRuleDefinition,
   type RadioDayType,
+  type RadioPricingMode,
   type RadioQuoteResult,
   type RadioRateDefinition,
   type RadioTimeSlotDefinition,
@@ -43,7 +45,7 @@ export interface RadioQuoteContext {
     id: number;
     code: string;
     name: string;
-    pricingMode: "TIMED" | "FLAT";
+    pricingMode: RadioPricingMode;
     unitLabel: string | null;
   };
   option: {
@@ -60,7 +62,9 @@ export interface RadioQuoteContext {
     endTime: string;
     tierLabel: string | null;
   } | null;
+  dayType: RadioDayType | null;
   isFlat: boolean;
+  isFlatByDay: boolean;
 }
 
 export interface PricedRadioAd {
@@ -149,7 +153,9 @@ export async function priceRadioAd(
     );
   }
 
-  const isFlat = category.pricingMode === "FLAT";
+  const pricingMode = category.pricingMode as RadioPricingMode;
+  const isFlat = pricingMode === "FLAT" || pricingMode === "FLAT_BY_DAY";
+  const isFlatByDay = pricingMode === "FLAT_BY_DAY";
   let resolvedSlot:
     | {
         slot: RadioTimeSlotDefinition;
@@ -209,6 +215,9 @@ export async function priceRadioAd(
   const airDate = parseDateOnly(input.air_date);
   const effectiveFromFilter = { lte: airDate };
   const effectiveToFilter = { OR: [{ effectiveTo: null }, { effectiveTo: { gte: airDate } }] };
+  const billingDayType: RadioDayType | null = isFlatByDay
+    ? dayTypeForDate(input.air_date)
+    : resolvedSlot?.slot.dayType ?? null;
 
   const rates = await db.adRate.findMany({
     where: {
@@ -216,8 +225,11 @@ export async function priceRadioAd(
       optionId: option.id,
       isActive: true,
       timeSlotId: isFlat ? null : resolvedSlot!.slot.id,
+      ...(isFlatByDay
+        ? { OR: [{ dayType: billingDayType! }, { dayType: null }] }
+        : { dayType: null }),
       effectiveFrom: effectiveFromFilter,
-      ...effectiveToFilter,
+      AND: [effectiveToFilter],
     },
     orderBy: [{ effectiveFrom: "desc" }, { id: "desc" }],
   });
@@ -227,6 +239,7 @@ export async function priceRadioAd(
     stationId: rate.stationId,
     optionId: rate.optionId,
     timeSlotId: rate.timeSlotId,
+    dayType: (rate.dayType as RadioDayType | null) ?? null,
     price: rate.price.toString(),
     currency: rate.currency,
     effectiveFrom: formatDateOnly(rate.effectiveFrom),
@@ -238,14 +251,19 @@ export async function priceRadioAd(
     stationId: station.id,
     optionId: option.id,
     timeSlotId: isFlat ? null : resolvedSlot!.slot.id,
+    dayType: isFlatByDay ? billingDayType : null,
     airDate: input.air_date,
     rates: rateDefinitions,
   });
   if (!effectiveRate) {
     throw new RadioPricingError(
-      isFlat
-        ? "This flat advert option has no active rate on the selected date."
-        : "This time slot has no active rate for the selected option and date.",
+      isFlatByDay
+        ? `This advert option has no active ${
+            billingDayType === "WEEKEND" ? "weekend" : "weekday"
+          } rate on the selected date.`
+        : isFlat
+          ? "This flat advert option has no active rate on the selected date."
+          : "This time slot has no active rate for the selected option and date.",
       "SLOT_UNAVAILABLE",
       409
     );
@@ -302,6 +320,7 @@ export async function priceRadioAd(
     })),
     effectiveRate,
     resolvedSlot,
+    dayType: billingDayType,
   });
 
   return {
@@ -318,7 +337,7 @@ export async function priceRadioAd(
         id: category.id,
         code: category.code,
         name: category.name,
-        pricingMode: category.pricingMode as "TIMED" | "FLAT",
+        pricingMode,
         unitLabel: category.unitLabel,
       },
       option: {
@@ -337,7 +356,9 @@ export async function priceRadioAd(
             tierLabel: resolvedSlot.slot.tierLabel ?? null,
           }
         : null,
+      dayType: billingDayType,
       isFlat,
+      isFlatByDay,
     },
   };
 }

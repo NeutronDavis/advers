@@ -10,6 +10,7 @@
  */
 
 export type RadioDayType = "WEEKDAY" | "WEEKEND";
+export type RadioPricingMode = "TIMED" | "FLAT" | "FLAT_BY_DAY";
 
 export interface RadioTimeSlotDefinition {
   id: number;
@@ -37,6 +38,7 @@ export interface RadioRateDefinition {
   stationId: number;
   optionId: number;
   timeSlotId: number | null;
+  dayType?: RadioDayType | null;
   price: string | number;
   currency?: string;
   effectiveFrom: string | Date;
@@ -98,6 +100,7 @@ export interface RadioQuoteResult {
     endTime: string;
     alcoholOverride: boolean;
   } | null;
+  dayType: RadioDayType | null;
   surcharges: RadioQuoteSurchargeLine[];
   surchargeTotal: string;
   surchargeTotalMinor: string;
@@ -128,6 +131,7 @@ export interface RadioQuoteResult {
     effectiveFrom: string;
     effectiveTo: string | null;
     timeSlotId: number | null;
+    dayType: RadioDayType | null;
   };
 }
 
@@ -286,15 +290,26 @@ export function selectEffectiveRadioRate(input: {
   stationId: number;
   optionId: number;
   timeSlotId: number | null;
+  dayType?: RadioDayType | null;
   airDate: string | Date;
   rates: RadioRateDefinition[];
 }): RadioRateDefinition | null {
   const airDate = formatDateOnly(input.airDate);
+  const requestedDayType = input.dayType ?? null;
   const matching = input.rates.filter((rate) => {
     if (!rate.isActive) return false;
     if (rate.stationId !== input.stationId) return false;
     if (rate.optionId !== input.optionId) return false;
     if (rate.timeSlotId !== input.timeSlotId) return false;
+
+    const rateDayType = rate.dayType ?? null;
+    if (requestedDayType === null) {
+      if (rateDayType !== null) return false;
+    } else if (rateDayType !== requestedDayType && rateDayType !== null) {
+      // Legacy flat rates (dayType = null) remain a fallback until a
+      // day-specific rate exists for the requested day type.
+      return false;
+    }
 
     const from = formatDateOnly(rate.effectiveFrom);
     if (from > airDate) return false;
@@ -305,6 +320,11 @@ export function selectEffectiveRadioRate(input: {
   });
 
   matching.sort((a, b) => {
+    if (requestedDayType !== null) {
+      const aSpecific = a.dayType === requestedDayType ? 1 : 0;
+      const bSpecific = b.dayType === requestedDayType ? 1 : 0;
+      if (aSpecific !== bSpecific) return bSpecific - aSpecific;
+    }
     const fromDiff =
       formatDateOnly(b.effectiveFrom).localeCompare(formatDateOnly(a.effectiveFrom));
     if (fromDiff !== 0) return fromDiff;
@@ -407,6 +427,7 @@ export function calculateRadioQuote(input: {
   taxes: RadioTaxDefinition[];
   effectiveRate: RadioRateDefinition;
   resolvedSlot: ResolvedRadioSlot | null;
+  dayType?: RadioDayType | null;
 }): RadioQuoteResult {
   if (!Number.isInteger(input.quantity) || input.quantity < 1) {
     throw new Error("Quantity must be a positive whole number.");
@@ -471,6 +492,11 @@ export function calculateRadioQuote(input: {
           alcoholOverride: input.resolvedSlot.alcoholOverride,
         }
       : null,
+    dayType:
+      input.dayType ??
+      input.effectiveRate.dayType ??
+      input.resolvedSlot?.slot.dayType ??
+      null,
     surcharges: surchargeLines,
     surchargeTotal: minorToMoneyString(surchargeTotalMinor),
     surchargeTotalMinor: surchargeTotalMinor.toString(),
@@ -506,6 +532,7 @@ export function calculateRadioQuote(input: {
         ? formatDateOnly(input.effectiveRate.effectiveTo)
         : null,
       timeSlotId: input.effectiveRate.timeSlotId,
+      dayType: input.effectiveRate.dayType ?? null,
     },
   };
 }

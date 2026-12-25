@@ -37,6 +37,29 @@ export function isAllowedMediaMime(mime: string): boolean {
   return mediaKindFromMime(mime) !== null;
 }
 
+export function isMp3Upload(fileName: string, mimeType: string): boolean {
+  const name = fileName.trim().toLowerCase();
+  const mime = mimeType.trim().toLowerCase();
+  return (
+    name.endsWith(".mp3") && (mime === "audio/mpeg" || mime === "audio/mp3")
+  );
+}
+
+export function hasMp3Signature(buffer: Buffer): boolean {
+  if (!buffer || buffer.length < 2) return false;
+  // ID3v2 tag header.
+  if (
+    buffer.length >= 3 &&
+    buffer[0] === 0x49 &&
+    buffer[1] === 0x44 &&
+    buffer[2] === 0x33
+  ) {
+    return true;
+  }
+  // MPEG audio frame sync: 11 set bits (0xFF followed by 111xxxxx).
+  return buffer[0] === 0xff && (buffer[1] & 0xe0) === 0xe0;
+}
+
 export function sanitizeFileName(name: string): string {
   const base = name
     .split(/[\\/]/)

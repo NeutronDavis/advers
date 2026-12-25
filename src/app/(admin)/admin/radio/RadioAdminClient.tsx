@@ -60,7 +60,7 @@ const EMPTY_CATEGORY = {
   code: "",
   name: "",
   unitLabel: "",
-  pricingMode: "TIMED" as "TIMED" | "FLAT",
+  pricingMode: "TIMED" as "TIMED" | "FLAT" | "FLAT_BY_DAY",
   sortOrder: "0",
   isActive: true,
 };
@@ -541,13 +541,19 @@ export default function RadioAdminClient({
                   onChange={(e) =>
                     setCategoryForm({
                       ...categoryForm,
-                      pricingMode: e.target.value as "TIMED" | "FLAT",
+                      pricingMode: e.target.value as
+                        | "TIMED"
+                        | "FLAT"
+                        | "FLAT_BY_DAY",
                     })
                   }
                   className={SELECT}
                 >
                   <option value="TIMED">TIMED (price depends on slot)</option>
                   <option value="FLAT">FLAT (one price, no slot)</option>
+                  <option value="FLAT_BY_DAY">
+                    FLAT_BY_DAY (separate weekday &amp; weekend prices, no slot)
+                  </option>
                 </select>
               </label>
               <label className="form-control">

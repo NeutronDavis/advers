@@ -16,11 +16,15 @@ import {
   radioBookingStatusLabel,
 } from "../radio-status";
 import {
+  createRadioBookingSchema,
+  radioCategorySchema,
   radioQuoteSchema,
   radioStationSchema,
+  rateMatrixSchema,
   surchargeSchema,
   volumeDiscountSchema,
 } from "../validations/radio";
+import { hasMp3Signature, isMp3Upload } from "../media";
 
 const TIME_SLOTS: RadioTimeSlotDefinition[] = [
   { id: 1, code: "MORNING", name: "Morning", dayType: "WEEKDAY", startTime: "05:00", endTime: "12:00", sortOrder: 1 },
@@ -305,6 +309,218 @@ test("validation rejects negative prices, invalid percents and bad times", () =>
     false
   );
   assert.equal(radioStationSchema.safeParse({ name: "" }).success, false);
+});
+
+test("FLAT_BY_DAY rate lookup selects weekday/weekend, prefers specific rows and supports legacy fallback", () => {
+  const flatByDayRates: RadioRateDefinition[] = [
+    {
+      id: 10,
+      stationId: 1,
+      optionId: 5,
+      timeSlotId: null,
+      dayType: "WEEKDAY",
+      price: "30000.00",
+      effectiveFrom: "2026-01-01",
+      effectiveTo: null,
+      isActive: true,
+    },
+    {
+      id: 11,
+      stationId: 1,
+      optionId: 5,
+      timeSlotId: null,
+      dayType: "WEEKEND",
+      price: "40000.00",
+      effectiveFrom: "2026-01-01",
+      effectiveTo: null,
+      isActive: true,
+    },
+    {
+      id: 12,
+      stationId: 1,
+      optionId: 5,
+      timeSlotId: null,
+      dayType: null,
+      price: "25000.00",
+      effectiveFrom: "2026-01-01",
+      effectiveTo: null,
+      isActive: true,
+    },
+  ];
+
+  // 2026-12-21 is Monday; 2026-12-26 is Saturday.
+  const weekday = selectEffectiveRadioRate({
+    stationId: 1,
+    optionId: 5,
+    timeSlotId: null,
+    dayType: "WEEKDAY",
+    airDate: "2026-12-21",
+    rates: flatByDayRates,
+  });
+  assert.equal(weekday?.id, 10);
+  assert.equal(weekday?.price, "30000.00");
+
+  const weekend = selectEffectiveRadioRate({
+    stationId: 1,
+    optionId: 5,
+    timeSlotId: null,
+    dayType: "WEEKEND",
+    airDate: "2026-12-26",
+    rates: flatByDayRates,
+  });
+  assert.equal(weekend?.id, 11);
+  assert.equal(weekend?.price, "40000.00");
+
+  const legacyOnly = flatByDayRates.filter((rate) => rate.dayType === null);
+  const legacyWeekend = selectEffectiveRadioRate({
+    stationId: 1,
+    optionId: 5,
+    timeSlotId: null,
+    dayType: "WEEKEND",
+    airDate: "2026-12-26",
+    rates: legacyOnly,
+  });
+  assert.equal(legacyWeekend?.id, 12);
+
+  const weekdayOnly = flatByDayRates.filter((rate) => rate.dayType === "WEEKDAY");
+  const crossDayLeak = selectEffectiveRadioRate({
+    stationId: 1,
+    optionId: 5,
+    timeSlotId: null,
+    dayType: "WEEKEND",
+    airDate: "2026-12-26",
+    rates: weekdayOnly,
+  });
+  assert.equal(crossDayLeak, null);
+
+  const datedRates: RadioRateDefinition[] = [
+    { ...flatByDayRates[0], id: 20, price: "28000.00", effectiveFrom: "2026-01-01", effectiveTo: "2026-06-30" },
+    { ...flatByDayRates[0], id: 21, price: "30000.00", effectiveFrom: "2026-07-01", effectiveTo: null },
+    flatByDayRates[1],
+  ];
+  const historicalWeekday = selectEffectiveRadioRate({
+    stationId: 1,
+    optionId: 5,
+    timeSlotId: null,
+    dayType: "WEEKDAY",
+    airDate: "2026-03-10",
+    rates: datedRates,
+  });
+  const currentWeekday = selectEffectiveRadioRate({
+    stationId: 1,
+    optionId: 5,
+    timeSlotId: null,
+    dayType: "WEEKDAY",
+    airDate: "2026-08-10",
+    rates: datedRates,
+  });
+  const currentWeekend = selectEffectiveRadioRate({
+    stationId: 1,
+    optionId: 5,
+    timeSlotId: null,
+    dayType: "WEEKEND",
+    airDate: "2026-03-10",
+    rates: datedRates,
+  });
+  assert.equal(historicalWeekday?.id, 20);
+  assert.equal(currentWeekday?.id, 21);
+  assert.equal(currentWeekend?.price, "40000.00");
+});
+
+test("FLAT_BY_DAY quote uses no time slot and carries weekday/weekend day type", () => {
+  const weekdayRate: RadioRateDefinition = {
+    ...RATE_BASE,
+    id: 10,
+    optionId: 5,
+    timeSlotId: null,
+    dayType: "WEEKDAY",
+    price: "30000.00",
+  };
+  const quote = calculateRadioQuote({
+    unitPrice: "30000.00",
+    quantity: 2,
+    surcharges: [],
+    volumeDiscounts: DISCOUNTS,
+    taxes: [
+      { code: "VAT", percent: "7.50" },
+      { code: "NBC_LEVY", percent: "1.50" },
+    ],
+    effectiveRate: weekdayRate,
+    resolvedSlot: null,
+    dayType: "WEEKDAY",
+  });
+
+  assert.equal(quote.resolvedSlot, null);
+  assert.equal(quote.dayType, "WEEKDAY");
+  assert.equal(quote.unitPrice, "30000.00");
+  assert.equal(quote.effectiveRate.dayType, "WEEKDAY");
+  assert.equal(quote.subtotal, "60000.00");
+});
+
+test("validation accepts FLAT_BY_DAY categories, day-type rate cells and media asset id", () => {
+  assert.equal(
+    radioCategorySchema.safeParse({
+      code: "LIVE_APPEARANCE",
+      name: "Live Appearance",
+      unitLabel: "mins",
+      pricingMode: "FLAT_BY_DAY",
+    }).success,
+    true
+  );
+  assert.equal(
+    radioCategorySchema.safeParse({
+      code: "LIVE_APPEARANCE",
+      name: "Live Appearance",
+      pricingMode: "UNKNOWN",
+    }).success,
+    false
+  );
+  assert.equal(
+    rateMatrixSchema.safeParse({
+      stationId: 1,
+      categoryId: 2,
+      effectiveFrom: "2026-12-26",
+      cells: [
+        { optionId: 1, timeSlotId: null, dayType: "WEEKDAY", price: "30000" },
+        { optionId: 1, timeSlotId: null, dayType: "WEEKEND", price: "40000" },
+      ],
+    }).success,
+    true
+  );
+  assert.equal(
+    rateMatrixSchema.safeParse({
+      stationId: 1,
+      categoryId: 2,
+      effectiveFrom: "2026-12-26",
+      cells: [{ optionId: 1, timeSlotId: null, dayType: "FRIDAY", price: "30000" }],
+    }).success,
+    false
+  );
+  assert.equal(
+    createRadioBookingSchema.safeParse({
+      station_id: 1,
+      option_id: 1,
+      quantity: 1,
+      air_date: "2026-12-21",
+      air_time: "00:00",
+      is_alcoholic: false,
+      surcharge_codes: [],
+      media_asset_id: "asset-1",
+    }).success,
+    true
+  );
+});
+
+test("MP3 upload helpers accept MP3 files and reject other formats", () => {
+  assert.equal(isMp3Upload("jingle.mp3", "audio/mpeg"), true);
+  assert.equal(isMp3Upload("JINGLE.MP3", "audio/mp3"), true);
+  assert.equal(isMp3Upload("jingle.wav", "audio/wav"), false);
+  assert.equal(isMp3Upload("jingle.mp3", "audio/wav"), false);
+  assert.equal(isMp3Upload("jingle.mp4", "audio/mpeg"), false);
+  assert.equal(hasMp3Signature(Buffer.from("ID3\x04\x00\x00\x00")), true);
+  assert.equal(hasMp3Signature(Buffer.from([0xff, 0xfb, 0x90, 0x64])), true);
+  assert.equal(hasMp3Signature(Buffer.from("RIFF")), false);
+  assert.equal(hasMp3Signature(Buffer.alloc(0)), false);
 });
 
 test("radio booking status labels and transitions match the required flow", () => {

@@ -30,8 +30,18 @@ function samePrice(a: string, b: string): boolean {
   return Number(left) === Number(right);
 }
 
-function cellKey(optionId: number, timeSlotId: number | null): string {
-  return `${optionId}:${timeSlotId === null ? "FLAT" : timeSlotId}`;
+type MatrixRow = {
+  timeSlotId: number | null;
+  dayType: "WEEKDAY" | "WEEKEND" | null;
+  label: string;
+};
+
+function cellKey(
+  optionId: number,
+  timeSlotId: number | null,
+  dayType: "WEEKDAY" | "WEEKEND" | null
+): string {
+  return `${optionId}:${timeSlotId === null ? "FLAT" : timeSlotId}:${dayType ?? "ALL"}`;
 }
 
 export default function RateMatrix({
@@ -55,13 +65,20 @@ export default function RateMatrix({
     () => data.categories.find((item) => item.id === categoryId) ?? null,
     [data.categories, categoryId]
   );
-  const rows = useMemo(() => {
-    if (!category) return [] as Array<{ timeSlotId: number | null; label: string }>;
+  const rows = useMemo<MatrixRow[]>(() => {
+    if (!category) return [];
     if (category.pricingMode === "FLAT") {
-      return [{ timeSlotId: null, label: "Flat (all day)" }];
+      return [{ timeSlotId: null, dayType: null, label: "Flat (all day)" }];
+    }
+    if (category.pricingMode === "FLAT_BY_DAY") {
+      return [
+        { timeSlotId: null, dayType: "WEEKDAY", label: "Weekday (Mon–Fri)" },
+        { timeSlotId: null, dayType: "WEEKEND", label: "Weekend (Sat–Sun)" },
+      ];
     }
     return data.timeSlots.map((slot) => ({
       timeSlotId: slot.id,
+      dayType: null,
       label: `${slot.name} (${slot.startTime}–${slot.endTime})`,
     }));
   }, [category, data.timeSlots]);
@@ -69,6 +86,7 @@ export default function RateMatrix({
   const currentActivePrice = (
     optionId: number,
     timeSlotId: number | null,
+    dayType: "WEEKDAY" | "WEEKEND" | null,
     dateStr: string
   ): string => {
     const matching = data.rates
@@ -77,6 +95,7 @@ export default function RateMatrix({
           rate.stationId === stationId &&
           rate.optionId === optionId &&
           rate.timeSlotId === timeSlotId &&
+          rate.dayType === dayType &&
           rate.isActive &&
           rate.effectiveFrom <= dateStr &&
           (rate.effectiveTo === null || rate.effectiveTo >= dateStr)
@@ -96,8 +115,13 @@ export default function RateMatrix({
     const nextValues: Record<string, string> = {};
     for (const option of category.options) {
       for (const row of rows) {
-        const k = cellKey(option.id, row.timeSlotId);
-        const price = currentActivePrice(option.id, row.timeSlotId, effectiveFrom);
+        const k = cellKey(option.id, row.timeSlotId, row.dayType);
+        const price = currentActivePrice(
+          option.id,
+          row.timeSlotId,
+          row.dayType,
+          effectiveFrom
+        );
         nextBaseline[k] = price;
         nextValues[k] = price;
       }
@@ -118,7 +142,7 @@ export default function RateMatrix({
     }> = [];
     for (const option of category.options) {
       for (const row of rows) {
-        const k = cellKey(option.id, row.timeSlotId);
+        const k = cellKey(option.id, row.timeSlotId, row.dayType);
         const oldPrice = baseline[k] ?? "";
         const newPrice = (values[k] ?? "").trim();
         if (samePrice(oldPrice, newPrice)) continue;
@@ -166,10 +190,13 @@ export default function RateMatrix({
     setNotice(null);
     const cells = category.options.flatMap((option) =>
       rows.map((row) => {
-        const raw = (values[cellKey(option.id, row.timeSlotId)] ?? "").trim();
+        const raw = (
+          values[cellKey(option.id, row.timeSlotId, row.dayType)] ?? ""
+        ).trim();
         return {
           optionId: option.id,
           timeSlotId: row.timeSlotId,
+          dayType: row.dayType,
           price: raw === "" ? null : raw,
         };
       })
@@ -201,10 +228,11 @@ export default function RateMatrix({
         <div>
           <h2 className="text-base font-bold text-base-content">Rate Matrix</h2>
           <p className="text-xs text-base-content/60">
-            Choose a station and category. Rows are time slots (or one flat row)
-            and columns are category options. Blank cell = unavailable. Price
-            changes never overwrite old rows: the old rate is end-dated on the
-            day before the effective date and a new rate row is inserted.
+            Choose a station and category. Rows are time slots, weekday/weekend
+            rows (for day-priced flat categories) or one flat row, and columns
+            are category options. Blank cell = unavailable. Price changes never
+            overwrite old rows: the old rate is end-dated on the day before the
+            effective date and a new rate row is inserted.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -282,7 +310,11 @@ export default function RateMatrix({
             <thead>
               <tr className="text-[10px] uppercase text-base-content/60 border-b border-base-300">
                 <th className="min-w-[180px]">
-                  {category.pricingMode === "FLAT" ? "Flat item" : "Time slot"}
+                  {category.pricingMode === "FLAT_BY_DAY"
+                    ? "Day type"
+                    : category.pricingMode === "FLAT"
+                      ? "Flat item"
+                      : "Time slot"}
                 </th>
                 {category.options.map((option) => (
                   <th key={option.id} className="min-w-[130px]">
@@ -296,12 +328,15 @@ export default function RateMatrix({
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.timeSlotId ?? "FLAT"} className="border-b border-base-300/60">
+                <tr
+                  key={`${row.timeSlotId ?? "FLAT"}:${row.dayType ?? "ALL"}`}
+                  className="border-b border-base-300/60"
+                >
                   <td className="text-xs font-bold text-base-content">
                     {row.label}
                   </td>
                   {category.options.map((option) => {
-                    const k = cellKey(option.id, row.timeSlotId);
+                    const k = cellKey(option.id, row.timeSlotId, row.dayType);
                     return (
                       <td key={option.id}>
                         <input

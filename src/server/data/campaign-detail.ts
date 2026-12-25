@@ -35,6 +35,12 @@ export interface CampaignDetailRadioBooking {
   grandTotal: string;
   currency: string;
   surcharges: Array<{ code: string; name: string; percent: string; amount: string }>;
+  mediaAsset: {
+    id: string;
+    url: string;
+    mime: string;
+    bytes: number;
+  } | null;
   approvedAt: string | null;
   paidAt: string | null;
 }
@@ -138,6 +144,7 @@ export async function getCampaignDetail(
           category: { select: { name: true } },
           option: { select: { code: true, label: true } },
           timeSlot: { select: { name: true, startTime: true, endTime: true } },
+          mediaAsset: { select: { id: true, url: true, mime: true, bytes: true } },
         },
       },
       quotes: { orderBy: { createdAt: "desc" } },
@@ -225,6 +232,14 @@ export async function getCampaignDetail(
               return [];
             }
           })(),
+          mediaAsset: campaign.radioBooking.mediaAsset
+            ? {
+                id: campaign.radioBooking.mediaAsset.id,
+                url: campaign.radioBooking.mediaAsset.url,
+                mime: campaign.radioBooking.mediaAsset.mime,
+                bytes: campaign.radioBooking.mediaAsset.bytes,
+              }
+            : null,
           approvedAt: campaign.radioBooking.approvedAt
             ? campaign.radioBooking.approvedAt.toISOString()
             : null,

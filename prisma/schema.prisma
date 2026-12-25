@@ -1791,6 +1791,7 @@ model MediaAsset {
   status         MediaAssetStatus     @default(UPLOADED)
   campaignLinks  CampaignMediaAsset[]
   portfolioItems PortfolioItem[]
+  radioBookings  RadioBooking[]
   createdAt      DateTime             @default(now())
   updatedAt      DateTime             @updatedAt
 
@@ -1970,6 +1971,7 @@ model LegalAcceptance {
 enum RadioPricingMode {
   TIMED
   FLAT
+  FLAT_BY_DAY
 }
 
 enum RadioDayType {
@@ -2069,14 +2071,15 @@ model AdRate {
   option        AdCategoryOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
   timeSlotId    Int?             @map("time_slot_id")
   timeSlot      TimeSlot?        @relation(fields: [timeSlotId], references: [id])
+  dayType       RadioDayType?    @map("day_type")
   price         Decimal          @db.Decimal(14, 2)
   currency      String           @default("NGN") @db.Char(3)
   effectiveFrom DateTime         @db.Date @map("effective_from")
   effectiveTo   DateTime?        @db.Date @map("effective_to")
   isActive      Boolean          @default(true) @map("is_active")
 
-  @@unique([stationId, optionId, timeSlotId, effectiveFrom])
-  @@index([stationId, optionId, timeSlotId, effectiveFrom])
+  @@unique([stationId, optionId, timeSlotId, dayType, effectiveFrom])
+  @@index([stationId, optionId, timeSlotId, dayType, effectiveFrom])
   @@map("ad_rates")
 }
 
@@ -2150,6 +2153,8 @@ model RadioBooking {
   surchargesJson          String             @db.Text @map("surcharges_json")
   rateSnapshotJson        String?            @db.Text @map("rate_snapshot_json")
   slotWasAlcoholOverride  Boolean            @default(false) @map("slot_was_alcohol_override")
+  mediaAssetId            String?            @map("media_asset_id")
+  mediaAsset              MediaAsset?        @relation(fields: [mediaAssetId], references: [id], onDelete: SetNull)
   approvedAt              DateTime?          @map("approved_at")
   paidAt                  DateTime?          @map("paid_at")
   createdAt               DateTime           @default(now()) @map("created_at")
@@ -2158,5 +2163,6 @@ model RadioBooking {
   @@index([status])
   @@index([stationId])
   @@index([airDate])
+  @@index([mediaAssetId])
   @@map("radio_bookings")
 }

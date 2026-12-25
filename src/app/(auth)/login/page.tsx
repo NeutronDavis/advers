@@ -59,64 +59,64 @@ export default function LoginPage() {
       </div>
 
       {/* Quick 1-Click Demo Accounts */}
-      <div className="p-4 bg-base-200 rounded-2xl border border-base-300 space-y-2.5">
+      {/* <div className="p-4 bg-base-200 rounded-2xl border border-base-300 space-y-2.5">
         <div className="text-[11px] font-bold text-base-content/70 uppercase tracking-wider flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 text-[var(--color-warning)]" />
           <span>Quick Test Credentials</span>
         </div>
 
         <div className="grid grid-cols-1 gap-2">
-          {/* <button
+          <button
             type="button"
             disabled={loading}
-            onClick={() => handleDemoLogin("admin@advers.ng", "admin")}
+            onClick={() => handleDemoLogin("admin@advers.com.ng", "admin")}
             className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-hover)] border border-base-300 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
           >
             <span className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[var(--color-primary)]" />
               <span>Admin / Staff Backoffice</span>
             </span>
-            <span className="text-[11px] text-base-content/50 font-normal">admin@advers.ng</span>
-          </button> */}
+            <span className="text-[11px] text-base-content/50 font-normal">admin@advers.com.ng</span>
+          </button>
 
           <button
             type="button"
             disabled={loading}
-            onClick={() => handleDemoLogin("client@advers.ng", "active-client")}
+            onClick={() => handleDemoLogin("client@advers.com.ng", "active-client")}
             className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-hover)] border border-base-300 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
           >
             <span className="flex items-center gap-2">
               <UserCheck className="w-4 h-4 text-[var(--color-success)]" />
               <span>Active Client Dashboard</span>
             </span>
-            <span className="text-[11px] text-base-content/50 font-normal">client@advers.ng</span>
+            <span className="text-[11px] text-base-content/50 font-normal">client@advers.com.ng</span>
           </button>
 
-          {/* <button
+          <button
             type="button"
             disabled={loading}
-            onClick={() => handleDemoLogin("newclient@advers.ng", "new-client")}
+            onClick={() => handleDemoLogin("newclient@advers.com.ng", "new-client")}
             className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-hover)] border border-base-300 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
           >
             <span className="flex items-center gap-2">
               <LogIn className="w-4 h-4 text-primary" />
               <span>New Client Onboarding Flow</span>
             </span>
-            <span className="text-[11px] text-base-content/50 font-normal">newclient@advers.ng</span>
-          </button> */}
+            <span className="text-[11px] text-base-content/50 font-normal">newclient@advers.com.ng</span>
+          </button>
 
-          {/* <button
+          <button
             type="button"
             disabled={loading}
-            onClick={() => handleDemoLogin("booster@advers.ng", "booster")}
+            onClick={() => handleDemoLogin("booster@advers.com.ng", "booster")}
             className="flex items-center justify-between p-3 rounded-xl bg-[var(--surface-hover)] border border-base-300 hover:border-primary/50 transition-all text-xs font-bold text-base-content group disabled:opacity-60"
           >
             <span className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[var(--color-warning)]" />
               <span>Booster Workspace</span>
             </span>
-            <span className="text-[11px] text-base-content/50 font-normal">booster@advers.ng</span>
-          </button> */}
+            <span className="text-[11px] text-base-content/50 font-normal">booster@advers.com.ng</span>
+          </button>
         </div>
       </div>
 
@@ -125,7 +125,7 @@ export default function LoginPage() {
         <span className="bg-[var(--surface-page)] px-3 text-[10px] uppercase font-bold text-[var(--text-muted)] absolute">
           or sign in with email
         </span>
-      </div>
+      </div> */}
 
       {error && (
         <div className="alert alert-error text-xs py-3 rounded-2xl">
@@ -151,7 +151,7 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="client@advers.ng"
+              placeholder="client@advers.com.ng"
               className="input input-bordered w-full pl-10 bg-[var(--surface-input)] text-sm h-12 rounded-xl focus:border-primary"
             />
             <Mail className="w-4 h-4 text-base-content/40 absolute left-3.5 top-4" />

@@ -683,14 +683,34 @@ export async function saveRadioRateMatrixAction(
     if (!optionMap.has(cell.optionId)) {
       return { success: false, error: "A matrix cell references an option outside this category." };
     }
-    const key = `${cell.optionId}:${cell.timeSlotId ?? "FLAT"}`;
+    const cellDayType = cell.dayType ?? null;
+    const key = `${cell.optionId}:${cell.timeSlotId ?? "FLAT"}:${cellDayType ?? "ALL"}`;
     if (seenCells.has(key)) {
       return { success: false, error: "Duplicate cells were submitted for the rate matrix." };
     }
     seenCells.add(key);
 
-    if (category.pricingMode === "FLAT" && cell.timeSlotId !== null) {
-      return { success: false, error: "Flat categories must not be assigned to a time slot." };
+    if (category.pricingMode === "FLAT") {
+      if (cell.timeSlotId !== null) {
+        return { success: false, error: "Flat categories must not be assigned to a time slot." };
+      }
+      if (cellDayType !== null) {
+        return { success: false, error: "Flat categories must not be assigned a day type." };
+      }
+    }
+    if (category.pricingMode === "FLAT_BY_DAY") {
+      if (cell.timeSlotId !== null) {
+        return {
+          success: false,
+          error: "Day-priced flat categories must not be assigned to a time slot.",
+        };
+      }
+      if (cellDayType !== "WEEKDAY" && cellDayType !== "WEEKEND") {
+        return {
+          success: false,
+          error: "Day-priced flat categories require a weekday or weekend day type.",
+        };
+      }
     }
     if (category.pricingMode === "TIMED") {
       if (cell.timeSlotId === null) {
@@ -698,6 +718,12 @@ export async function saveRadioRateMatrixAction(
       }
       if (!timeSlotIds.has(cell.timeSlotId)) {
         return { success: false, error: "A matrix cell references an unknown time slot." };
+      }
+      if (cellDayType !== null) {
+        return {
+          success: false,
+          error: "Timed categories must not be assigned a weekday or weekend day type.",
+        };
       }
     }
   }
@@ -710,7 +736,9 @@ export async function saveRadioRateMatrixAction(
     await prisma.$transaction(async (tx) => {
       for (const cell of data.cells) {
         const option = optionMap.get(cell.optionId)!;
-        const timeSlotId = category.pricingMode === "FLAT" ? null : cell.timeSlotId;
+        const timeSlotId = category.pricingMode === "TIMED" ? cell.timeSlotId : null;
+        const dayType =
+          category.pricingMode === "FLAT_BY_DAY" ? (cell.dayType ?? null) : null;
         const newPrice =
           cell.price === null ? null : normalizePriceString(cell.price);
 
@@ -719,6 +747,7 @@ export async function saveRadioRateMatrixAction(
             stationId: station.id,
             optionId: cell.optionId,
             timeSlotId,
+            dayType,
             isActive: true,
           },
           orderBy: [{ effectiveFrom: "desc" }, { id: "desc" }],
@@ -760,6 +789,7 @@ export async function saveRadioRateMatrixAction(
                 stationId: station.id,
                 optionId: cell.optionId,
                 timeSlotId,
+                dayType,
                 price: newPrice,
                 currency: "NGN",
                 effectiveFrom: effectiveDate,
@@ -775,6 +805,7 @@ export async function saveRadioRateMatrixAction(
                 stationId: station.id,
                 optionId: cell.optionId,
                 timeSlotId,
+                dayType,
                 effectiveFrom: effectiveDate,
               },
             });
@@ -795,6 +826,7 @@ export async function saveRadioRateMatrixAction(
                 stationId: station.id,
                 optionId: cell.optionId,
                 timeSlotId,
+                dayType,
                 price: newPrice,
                 currency: "NGN",
                 effectiveFrom: effectiveDate,

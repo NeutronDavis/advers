@@ -242,6 +242,27 @@ export default function RadioBookingsPanel({
               </div>
             </div>
 
+            {booking.mediaAsset && (
+              <div className="p-3 rounded-xl bg-[var(--surface-hover)] space-y-2">
+                <div className="text-[10px] font-bold uppercase text-base-content/50">
+                  Submitted audio — MP3
+                </div>
+                <audio
+                  controls
+                  src={booking.mediaAsset.url}
+                  className="w-full h-9"
+                />
+                <a
+                  href={booking.mediaAsset.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[11px] font-bold text-primary underline"
+                >
+                  Open / download audio
+                </a>
+              </div>
+            )}
+
             {booking.surcharges.length > 0 && (
               <div className="text-[11px] text-base-content/70">
                 Surcharges:{" "}

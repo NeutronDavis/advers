@@ -13,12 +13,17 @@ import {
   MapPin,
   Radio,
   ShieldCheck,
+  Upload,
 } from "lucide-react";
 import { formatNaira } from "@/lib/format";
+import { isMp3Upload } from "@/lib/media";
 import type { RadioQuoteResult } from "@/lib/radio-pricing";
 import type { ChannelCatalogItem } from "@/lib/channels";
 import type { RadioClientStationDetail } from "@/server/data/radio";
-import { createRadioBookingAction } from "@/server/actions/radio-bookings";
+import {
+  createRadioBookingAction,
+  uploadRadioBookingAudioAction,
+} from "@/server/actions/radio-bookings";
 
 function dateOnlyOffset(days: number): string {
   const now = new Date();
@@ -46,17 +51,19 @@ function money(value: string): string {
 export default function RadioStationBookingClient({
   channel,
   station,
+  categoryCode,
 }: {
   channel: ChannelCatalogItem;
   station: RadioClientStationDetail;
+  categoryCode: string;
 }) {
   const router = useRouter();
-  const initialCategory = station.categories[0] ?? null;
-  const initialOption = initialCategory?.options[0] ?? null;
+  const category =
+    station.categories.find(
+      (item) => item.code.toLowerCase() === categoryCode.toLowerCase()
+    ) ?? null;
+  const initialOption = category?.options[0] ?? null;
 
-  const [categoryId, setCategoryId] = useState(
-    initialCategory ? String(initialCategory.id) : ""
-  );
   const [optionId, setOptionId] = useState(
     initialOption ? String(initialOption.id) : ""
   );
@@ -67,6 +74,12 @@ export default function RadioStationBookingClient({
   const [selectedSurcharges, setSelectedSurcharges] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
   const [selectedSlotId, setSelectedSlotId] = useState("");
+  const [audioFile, setAudioFile] = useState<File | null>(null);
+  const [uploadedAudio, setUploadedAudio] = useState<{
+    id: string;
+    url: string;
+    name: string;
+  } | null>(null);
 
   const [quote, setQuote] = useState<RadioQuoteResult | null>(null);
   const [quoteError, setQuoteError] = useState<string | null>(null);
@@ -74,18 +87,16 @@ export default function RadioStationBookingClient({
   const [formError, setFormError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const category = useMemo(
-    () => station.categories.find((item) => String(item.id) === categoryId) ?? null,
-    [station.categories, categoryId]
-  );
   const option = useMemo(
     () => category?.options.find((item) => String(item.id) === optionId) ?? null,
     [category, optionId]
   );
-  const isFlat = category?.pricingMode === "FLAT";
+  const isNoSlot =
+    category?.pricingMode === "FLAT" || category?.pricingMode === "FLAT_BY_DAY";
+  const isFlatByDay = category?.pricingMode === "FLAT_BY_DAY";
 
   const availableSlots = useMemo(() => {
-    if (!option || !category || isFlat || !airDate) return [];
+    if (!option || !category || isNoSlot || !airDate) return [];
     const dayType = isoDayOfDateString(airDate) >= 6 ? "WEEKEND" : "WEEKDAY";
     return station.timeSlots.filter((slot) => {
       if (slot.dayType !== dayType) return false;
@@ -97,14 +108,14 @@ export default function RadioStationBookingClient({
           (rate.effectiveTo === null || rate.effectiveTo >= airDate)
       );
     });
-  }, [airDate, category, isFlat, option, station.rates, station.timeSlots]);
+  }, [airDate, category, isNoSlot, option, station.rates, station.timeSlots]);
 
   const selectedSlot = availableSlots.find(
     (slot) => String(slot.id) === selectedSlotId
   );
 
   useEffect(() => {
-    if (isFlat) {
+    if (isNoSlot) {
       setSelectedSlotId("");
       return;
     }
@@ -112,7 +123,7 @@ export default function RadioStationBookingClient({
       const first = availableSlots[0];
       setSelectedSlotId(first ? String(first.id) : "");
     }
-  }, [availableSlots, isFlat, selectedSlotId]);
+  }, [availableSlots, isNoSlot, selectedSlotId]);
 
   // Live quote request (debounced). The server recalculates again on submit.
   useEffect(() => {
@@ -121,7 +132,7 @@ export default function RadioStationBookingClient({
       setQuoteError(null);
       return;
     }
-    if (!isFlat && !airTime) {
+    if (!isNoSlot && !airTime) {
       setQuote(null);
       setQuoteError(null);
       return;
@@ -140,7 +151,7 @@ export default function RadioStationBookingClient({
             option_id: option.id,
             quantity: Number(quantity),
             air_date: airDate,
-            air_time: isFlat ? "00:00" : airTime,
+            air_time: isNoSlot ? "00:00" : airTime,
             is_alcoholic: isAlcoholic,
             surcharge_codes: selectedSurcharges,
           }),
@@ -174,20 +185,26 @@ export default function RadioStationBookingClient({
     airDate,
     airTime,
     isAlcoholic,
-    isFlat,
+    isNoSlot,
     option,
     quantity,
     selectedSurcharges,
     station.station.id,
   ]);
 
-  const handleCategoryChange = (nextCategoryId: string) => {
-    setCategoryId(nextCategoryId);
-    const nextCategory = station.categories.find(
-      (item) => String(item.id) === nextCategoryId
-    );
-    setOptionId(nextCategory?.options[0] ? String(nextCategory.options[0].id) : "");
-    setSelectedSlotId("");
+  const handleAudioFileChange = (file: File | null) => {
+    setFormError(null);
+    setUploadedAudio(null);
+    if (!file) {
+      setAudioFile(null);
+      return;
+    }
+    if (!isMp3Upload(file.name, file.type)) {
+      setFormError("Only MP3 audio files (.mp3, audio/mpeg) are accepted.");
+      setAudioFile(null);
+      return;
+    }
+    setAudioFile(file);
   };
 
   const handleSlotSelect = (slotId: number, startTime: string) => {
@@ -221,15 +238,33 @@ export default function RadioStationBookingClient({
     }
 
     startTransition(async () => {
+      let mediaAssetId = uploadedAudio?.id;
+      if (audioFile && !mediaAssetId) {
+        const formData = new FormData();
+        formData.append("file", audioFile);
+        const upload = await uploadRadioBookingAudioAction(formData);
+        if (!upload.success) {
+          setFormError(upload.error);
+          return;
+        }
+        mediaAssetId = upload.asset.id;
+        setUploadedAudio({
+          id: upload.asset.id,
+          url: upload.asset.url,
+          name: upload.asset.name,
+        });
+      }
+
       const result = await createRadioBookingAction({
         station_id: station.station.id,
         option_id: option.id,
         quantity: Number(quantity),
         air_date: airDate,
-        air_time: isFlat ? "00:00" : airTime,
+        air_time: isNoSlot ? "00:00" : airTime,
         is_alcoholic: isAlcoholic,
         surcharge_codes: selectedSurcharges,
         notes: notes.trim() || undefined,
+        media_asset_id: mediaAssetId,
       });
       if (!result.success) {
         setFormError(result.error);
@@ -246,11 +281,11 @@ export default function RadioStationBookingClient({
   return (
     <div className="space-y-6">
       <Link
-        href={`/portal/channels/${channel.slug}`}
+        href={`/portal/channels/${channel.slug}/${station.station.id}`}
         className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--portal-muted)] hover:text-[var(--portal-ink)]"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
-        Back to radio stations
+        Back to categories
       </Link>
 
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-3 border-b border-[var(--portal-line)]">
@@ -270,6 +305,12 @@ export default function RadioStationBookingClient({
               <div className="text-xs text-[var(--portal-body)] mt-1 flex items-start gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[var(--portal-muted)] shrink-0 mt-0.5" />
                 <span>{station.station.reachNote}</span>
+              </div>
+            )}
+            {category && (
+              <div className="text-[11px] font-bold text-[var(--portal-gold-ink)] mt-1">
+                {category.name}
+                {category.unitLabel ? ` · per ${category.unitLabel}` : ""}
               </div>
             )}
           </div>
@@ -301,31 +342,31 @@ export default function RadioStationBookingClient({
               <div>
                 <h2 className="text-base font-bold text-[var(--portal-ink)] flex items-center gap-2">
                   <SparkIcon />
-                  Build your radio advert
+                  Book {category.name}
                 </h2>
                 <p className="text-[11px] text-[var(--portal-muted)]">
-                  Select the category, option, schedule and any applicable
-                  surcharges. Prices are calculated live from the current rate card.
+                  Choose the option, schedule, any applicable surcharges and an
+                  optional MP3 creative. Prices are calculated live from the
+                  current rate card.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label className="form-control">
+                <div className="form-control">
                   <span className="label-text text-[11px] font-bold text-[var(--portal-body)]">
                     Advert category
                   </span>
-                  <select
-                    value={categoryId}
-                    onChange={(event) => handleCategoryChange(event.target.value)}
-                    className="select select-bordered w-full bg-[var(--surface-input)] border-[var(--portal-line)] text-xs h-11 min-h-0 rounded-xl"
-                  >
-                    {station.categories.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name} ({item.pricingMode})
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                  <div className="input input-bordered w-full bg-[var(--portal-soft)] border-[var(--portal-line)] text-xs h-11 min-h-0 rounded-xl flex items-center justify-between gap-2">
+                    <span className="font-bold text-[var(--portal-ink)] truncate">
+                      {category.name}
+                    </span>
+                    <span className="badge badge-xs badge-ghost font-bold shrink-0">
+                      {category.pricingMode === "FLAT_BY_DAY"
+                        ? "WEEKDAY / WEEKEND"
+                        : category.pricingMode}
+                    </span>
+                  </div>
+                </div>
                 <label className="form-control">
                   <span className="label-text text-[11px] font-bold text-[var(--portal-body)]">
                     Option / size
@@ -371,10 +412,11 @@ export default function RadioStationBookingClient({
                 </label>
               </div>
 
-              {isFlat ? (
+              {isNoSlot ? (
                 <div className="p-3 rounded-2xl bg-[var(--portal-soft)] text-[11px] text-[var(--portal-body)]">
-                  This category is priced as a flat item. No time slot is
-                  required; the active flat rate for the selected air date is used.
+                  {isFlatByDay
+                    ? "This category is priced by day type (weekday or weekend). No time slot is required; the rate for the selected air date's day type is used."
+                    : "This category is priced as a flat item. No time slot is required; the active flat rate for the selected air date is used."}
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -515,6 +557,40 @@ export default function RadioStationBookingClient({
                     placeholder="Any extra brief for the media desk"
                   />
                 </label>
+
+                <label className="form-control">
+                  <span className="label-text text-[11px] font-bold text-[var(--portal-body)]">
+                    Media upload (optional — MP3 only)
+                  </span>
+                  <input
+                    type="file"
+                    accept=".mp3,audio/mpeg"
+                    onChange={(event) =>
+                      handleAudioFileChange(event.target.files?.[0] ?? null)
+                    }
+                    className="file-input file-input-bordered w-full bg-[var(--surface-input)] border-[var(--portal-line)] text-xs h-11 rounded-xl"
+                  />
+                  <span className="label-text-alt text-[10px] text-[var(--portal-muted)] mt-1 flex items-start gap-1.5">
+                    <Upload className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    Submit your radio jingle or spot as an MP3 file. You can also
+                    submit the booking without media.
+                  </span>
+                </label>
+
+                {audioFile && (
+                  <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[var(--portal-line)] bg-[var(--portal-soft)] text-[11px]">
+                    <span className="truncate text-[var(--portal-body)]">
+                      {audioFile.name}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleAudioFileChange(null)}
+                      className="btn btn-xs btn-ghost border border-[var(--portal-line)] rounded-lg font-bold shrink-0"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -584,6 +660,16 @@ export default function RadioStationBookingClient({
                           : "Flat / no slot"
                       }
                     />
+                    {isFlatByDay && quote.dayType && (
+                      <QuoteRow
+                        label="Day type"
+                        value={
+                          quote.dayType === "WEEKEND"
+                            ? "Weekend rate"
+                            : "Weekday rate"
+                        }
+                      />
+                    )}
                     {quote.resolvedSlot?.alcoholOverride && (
                       <div className="px-3 py-2 bg-warning/10 text-warning text-[10px] font-bold">
                         Alcohol rule applied: charged at the configured override slot.
