@@ -34,6 +34,7 @@ import RadioBookingsPanel from "./RadioBookingsPanel";
 
 type TabKey =
   | "stations"
+  | "station-categories"
   | "categories"
   | "slots"
   | "surcharges"
@@ -132,6 +133,11 @@ export default function RadioAdminClient({
   const tabs: Array<{ key: TabKey; label: string; count?: number }> = useMemo(
     () => [
       { key: "stations", label: "Stations", count: data.stations.length },
+      {
+        key: "station-categories",
+        label: "Station Categories",
+        count: data.stationCategories.filter((row) => row.isAvailable).length,
+      },
       { key: "categories", label: "Categories & Options", count: data.categories.length },
       { key: "slots", label: "Time Slots", count: data.timeSlots.length },
       { key: "surcharges", label: "Surcharges", count: data.surcharges.length },
@@ -395,86 +401,201 @@ export default function RadioAdminClient({
             </div>
           </div>
 
-          <div className={CARD}>
-            <h2 className="text-base font-bold text-base-content">
-              Station category availability
-            </h2>
-            <p className="text-xs text-base-content/60">
-              Switch advert categories on or off for a station.
-            </p>
-            <label className="form-control max-w-sm">
-              <span className="label-text text-[11px] font-bold">Station</span>
-              <select
-                value={availabilityStationId}
-                onChange={(e) => setAvailabilityStationId(Number(e.target.value))}
-                className={SELECT}
-              >
-                {data.stations.map((station) => (
-                  <option key={station.id} value={station.id}>
-                    {station.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              {data.categories.map((category) => {
-                const row = data.stationCategories.find(
-                  (item) =>
-                    item.stationId === availabilityStationId &&
-                    item.categoryId === category.id
-                );
-                const checked = row?.isAvailable ?? false;
-                return (
-                  <label
-                    key={category.id}
-                    className="flex items-center gap-2 p-2.5 rounded-xl border border-base-300 bg-[var(--surface-hover)] cursor-pointer"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={(event) => {
-                        const next = event.target.checked;
-                        setData((current) => ({
-                          ...current,
-                          stationCategories: [
-                            ...current.stationCategories.filter(
-                              (item) =>
-                                !(
-                                  item.stationId === availabilityStationId &&
-                                  item.categoryId === category.id
-                                )
-                            ),
-                            {
-                              stationId: availabilityStationId,
-                              categoryId: category.id,
-                              isAvailable: next,
-                            },
-                          ],
-                        }));
-                        runAction(
-                          `availability-${availabilityStationId}-${category.id}`,
-                          () =>
-                            setStationCategoryAvailabilityAction({
-                              stationId: availabilityStationId,
-                              categoryId: category.id,
-                              isAvailable: next,
-                            }),
-                          `${category.name} availability updated.`
-                        );
-                      }}
-                      className="checkbox checkbox-primary checkbox-sm"
-                    />
-                    <span className="text-xs font-bold text-base-content">
-                      {category.name}
-                    </span>
-                    {!category.isActive && (
-                      <span className="badge badge-xs badge-ghost">inactive</span>
-                    )}
-                  </label>
-                );
-              })}
-            </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-base-300 bg-base-200/60 text-xs">
+            <span className="text-base-content/70">
+              Manage which advert categories are available on each station in the
+              Station Categories tab.
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("station-categories");
+                setError(null);
+                setNotice(null);
+              }}
+              className="btn btn-xs btn-primary rounded-lg font-bold self-start sm:self-auto"
+            >
+              Open Station Categories
+            </button>
           </div>
+        </div>
+      )}
+
+      {/* STATION CATEGORIES */}
+      {activeTab === "station-categories" && (
+        <div className="space-y-4">
+          <div className={CARD}>
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <h2 className="text-base font-bold text-base-content">
+                  Station category availability
+                </h2>
+                <p className="text-xs text-base-content/60">
+                  Enable or disable advert categories per station. Only enabled
+                  categories appear in the client portal and can be booked.
+                </p>
+              </div>
+              <span className="badge badge-primary badge-soft font-bold self-start">
+                {
+                  data.categories.filter((category) =>
+                    data.stationCategories.some(
+                      (row) =>
+                        row.stationId === availabilityStationId &&
+                        row.categoryId === category.id &&
+                        row.isAvailable
+                    )
+                  ).length
+                }{" "}
+                of {data.categories.length} enabled
+              </span>
+            </div>
+
+            {data.stations.length === 0 ? (
+              <div className="p-4 rounded-xl bg-[var(--surface-hover)] text-xs text-base-content/60">
+                Add a radio station first in the Stations tab.
+              </div>
+            ) : (
+              <label className="form-control max-w-sm">
+                <span className="label-text text-[11px] font-bold">Station</span>
+                <select
+                  value={availabilityStationId}
+                  onChange={(e) =>
+                    setAvailabilityStationId(Number(e.target.value))
+                  }
+                  className={SELECT}
+                >
+                  {data.stations.map((station) => (
+                    <option key={station.id} value={station.id}>
+                      {station.name}
+                      {station.frequency ? ` (${station.frequency})` : ""}
+                      {station.city ? ` · ${station.city}` : ""}
+                      {!station.isActive ? " — inactive" : ""}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+
+          {data.stations.length > 0 && (
+            <div className={CARD}>
+              <div className="overflow-x-auto">
+                <table className="table table-sm w-full">
+                  <thead>
+                    <tr className="text-[10px] uppercase text-base-content/60 border-b border-base-300">
+                      <th>Category</th>
+                      <th>Code</th>
+                      <th>Pricing mode</th>
+                      <th>Options</th>
+                      <th>Status</th>
+                      <th className="text-right">Available on this station</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-base-300/60 text-xs">
+                    {data.categories.map((category) => {
+                      const row = data.stationCategories.find(
+                        (item) =>
+                          item.stationId === availabilityStationId &&
+                          item.categoryId === category.id
+                      );
+                      const checked = row?.isAvailable ?? false;
+                      const busy =
+                        isPending &&
+                        busyKey ===
+                          `availability-${availabilityStationId}-${category.id}`;
+                      return (
+                        <tr key={category.id}>
+                          <td className="font-bold">{category.name}</td>
+                          <td className="font-mono text-[10px]">
+                            {category.code}
+                          </td>
+                          <td>
+                            <span className="badge badge-xs badge-ghost font-bold">
+                              {category.pricingMode === "FLAT_BY_DAY"
+                                ? "FLAT_BY_DAY"
+                                : category.pricingMode}
+                            </span>
+                          </td>
+                          <td className="text-base-content/60">
+                            {category.options.length}
+                          </td>
+                          <td>
+                            <span
+                              className={`badge badge-xs font-bold ${
+                                category.isActive
+                                  ? "badge-success badge-soft"
+                                  : "badge-neutral badge-soft"
+                              }`}
+                            >
+                              {category.isActive ? "Active" : "Inactive"}
+                            </span>
+                          </td>
+                          <td className="text-right">
+                            <label className="inline-flex items-center justify-end gap-2 cursor-pointer">
+                              <span className="text-[11px] text-base-content/60">
+                                {checked ? "Enabled" : "Disabled"}
+                              </span>
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                disabled={totalBusy}
+                                onChange={(event) => {
+                                  const next = event.target.checked;
+                                  setData((current) => ({
+                                    ...current,
+                                    stationCategories: [
+                                      ...current.stationCategories.filter(
+                                        (item) =>
+                                          !(
+                                            item.stationId ===
+                                              availabilityStationId &&
+                                            item.categoryId === category.id
+                                          )
+                                      ),
+                                      {
+                                        stationId: availabilityStationId,
+                                        categoryId: category.id,
+                                        isAvailable: next,
+                                      },
+                                    ],
+                                  }));
+                                  runAction(
+                                    `availability-${availabilityStationId}-${category.id}`,
+                                    () =>
+                                      setStationCategoryAvailabilityAction({
+                                        stationId: availabilityStationId,
+                                        categoryId: category.id,
+                                        isAvailable: next,
+                                      }),
+                                    `${category.name} availability updated.`
+                                  );
+                                }}
+                                className="checkbox checkbox-primary checkbox-sm"
+                              />
+                              {busy && (
+                                <span className="loading loading-spinner loading-xs" />
+                              )}
+                            </label>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    {data.categories.length === 0 && (
+                      <tr>
+                        <td
+                          colSpan={6}
+                          className="text-center text-base-content/50 py-4"
+                        >
+                          No advert categories yet. Create categories in the
+                          Categories &amp; Options tab.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
