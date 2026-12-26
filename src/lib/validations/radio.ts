@@ -38,7 +38,12 @@ export const radioQuoteSchema = z.object({
     .min(1, "Quantity must be at least 1.")
     .max(1000, "Quantity is too large."),
   air_date: dateOnlySchema,
-  air_time: timeSchema,
+  time_slot_id: z.coerce
+    .number()
+    .int()
+    .positive("Choose a valid time slot.")
+    .optional(),
+  day_type: z.enum(["WEEKDAY", "WEEKEND"]).optional(),
   is_alcoholic: z.boolean().optional().default(false),
   surcharge_codes: z
     .array(z.string().trim().min(1).max(30))

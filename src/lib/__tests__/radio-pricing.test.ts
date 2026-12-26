@@ -280,9 +280,19 @@ test("validation rejects negative prices, invalid percents and bad times", () =>
       option_id: 1,
       quantity: 1,
       air_date: "2026-12-21",
-      air_time: "09:00",
+      time_slot_id: 1,
       is_alcoholic: false,
       surcharge_codes: [],
+    }).success,
+    true
+  );
+  // Slot is optional at schema level (flat categories omit it).
+  assert.equal(
+    radioQuoteSchema.safeParse({
+      station_id: 1,
+      option_id: 1,
+      quantity: 1,
+      air_date: "2026-12-21",
     }).success,
     true
   );
@@ -292,7 +302,16 @@ test("validation rejects negative prices, invalid percents and bad times", () =>
       option_id: 1,
       quantity: 0,
       air_date: "2026-12-21",
-      air_time: "24:00",
+    }).success,
+    false
+  );
+  assert.equal(
+    radioQuoteSchema.safeParse({
+      station_id: 1,
+      option_id: 1,
+      quantity: 1,
+      air_date: "2026-12-21",
+      time_slot_id: 0,
     }).success,
     false
   );
@@ -497,12 +516,33 @@ test("validation accepts FLAT_BY_DAY categories, day-type rate cells and media a
     false
   );
   assert.equal(
+    radioQuoteSchema.safeParse({
+      station_id: 1,
+      option_id: 1,
+      quantity: 1,
+      air_date: "2026-12-21",
+      day_type: "WEEKDAY",
+    }).success,
+    true
+  );
+  assert.equal(
+    radioQuoteSchema.safeParse({
+      station_id: 1,
+      option_id: 1,
+      quantity: 1,
+      air_date: "2026-12-21",
+      day_type: "FRIDAY",
+    }).success,
+    false
+  );
+  assert.equal(
     createRadioBookingSchema.safeParse({
       station_id: 1,
       option_id: 1,
       quantity: 1,
       air_date: "2026-12-21",
-      air_time: "00:00",
+      time_slot_id: 1,
+      day_type: "WEEKEND",
       is_alcoholic: false,
       surcharge_codes: [],
       media_asset_id: "asset-1",

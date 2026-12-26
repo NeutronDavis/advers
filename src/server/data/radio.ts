@@ -307,7 +307,7 @@ export interface AdminRadioBookingView {
   optionLabel: string;
   timeSlotName: string | null;
   airDate: string;
-  airTime: string;
+  airTime: string | null;
   quantity: number;
   isAlcoholic: boolean;
   status: string;
@@ -538,7 +538,7 @@ export async function getAdminRadioData(): Promise<AdminRadioData> {
         optionLabel: booking.option.label,
         timeSlotName: booking.timeSlot?.name ?? null,
         airDate: formatDateOnly(booking.airDate),
-        airTime: booking.airTime,
+        airTime: booking.airTime ?? null,
         quantity: booking.quantity,
         isAlcoholic: booking.isAlcoholic,
         status: booking.status,

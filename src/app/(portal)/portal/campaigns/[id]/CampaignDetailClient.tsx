@@ -307,7 +307,8 @@ export default function CampaignDetailClient({
                     Schedule &amp; slot
                   </div>
                   <div className="font-bold text-[var(--portal-ink)] mt-1">
-                    {radioBooking.airDate} at {radioBooking.airTime}
+                    {radioBooking.airDate}
+                    {radioBooking.airTime ? ` at ${radioBooking.airTime}` : ""}
                   </div>
                   <div className="text-[11px] text-[var(--portal-muted)]">
                     {radioBooking.timeSlotName
@@ -321,6 +322,11 @@ export default function CampaignDetailClient({
                       ? " · alcohol override applied"
                       : ""}
                   </div>
+                  {!radioBooking.airTime && (
+                    <div className="text-[11px] text-[var(--portal-muted)]">
+                      Exact air time will be provided by the station.
+                    </div>
+                  )}
                 </div>
                 <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
                   <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">

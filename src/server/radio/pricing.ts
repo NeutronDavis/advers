@@ -5,9 +5,7 @@ import {
   formatDateOnly,
   formatTimeHHMM,
   parseDateOnly,
-  resolveRadioSlot,
   selectEffectiveRadioRate,
-  type RadioAlcoholRuleDefinition,
   type RadioDayType,
   type RadioPricingMode,
   type RadioQuoteResult,
@@ -164,14 +162,9 @@ export async function priceRadioAd(
     | null = null;
 
   if (!isFlat) {
-    const [timeSlots, alcoholRules] = await Promise.all([
-      db.timeSlot.findMany({ orderBy: [{ sortOrder: "asc" }, { id: "asc" }] }),
-      db.alcoholRule.findMany({
-        where: {
-          OR: [{ stationId: null }, { stationId: station.id }],
-        },
-      }),
-    ]);
+    const timeSlots = await db.timeSlot.findMany({
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
 
     const slotDefinitions: RadioTimeSlotDefinition[] = timeSlots.map((slot) => ({
       id: slot.id,
@@ -184,39 +177,32 @@ export async function priceRadioAd(
       sortOrder: slot.sortOrder,
     }));
 
-    const alcoholDefinitions: RadioAlcoholRuleDefinition[] = alcoholRules.map(
-      (rule) => ({
-        id: rule.id,
-        stationId: rule.stationId,
-        windowStart: prismaTimeToHHMM(rule.windowStart),
-        windowEnd: prismaTimeToHHMM(rule.windowEnd),
-        chargeAsSlotId: rule.chargeAsSlotId,
-      })
-    );
-
-    resolvedSlot = resolveRadioSlot({
-      stationId: station.id,
-      airDate: input.air_date,
-      airTime: input.air_time,
-      isAlcoholic: input.is_alcoholic,
-      timeSlots: slotDefinitions,
-      alcoholRules: alcoholDefinitions,
-    });
-
-    if (!resolvedSlot) {
+    if (!input.time_slot_id) {
       throw new RadioPricingError(
-        "No time slot matches the selected air date and air time.",
+        "Choose a time slot for this advert option.",
         "SLOT_UNAVAILABLE",
-        409
+        400
       );
     }
+    const selectedSlot = slotDefinitions.find(
+      (slot) => slot.id === input.time_slot_id
+    );
+    if (!selectedSlot) {
+      throw new RadioPricingError(
+        "The selected time slot does not exist.",
+        "SLOT_UNAVAILABLE",
+        404
+      );
+    }
+
+    resolvedSlot = { slot: selectedSlot, alcoholOverride: false };
   }
 
   const airDate = parseDateOnly(input.air_date);
   const effectiveFromFilter = { lte: airDate };
   const effectiveToFilter = { OR: [{ effectiveTo: null }, { effectiveTo: { gte: airDate } }] };
   const billingDayType: RadioDayType | null = isFlatByDay
-    ? dayTypeForDate(input.air_date)
+    ? input.day_type ?? dayTypeForDate(input.air_date)
     : resolvedSlot?.slot.dayType ?? null;
 
   const rates = await db.adRate.findMany({

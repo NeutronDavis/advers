@@ -17,7 +17,11 @@ import {
 } from "lucide-react";
 import { formatNaira } from "@/lib/format";
 import { isMp3Upload } from "@/lib/media";
-import type { RadioQuoteResult } from "@/lib/radio-pricing";
+import {
+  selectEffectiveRadioRate,
+  type RadioDayType,
+  type RadioQuoteResult,
+} from "@/lib/radio-pricing";
 import type { ChannelCatalogItem } from "@/lib/channels";
 import type { RadioClientStationDetail } from "@/server/data/radio";
 import {
@@ -69,11 +73,13 @@ export default function RadioStationBookingClient({
   );
   const [quantity, setQuantity] = useState("1");
   const [airDate, setAirDate] = useState(dateOnlyOffset(1));
-  const [airTime, setAirTime] = useState("09:00");
   const [isAlcoholic, setIsAlcoholic] = useState(false);
   const [selectedSurcharges, setSelectedSurcharges] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
   const [selectedSlotId, setSelectedSlotId] = useState("");
+  const [selectedDayType, setSelectedDayType] = useState<RadioDayType | null>(
+    null
+  );
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [uploadedAudio, setUploadedAudio] = useState<{
     id: string;
@@ -97,33 +103,91 @@ export default function RadioStationBookingClient({
 
   const availableSlots = useMemo(() => {
     if (!option || !category || isNoSlot || !airDate) return [];
-    const dayType = isoDayOfDateString(airDate) >= 6 ? "WEEKEND" : "WEEKDAY";
-    return station.timeSlots.filter((slot) => {
-      if (slot.dayType !== dayType) return false;
-      return station.rates.some(
+    return station.timeSlots.filter((slot) =>
+      station.rates.some(
         (rate) =>
           rate.optionId === option.id &&
           rate.timeSlotId === slot.id &&
           rate.effectiveFrom <= airDate &&
           (rate.effectiveTo === null || rate.effectiveTo >= airDate)
-      );
-    });
+      )
+    );
   }, [airDate, category, isNoSlot, option, station.rates, station.timeSlots]);
 
   const selectedSlot = availableSlots.find(
     (slot) => String(slot.id) === selectedSlotId
   );
 
+  const dayTypeOptions = useMemo<
+    Array<{ dayType: RadioDayType; label: string; price: string | null }>
+  >(() => {
+    if (!isFlatByDay || !option || !airDate) return [];
+    const rates = station.rates.map((rate) => ({
+      ...rate,
+      stationId: station.station.id,
+      isActive: true,
+      currency: "NGN",
+    }));
+    return (["WEEKDAY", "WEEKEND"] as const).map((dayType) => {
+      const rate = selectEffectiveRadioRate({
+        stationId: station.station.id,
+        optionId: option.id,
+        timeSlotId: null,
+        dayType,
+        airDate,
+        rates,
+      });
+      return {
+        dayType,
+        label:
+          dayType === "WEEKEND"
+            ? "Weekend (Sat–Sun)"
+            : "Weekday (Mon–Fri)",
+        price: rate ? rate.price.toString() : null,
+      };
+    });
+  }, [airDate, isFlatByDay, option, station.rates, station.station.id]);
+
+  useEffect(() => {
+    if (!isFlatByDay) {
+      setSelectedDayType(null);
+      return;
+    }
+    if (
+      selectedDayType &&
+      dayTypeOptions.some(
+        (item) => item.dayType === selectedDayType && item.price !== null
+      )
+    ) {
+      return;
+    }
+    const dayTypeFromDate =
+      isoDayOfDateString(airDate) >= 6 ? "WEEKEND" : "WEEKDAY";
+    const preferred =
+      dayTypeOptions.find(
+        (item) => item.dayType === dayTypeFromDate && item.price !== null
+      ) ?? dayTypeOptions.find((item) => item.price !== null);
+    setSelectedDayType(preferred ? preferred.dayType : null);
+  }, [airDate, dayTypeOptions, isFlatByDay, selectedDayType]);
+
   useEffect(() => {
     if (isNoSlot) {
       setSelectedSlotId("");
       return;
     }
-    if (!selectedSlotId || !availableSlots.some((slot) => String(slot.id) === selectedSlotId)) {
-      const first = availableSlots[0];
-      setSelectedSlotId(first ? String(first.id) : "");
+    if (
+      selectedSlotId &&
+      availableSlots.some((slot) => String(slot.id) === selectedSlotId)
+    ) {
+      return;
     }
-  }, [availableSlots, isNoSlot, selectedSlotId]);
+    const dayType =
+      isoDayOfDateString(airDate) >= 6 ? "WEEKEND" : "WEEKDAY";
+    const preferred =
+      availableSlots.find((slot) => slot.dayType === dayType) ??
+      availableSlots[0];
+    setSelectedSlotId(preferred ? String(preferred.id) : "");
+  }, [airDate, availableSlots, isNoSlot, selectedSlotId]);
 
   // Live quote request (debounced). The server recalculates again on submit.
   useEffect(() => {
@@ -132,7 +196,12 @@ export default function RadioStationBookingClient({
       setQuoteError(null);
       return;
     }
-    if (!isNoSlot && !airTime) {
+    if (isFlatByDay && !selectedDayType) {
+      setQuote(null);
+      setQuoteError(null);
+      return;
+    }
+    if (!isNoSlot && !selectedSlot) {
       setQuote(null);
       setQuoteError(null);
       return;
@@ -151,7 +220,8 @@ export default function RadioStationBookingClient({
             option_id: option.id,
             quantity: Number(quantity),
             air_date: airDate,
-            air_time: isNoSlot ? "00:00" : airTime,
+            time_slot_id: isNoSlot ? undefined : selectedSlot?.id,
+            day_type: isFlatByDay ? selectedDayType ?? undefined : undefined,
             is_alcoholic: isAlcoholic,
             surcharge_codes: selectedSurcharges,
           }),
@@ -183,11 +253,13 @@ export default function RadioStationBookingClient({
     };
   }, [
     airDate,
-    airTime,
     isAlcoholic,
+    isFlatByDay,
     isNoSlot,
     option,
     quantity,
+    selectedDayType,
+    selectedSlot,
     selectedSurcharges,
     station.station.id,
   ]);
@@ -207,9 +279,9 @@ export default function RadioStationBookingClient({
     setAudioFile(file);
   };
 
-  const handleSlotSelect = (slotId: number, startTime: string) => {
+  const handleSlotSelect = (slotId: number) => {
     setSelectedSlotId(String(slotId));
-    setAirTime(startTime);
+    setFormError(null);
   };
 
   const toggleSurcharge = (code: string) => {
@@ -230,9 +302,21 @@ export default function RadioStationBookingClient({
       setFormError(quoteError || "Wait for a valid quote before submitting.");
       return;
     }
-    if (selectedSlot && quote.resolvedSlot && !quote.resolvedSlot.alcoholOverride && quote.resolvedSlot.id !== selectedSlot.id) {
+    if (isFlatByDay && !selectedDayType) {
+      setFormError("Choose weekday or weekend pricing.");
+      return;
+    }
+    if (!isNoSlot && !selectedSlot) {
+      setFormError("Choose a time slot.");
+      return;
+    }
+    if (
+      selectedSlot &&
+      quote.resolvedSlot &&
+      quote.resolvedSlot.id !== selectedSlot.id
+    ) {
       setFormError(
-        "The selected air time falls outside the selected time slot. Choose a time inside the slot or select the correct slot."
+        "The quote does not match the selected time slot. Wait for the quote to refresh or reselect the slot."
       );
       return;
     }
@@ -260,7 +344,8 @@ export default function RadioStationBookingClient({
         option_id: option.id,
         quantity: Number(quantity),
         air_date: airDate,
-        air_time: isNoSlot ? "00:00" : airTime,
+        time_slot_id: isNoSlot ? undefined : selectedSlot?.id,
+        day_type: isFlatByDay ? selectedDayType ?? undefined : undefined,
         is_alcoholic: isAlcoholic,
         surcharge_codes: selectedSurcharges,
         notes: notes.trim() || undefined,
@@ -412,19 +497,87 @@ export default function RadioStationBookingClient({
                 </label>
               </div>
 
-              {isNoSlot ? (
+              {isFlatByDay ? (
+                <div className="space-y-3">
+                  <div>
+                    <div className="text-[11px] font-bold text-[var(--portal-body)] mb-2 flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[var(--portal-gold-ink)]" />
+                      Choose weekday or weekend flat price
+                    </div>
+                    <p className="text-[10px] text-[var(--portal-muted)] mb-2">
+                      Weekday (Mon–Fri) and Weekend (Sat–Sun) each have their own
+                      flat price. Choose the rate for this booking; the station
+                      will confirm the exact air time later.
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {dayTypeOptions.map((item) => {
+                        const available = item.price !== null;
+                        const selected = selectedDayType === item.dayType;
+                        return (
+                          <button
+                            key={item.dayType}
+                            type="button"
+                            disabled={!available}
+                            onClick={() => {
+                              setSelectedDayType(item.dayType);
+                              setFormError(null);
+                            }}
+                            className={`p-3 rounded-2xl border text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                              selected
+                                ? "border-[var(--portal-gold)] bg-[var(--portal-gold-soft)]"
+                                : "border-[var(--portal-line)] hover:border-[var(--portal-gold-border)] bg-[var(--portal-surface)]"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-bold text-[var(--portal-ink)]">
+                                {item.label}
+                              </span>
+                              <span className="text-[11px] font-mono font-bold text-[var(--portal-ink)]">
+                                {item.price !== null
+                                  ? money(item.price)
+                                  : "Unavailable"}
+                              </span>
+                            </div>
+                            <div className="text-[10px] text-[var(--portal-muted)] mt-0.5">
+                              {item.dayType === "WEEKEND"
+                                ? "Saturday & Sunday"
+                                : "Monday to Friday"}{" "}
+                              · Flat price
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {selectedDayType && (
+                      <div className="text-[11px] text-[var(--portal-muted)] mt-2">
+                        Selected rate:{" "}
+                        {selectedDayType === "WEEKEND"
+                          ? "Weekend (Sat–Sun)"
+                          : "Weekday (Mon–Fri)"}{" "}
+                        flat price
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : isNoSlot ? (
                 <div className="p-3 rounded-2xl bg-[var(--portal-soft)] text-[11px] text-[var(--portal-body)]">
-                  {isFlatByDay
-                    ? "This category is priced by day type (weekday or weekend). No time slot is required; the rate for the selected air date's day type is used."
-                    : "This category is priced as a flat item. No time slot is required; the active flat rate for the selected air date is used."}
+                  This category is priced as a flat item. No time slot is
+                  required; the active flat rate for the selected air date is
+                  used.
                 </div>
               ) : (
                 <div className="space-y-3">
                   <div>
                     <div className="text-[11px] font-bold text-[var(--portal-body)] mb-2 flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-[var(--portal-gold-ink)]" />
-                      Available time slots (only slots with an active rate for this option)
+                      Available time slots (all slots with an active rate for this
+                      option)
                     </div>
+                    <p className="text-[10px] text-[var(--portal-muted)] mb-2">
+                      Weekday and Weekend slots are both shown. Selecting a slot
+                      prices that slot; the station will confirm the exact air
+                      time later.
+                    </p>
                     {availableSlots.length === 0 ? (
                       <div className="p-4 rounded-2xl bg-[var(--portal-soft)] text-xs text-[var(--portal-muted)]">
                         No time slots have an active rate for this option on the
@@ -449,7 +602,7 @@ export default function RadioStationBookingClient({
                             <button
                               key={slot.id}
                               type="button"
-                              onClick={() => handleSlotSelect(slot.id, slot.startTime)}
+                              onClick={() => handleSlotSelect(slot.id)}
                               className={`p-3 rounded-2xl border text-left transition-colors ${
                                 selected
                                   ? "border-[var(--portal-gold)] bg-[var(--portal-gold-soft)]"
@@ -457,11 +610,24 @@ export default function RadioStationBookingClient({
                               }`}
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-xs font-bold text-[var(--portal-ink)]">
-                                  {slot.name}
+                                <span className="flex items-center gap-1.5 min-w-0">
+                                  <span className="text-xs font-bold text-[var(--portal-ink)] truncate">
+                                    {slot.name}
+                                  </span>
+                                  <span
+                                    className={`badge badge-xs font-bold shrink-0 ${
+                                      slot.dayType === "WEEKEND"
+                                        ? "badge-secondary badge-soft"
+                                        : "badge-ghost"
+                                    }`}
+                                  >
+                                    {slot.dayType === "WEEKEND"
+                                      ? "Weekend"
+                                      : "Weekday"}
+                                  </span>
                                 </span>
                                 {activeRate && (
-                                  <span className="text-[11px] font-mono font-bold text-[var(--portal-ink)]">
+                                  <span className="text-[11px] font-mono font-bold text-[var(--portal-ink)] shrink-0">
                                     {money(activeRate.price)}
                                   </span>
                                 )}
@@ -476,21 +642,11 @@ export default function RadioStationBookingClient({
                       </div>
                     )}
                   </div>
-                  <label className="form-control max-w-xs">
-                    <span className="label-text text-[11px] font-bold text-[var(--portal-body)]">
-                      Air time
-                    </span>
-                    <input
-                      type="time"
-                      value={airTime}
-                      onChange={(event) => setAirTime(event.target.value)}
-                      className="input input-bordered w-full bg-[var(--surface-input)] border-[var(--portal-line)] text-xs h-11 rounded-xl"
-                    />
-                  </label>
                   {selectedSlot && (
                     <div className="text-[11px] text-[var(--portal-muted)]">
-                      Selected slot: {selectedSlot.name} ({selectedSlot.startTime}–
-                      {selectedSlot.endTime})
+                      Selected slot: {selectedSlot.name} (
+                      {selectedSlot.dayType === "WEEKEND" ? "Weekend" : "Weekday"},{" "}
+                      {selectedSlot.startTime}–{selectedSlot.endTime})
                     </div>
                   )}
                 </div>
@@ -508,8 +664,9 @@ export default function RadioStationBookingClient({
                     <span className="font-bold text-[var(--portal-ink)]">
                       Alcoholic brand
                     </span>{" "}
-                    — weekday ads aired 8:00 PM–12:00 AM are charged at the
-                    configured alcohol-rule slot rate.
+                    — flag this booking for station compliance. The selected
+                    time slot's rate applies; the station will confirm the exact
+                    air time.
                   </span>
                 </label>
 

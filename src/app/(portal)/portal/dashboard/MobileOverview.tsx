@@ -9,16 +9,11 @@ import {
   History,
   Megaphone,
   RefreshCw,
-  Sparkles,
 } from "lucide-react";
 import PromoCarousel from "@/components/portal/overview/PromoCarousel";
-import AccountSummaryCards from "@/components/portal/overview/AccountSummaryCards";
-import AdBoostersPreview from "@/components/portal/overview/AdBoostersPreview";
 import CampaignChannelsGrid from "@/components/portal/overview/CampaignChannelsGrid";
 import RecentCampaignsList from "@/components/portal/overview/RecentCampaignsList";
 import type { AdversPostView } from "@/server/data/posts";
-import type { BoosterPreviewItem } from "@/server/data/booster";
-import type { WalletSummary } from "@/server/data/wallet";
 
 function SectionHeader({
   title,
@@ -52,12 +47,8 @@ function SectionHeader({
 
 export default function MobileOverview({
   posts,
-  boosterPreviews,
-  walletSummary,
 }: {
   posts: AdversPostView[];
-  boosterPreviews: BoosterPreviewItem[];
-  walletSummary: WalletSummary;
 }) {
   const router = useRouter();
   const { campaigns, openCreateModal } = useCampaign();
@@ -95,27 +86,12 @@ export default function MobileOverview({
       <PromoCarousel posts={posts} />
 
       <section>
-        <AccountSummaryCards walletSummary={walletSummary} />
-      </section>
-
-      <section>
-        <SectionHeader
-          title="AdBoosters"
-          icon={<Sparkles className="w-3.5 h-3.5" />}
-          viewAllHref="/portal/adboosters"
-        />
-        <AdBoostersPreview boosters={boosterPreviews} />
-      </section>
-
-      <section>
         <SectionHeader
           title="Campaign Channels"
           icon={<Megaphone className="w-3.5 h-3.5" />}
           viewAllHref="/portal/explore"
         />
-        <CampaignChannelsGrid
-          onChannelSelect={(channelLabel) => openCreateModal(channelLabel)}
-        />
+        <CampaignChannelsGrid />
       </section>
 
       <section>

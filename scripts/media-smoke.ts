@@ -2,8 +2,8 @@
  * Phase 5 media smoke test.
  *
  * Usage: npm run media:smoke
- * Generates a small PNG, stores it through the local driver, inspects it and
- * creates a MediaAsset, then removes everything.
+ * Generates a small PNG, uploads it through the Cloudinary storage driver,
+ * inspects it and creates a MediaAsset, then removes everything.
  */
 import { createHash } from "crypto";
 import sharp from "sharp";

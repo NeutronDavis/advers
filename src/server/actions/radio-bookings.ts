@@ -231,7 +231,9 @@ export async function createRadioBookingAction(
           budget: budgetNaira,
           currency: quote.currency,
           budgetMinor: totalMinor,
-          duration: `${data.quantity} × ${context.option.label} · ${data.air_date} ${data.air_time}`,
+          duration: `${data.quantity} × ${context.option.label}${
+            context.timeSlot ? ` · ${context.timeSlot.name}` : ""
+          } · ${data.air_date}`,
           startDate: airDate,
           endDate: airDate,
           creativeAssetUrl: mediaAsset?.url ?? null,
@@ -240,7 +242,7 @@ export async function createRadioBookingAction(
           targetAudience: context.station.reachNote || null,
           notes:
             data.notes?.trim() ||
-            `Radio booking submitted for ${context.station.name} on ${data.air_date} at ${data.air_time}.`,
+            `Radio booking submitted for ${context.station.name} on ${data.air_date}.`,
           channelConfigJson: JSON.stringify({
             type: "RADIO_BOOKING",
             station: context.station,
@@ -249,7 +251,6 @@ export async function createRadioBookingAction(
             timeSlot: context.timeSlot,
             dayType: context.dayType,
             airDate: data.air_date,
-            airTime: data.air_time,
             quantity: data.quantity,
             isAlcoholic: data.is_alcoholic,
             surchargeCodes: data.surcharge_codes,
@@ -269,7 +270,6 @@ export async function createRadioBookingAction(
           optionId: context.option.id,
           timeSlotId: context.timeSlot?.id ?? null,
           airDate,
-          airTime: data.air_time,
           quantity: data.quantity,
           isAlcoholic: data.is_alcoholic,
           status: "IN_REVIEW",
@@ -312,7 +312,7 @@ export async function createRadioBookingAction(
             stationId: context.station.id,
             optionId: context.option.id,
             airDate: data.air_date,
-            airTime: data.air_time,
+            timeSlotId: context.timeSlot?.id ?? null,
             mediaAssetId: mediaAsset?.id ?? null,
           }),
         },

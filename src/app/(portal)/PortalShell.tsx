@@ -12,7 +12,6 @@ import {
   Wallet,
   Headphones,
   Bell,
-  Plus,
   LogOut,
   Settings,
   Building2,
@@ -50,7 +49,7 @@ export default function PortalShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const { openCreateModal, toastMessage } = useCampaign();
+  const { toastMessage } = useCampaign();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -123,12 +122,6 @@ export default function PortalShell({
   const mobileDockTabs = [
     { label: "Home", href: "/portal/dashboard", icon: Home },
     { label: "Campaigns", href: "/portal/campaigns", icon: Layers },
-    {
-      label: "Create",
-      href: "#create",
-      icon: Plus,
-      isAction: true,
-    },
     { label: "Explore", href: "/portal/explore", icon: Compass },
     { label: "More", href: "#more", icon: MoreHorizontal, isMore: true },
   ];
@@ -405,7 +398,7 @@ export default function PortalShell({
       >
         {mobileDockTabs.map((tab) => {
           const Icon = tab.icon;
-          const active = !tab.isAction && !tab.isMore && pathname === tab.href;
+          const active = !tab.isMore && pathname === tab.href;
 
           if (tab.isMore) {
             return (
@@ -418,24 +411,6 @@ export default function PortalShell({
               >
                 <Icon className="w-5 h-5" aria-hidden />
                 <span className="dock-label text-[10px]">{tab.label}</span>
-              </button>
-            );
-          }
-
-          if (tab.isAction) {
-            return (
-              <button
-                key={tab.label}
-                type="button"
-                onClick={() => openCreateModal()}
-                className="flex flex-col items-center justify-center text-[var(--portal-obsidian)]"
-              >
-                <div className="w-10 h-10 -mt-3.5 rounded-full bg-[var(--portal-gold)] text-[var(--portal-obsidian)] flex items-center justify-center shadow-lg">
-                  <Plus className="w-6 h-6 stroke-[2.5]" />
-                </div>
-                <span className="dock-label text-[10px] font-black text-[var(--portal-obsidian)] mt-0.5">
-                  Create
-                </span>
               </button>
             );
           }

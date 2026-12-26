@@ -73,7 +73,7 @@ export interface ModerationCampaign {
     optionLabel: string;
     timeSlotName: string | null;
     airDate: string;
-    airTime: string;
+    airTime: string | null;
     quantity: number;
     isAlcoholic: boolean;
     status: string;
@@ -445,7 +445,10 @@ export default function ModerationClient({
                           Schedule &amp; quantity
                         </div>
                         <div className="font-bold text-base-content mt-0.5">
-                          {campaign.radioBooking.airDate} at {campaign.radioBooking.airTime}
+                          {campaign.radioBooking.airDate}
+                          {campaign.radioBooking.airTime
+                            ? ` at ${campaign.radioBooking.airTime}`
+                            : " · time provided by station"}
                         </div>
                         <div className="text-[11px] text-base-content/60">
                           Qty {campaign.radioBooking.quantity} ·{" "}

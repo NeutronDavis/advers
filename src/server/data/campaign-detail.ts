@@ -19,7 +19,7 @@ export interface CampaignDetailRadioBooking {
   timeSlotStart: string | null;
   timeSlotEnd: string | null;
   airDate: string;
-  airTime: string;
+  airTime: string | null;
   quantity: number;
   isAlcoholic: boolean;
   slotWasAlcoholOverride: boolean;
@@ -204,7 +204,7 @@ export async function getCampaignDetail(
             ? formatTimeHHMM(prismaTimeToHHMM(campaign.radioBooking.timeSlot.endTime))
             : null,
           airDate: formatDateOnly(campaign.radioBooking.airDate),
-          airTime: campaign.radioBooking.airTime,
+          airTime: campaign.radioBooking.airTime ?? null,
           quantity: campaign.radioBooking.quantity,
           isAlcoholic: campaign.radioBooking.isAlcoholic,
           slotWasAlcoholOverride: campaign.radioBooking.slotWasAlcoholOverride,

@@ -197,7 +197,8 @@ export default function RadioBookingsPanel({
                   Schedule
                 </div>
                 <div className="font-bold text-base-content">
-                  {booking.airDate} at {booking.airTime}
+                  {booking.airDate}
+                  {booking.airTime ? ` at ${booking.airTime}` : ""}
                 </div>
                 <div className="text-[11px] text-base-content/60">
                   Slot: {booking.timeSlotName || "Flat / no time slot"}
@@ -205,6 +206,11 @@ export default function RadioBookingsPanel({
                     ? " (alcohol override applied)"
                     : ""}
                 </div>
+                {!booking.airTime && (
+                  <div className="text-[11px] text-base-content/60">
+                    Air time: Provided by station
+                  </div>
+                )}
                 <div className="text-[11px] text-base-content/60">
                   {booking.isAlcoholic ? "Alcoholic brand" : "Non-alcoholic brand"}
                 </div>

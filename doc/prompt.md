@@ -115,3 +115,16 @@ Ask me before changing the schema. If something is unclear, ask instead of guess
 - At the admin app, the `/admin/radio` screen in the Rate Matrix tab. The Live Appearance(FLAT) category is not Flat totally, is has a price diffrent in Weekday and Weekend for it's bothe time slot
 
 - At the `/portal/channels/fm-radio` page are the list of the radio stations. To make things looks seamlessly siple for the users, when a radio station is clicked, it should display all the categorys in a card, and since some category have diffrent parameters this will be so nice, so doing this, when a category is cliked it should open another page showing the parameters belonging to that category for booking also note that each booking should have an optional field for media submission for the radio booking and they should be mp3 formart
+
+- i noticed that at the `/portal/channels/fm-radio/1/hype` page for instace the at the `Available time slots (only slots with an active rate for this option)` section, only the `Weekend` that is displaying, the rest is not showing. whay is it like that?
+- i will like all the time slot for the selected radio advertising category to be displayed if they have value
+
+- for category with price model `FLAT_BY_DAY(seperate weekday & weekend prices, no slot)` option the options shoud show in the `/portal/channels/fm-radio/1/live_appearance` page for instace. Instead of showing `This category is priced by day type (weekday or weekend). No time slot is required; the rate for the selected air date's day type is used.`, display the weekday and weekend for selection by the client becasue each has it own flat price 
+
+- on the mobile view for the client, there are things i want to take off, first when click of any on any campaign channel it should take the user to the channel view page to see all the company that is doing that same advert just like it's done on the window view 
+
+- i want every media upload to be saved into cloudinary and the media url should be stored in the database 
+1. Cloud name: dv9a7vum
+2. API Secret: JZ6M-GfID2l_HiVWN69d8Gnj2A0
+3. API Key: 178438799816251
+4. Key Name: advers
