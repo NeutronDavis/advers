@@ -80,6 +80,7 @@ export const radioCategorySchema = z.object({
     .regex(RADIO_CODE_REGEX, "Use uppercase letters, numbers or underscores.")
     .transform((value) => value.toUpperCase()),
   name: z.string().trim().min(1, "Category name is required.").max(100),
+  description: z.string().trim().max(500).nullable().optional(),
   unitLabel: z.string().trim().max(20).nullable().optional(),
   pricingMode: z.enum(["TIMED", "FLAT", "FLAT_BY_DAY"]),
   sortOrder: z.coerce.number().int().min(0).optional().default(0),

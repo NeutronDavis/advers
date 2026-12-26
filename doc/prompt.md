@@ -128,3 +128,6 @@ Ask me before changing the schema. If something is unclear, ask instead of guess
 2. API Secret: JZ6M-GfID2l_HiVWN69d8Gnj2A0
 3. API Key: 178438799816251
 4. Key Name: advers
+
+
+- on the `/portal/channels/fm-radio/1` page for instace the radio category lists, dont display the category item only display a discription for those category

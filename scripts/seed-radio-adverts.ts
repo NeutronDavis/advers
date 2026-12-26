@@ -66,22 +66,113 @@ export async function seedRadioAdverts(prisma: PrismaClient): Promise<void> {
   const categorySeed: Array<{
     code: string;
     name: string;
+    description: string;
     unitLabel: string | null;
     pricingMode: RadioPricingMode;
     sortOrder: number;
   }> = [
-    { code: "SPOT", name: "Spot", unitLabel: "secs", pricingMode: "TIMED", sortOrder: 1 },
-    { code: "HYPE", name: "Hype", unitLabel: "mins", pricingMode: "TIMED", sortOrder: 2 },
-    { code: "SPONSORSHIP", name: "Program Sponsorship", unitLabel: "mins", pricingMode: "TIMED", sortOrder: 3 },
-    { code: "PRERECORDED", name: "Pre-recorded Program", unitLabel: "mins", pricingMode: "TIMED", sortOrder: 4 },
-    { code: "ANNOUNCEMENT", name: "Announcement", unitLabel: "words", pricingMode: "TIMED", sortOrder: 5 },
-    { code: "LIVE_APPEARANCE", name: "Live Appearance", unitLabel: "mins", pricingMode: "FLAT_BY_DAY", sortOrder: 6 },
-    { code: "TIME_CHECK", name: "Time Check", unitLabel: null, pricingMode: "FLAT", sortOrder: 7 },
-    { code: "NEWS_MENTION", name: "News Mention", unitLabel: null, pricingMode: "FLAT", sortOrder: 8 },
-    { code: "NEWS_COVERAGE", name: "News Coverage", unitLabel: null, pricingMode: "FLAT", sortOrder: 9 },
-    { code: "OUTDOOR_BC", name: "Outdoor Broadcast", unitLabel: "per hour", pricingMode: "FLAT", sortOrder: 10 },
-    { code: "JINGLE_PROD", name: "Jingle Production", unitLabel: null, pricingMode: "FLAT", sortOrder: 11 },
-    { code: "OBITUARY", name: "Obituary Jingle", unitLabel: null, pricingMode: "FLAT", sortOrder: 12 },
+    {
+      code: "SPOT",
+      name: "Spot",
+      description:
+        "Short recorded radio commercials aired as 15, 30, 45 or 60 second spots.",
+      unitLabel: "secs",
+      pricingMode: "TIMED",
+      sortOrder: 1,
+    },
+    {
+      code: "HYPE",
+      name: "Hype",
+      description:
+        "Energetic live hype mentions delivered by an on-air presenter.",
+      unitLabel: "mins",
+      pricingMode: "TIMED",
+      sortOrder: 2,
+    },
+    {
+      code: "SPONSORSHIP",
+      name: "Program Sponsorship",
+      description:
+        "Brand sponsorship of a radio programme or show segment.",
+      unitLabel: "mins",
+      pricingMode: "TIMED",
+      sortOrder: 3,
+    },
+    {
+      code: "PRERECORDED",
+      name: "Pre-recorded Program",
+      description:
+        "Pre-recorded sponsored programme content supplied by the advertiser.",
+      unitLabel: "mins",
+      pricingMode: "TIMED",
+      sortOrder: 4,
+    },
+    {
+      code: "ANNOUNCEMENT",
+      name: "Announcement",
+      description:
+        "Community or public announcements read by an on-air presenter.",
+      unitLabel: "words",
+      pricingMode: "TIMED",
+      sortOrder: 5,
+    },
+    {
+      code: "LIVE_APPEARANCE",
+      name: "Live Appearance",
+      description:
+        "Live interview, guest appearance or branded segment with an on-air presenter, priced per weekday or weekend.",
+      unitLabel: "mins",
+      pricingMode: "FLAT_BY_DAY",
+      sortOrder: 6,
+    },
+    {
+      code: "TIME_CHECK",
+      name: "Time Check",
+      description: "Branded time check read at the top of the hour.",
+      unitLabel: null,
+      pricingMode: "FLAT",
+      sortOrder: 7,
+    },
+    {
+      code: "NEWS_MENTION",
+      name: "News Mention",
+      description: "Brand mention within a station news bulletin.",
+      unitLabel: null,
+      pricingMode: "FLAT",
+      sortOrder: 8,
+    },
+    {
+      code: "NEWS_COVERAGE",
+      name: "News Coverage",
+      description: "News coverage or report featuring the brand or event.",
+      unitLabel: null,
+      pricingMode: "FLAT",
+      sortOrder: 9,
+    },
+    {
+      code: "OUTDOOR_BC",
+      name: "Outdoor Broadcast",
+      description: "Outdoor broadcast or live activation coverage per hour.",
+      unitLabel: "per hour",
+      pricingMode: "FLAT",
+      sortOrder: 10,
+    },
+    {
+      code: "JINGLE_PROD",
+      name: "Jingle Production",
+      description: "Custom jingle or audio creative production by the station.",
+      unitLabel: null,
+      pricingMode: "FLAT",
+      sortOrder: 11,
+    },
+    {
+      code: "OBITUARY",
+      name: "Obituary Jingle",
+      description: "Obituary announcement jingle read on air.",
+      unitLabel: null,
+      pricingMode: "FLAT",
+      sortOrder: 12,
+    },
   ];
 
   const categories = new Map<string, { id: number; pricingMode: RadioPricingMode }>();
@@ -92,6 +183,7 @@ export async function seedRadioAdverts(prisma: PrismaClient): Promise<void> {
         category.code === "LIVE_APPEARANCE"
           ? {
               name: category.name,
+              description: category.description,
               unitLabel: category.unitLabel,
               pricingMode: category.pricingMode,
               sortOrder: category.sortOrder,
@@ -99,6 +191,10 @@ export async function seedRadioAdverts(prisma: PrismaClient): Promise<void> {
             }
           : {},
       create: { ...category, isActive: true },
+    });
+    await prisma.adCategory.updateMany({
+      where: { code: category.code, description: null },
+      data: { description: category.description },
     });
     categories.set(record.code, {
       id: record.id,

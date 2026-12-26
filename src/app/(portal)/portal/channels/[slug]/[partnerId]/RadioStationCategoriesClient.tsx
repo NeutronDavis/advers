@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -10,78 +10,8 @@ import {
   Radio,
   ShieldCheck,
 } from "lucide-react";
-import { formatNaira } from "@/lib/format";
-import {
-  formatDateOnly,
-  selectEffectiveRadioRate,
-  type RadioDayType,
-} from "@/lib/radio-pricing";
 import type { ChannelCatalogItem } from "@/lib/channels";
-import type {
-  RadioClientCategoryView,
-  RadioClientStationDetail,
-} from "@/server/data/radio";
-
-function todayDateOnly(): string {
-  const now = new Date();
-  return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(
-    2,
-    "0"
-  )}-${String(now.getUTCDate()).padStart(2, "0")}`;
-}
-
-function money(value: string | null): string {
-  if (!value) return "—";
-  const numeric = Number(value);
-  return formatNaira(Number.isFinite(numeric) ? numeric : 0);
-}
-
-function pricingModeLabel(mode: RadioClientCategoryView["pricingMode"]): string {
-  if (mode === "TIMED") return "Time-slot pricing";
-  if (mode === "FLAT_BY_DAY") return "Weekday & weekend pricing";
-  return "Flat pricing";
-}
-
-function activeFlatPrice(
-  station: RadioClientStationDetail,
-  optionId: number,
-  dayType: RadioDayType | null,
-  dateStr: string
-): string | null {
-  const rate = selectEffectiveRadioRate({
-    stationId: station.station.id,
-    optionId,
-    timeSlotId: null,
-    dayType,
-    airDate: dateStr,
-    rates: station.rates.map((rate) => ({
-      ...rate,
-      stationId: station.station.id,
-      isActive: true,
-      currency: "NGN",
-    })),
-  });
-  return rate ? rate.price.toString() : null;
-}
-
-function activeMinTimedPrice(
-  station: RadioClientStationDetail,
-  optionId: number,
-  dateStr: string
-): string | null {
-  const prices = station.rates
-    .filter(
-      (rate) =>
-        rate.optionId === optionId &&
-        rate.timeSlotId !== null &&
-        rate.effectiveFrom <= dateStr &&
-        (rate.effectiveTo === null || rate.effectiveTo >= dateStr)
-    )
-    .map((rate) => Number(rate.price))
-    .filter((value) => Number.isFinite(value));
-  if (prices.length === 0) return null;
-  return String(Math.min(...prices));
-}
+import type { RadioClientStationDetail } from "@/server/data/radio";
 
 export default function RadioStationCategoriesClient({
   channel,
@@ -90,8 +20,6 @@ export default function RadioStationCategoriesClient({
   channel: ChannelCatalogItem;
   station: RadioClientStationDetail;
 }) {
-  const today = useMemo(() => formatDateOnly(todayDateOnly()), []);
-
   return (
     <div className="space-y-6">
       <Link
@@ -157,91 +85,14 @@ export default function RadioStationCategoriesClient({
                 href={href}
                 className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] hover:border-[var(--portal-gold)] rounded-3xl p-5 shadow-xs transition-all space-y-4 group"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-base font-black text-[var(--portal-ink)] group-hover:text-[var(--portal-gold-ink)] transition-colors">
-                      {category.name}
-                    </h2>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--portal-muted)] mt-1">
-                      {pricingModeLabel(category.pricingMode)}
-                      {category.unitLabel ? ` · billed per ${category.unitLabel}` : ""}
-                    </div>
-                  </div>
-                  <span className="badge badge-xs badge-success badge-soft font-bold">
-                    {category.options.length} option
-                    {category.options.length === 1 ? "" : "s"}
-                  </span>
-                </div>
-
                 <div className="space-y-2">
-                  {category.options.map((option) => {
-                    const optionPrices =
-                      category.pricingMode === "FLAT"
-                        ? [
-                            {
-                              label: "Flat",
-                              price: activeFlatPrice(
-                                station,
-                                option.id,
-                                null,
-                                today
-                              ),
-                            },
-                          ]
-                        : category.pricingMode === "FLAT_BY_DAY"
-                          ? [
-                              {
-                                label: "Weekday",
-                                price: activeFlatPrice(
-                                  station,
-                                  option.id,
-                                  "WEEKDAY",
-                                  today
-                                ),
-                              },
-                              {
-                                label: "Weekend",
-                                price: activeFlatPrice(
-                                  station,
-                                  option.id,
-                                  "WEEKEND",
-                                  today
-                                ),
-                              },
-                            ]
-                          : [
-                              {
-                                label: "From",
-                                price: activeMinTimedPrice(
-                                  station,
-                                  option.id,
-                                  today
-                                ),
-                              },
-                            ];
-                    return (
-                      <div
-                        key={option.id}
-                        className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-[var(--portal-soft)] text-[11px]"
-                      >
-                        <span className="font-bold text-[var(--portal-ink)]">
-                          {option.label}
-                        </span>
-                        <span className="flex flex-wrap items-center justify-end gap-x-2 gap-y-0.5 font-mono text-[10px] text-[var(--portal-body)]">
-                          {optionPrices.map((item) => (
-                            <span key={item.label}>
-                              <span className="text-[var(--portal-muted)]">
-                                {item.label}:
-                              </span>{" "}
-                              <span className="font-bold text-[var(--portal-ink)]">
-                                {money(item.price)}
-                              </span>
-                            </span>
-                          ))}
-                        </span>
-                      </div>
-                    );
-                  })}
+                  <h2 className="text-base font-black text-[var(--portal-ink)] group-hover:text-[var(--portal-gold-ink)] transition-colors">
+                    {category.name}
+                  </h2>
+                  <p className="text-xs text-[var(--portal-body)] leading-relaxed">
+                    {category.description ||
+                      "Choose this category to view booking options and pricing."}
+                  </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-[var(--portal-line-soft)]">

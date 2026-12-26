@@ -481,6 +481,7 @@ test("validation accepts FLAT_BY_DAY categories, day-type rate cells and media a
     radioCategorySchema.safeParse({
       code: "LIVE_APPEARANCE",
       name: "Live Appearance",
+      description: "Live interview or guest appearance.",
       unitLabel: "mins",
       pricingMode: "FLAT_BY_DAY",
     }).success,

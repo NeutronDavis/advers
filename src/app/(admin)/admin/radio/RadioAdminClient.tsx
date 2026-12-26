@@ -60,6 +60,7 @@ const EMPTY_CATEGORY = {
   id: undefined as number | undefined,
   code: "",
   name: "",
+  description: "",
   unitLabel: "",
   pricingMode: "TIMED" as "TIMED" | "FLAT" | "FLAT_BY_DAY",
   sortOrder: "0",
@@ -616,6 +617,7 @@ export default function RadioAdminClient({
                       id: categoryForm.id,
                       code: categoryForm.code,
                       name: categoryForm.name,
+                      description: categoryForm.description || null,
                       unitLabel: categoryForm.unitLabel || null,
                       pricingMode: categoryForm.pricingMode,
                       sortOrder: Number(categoryForm.sortOrder || 0),
@@ -653,6 +655,18 @@ export default function RadioAdminClient({
                   onChange={(e) => setCategoryForm({ ...categoryForm, unitLabel: e.target.value })}
                   placeholder="secs / mins / words"
                   className={INPUT}
+                />
+              </label>
+              <label className="form-control sm:col-span-3">
+                <span className="label-text text-[11px] font-bold">Description</span>
+                <textarea
+                  value={categoryForm.description}
+                  onChange={(e) =>
+                    setCategoryForm({ ...categoryForm, description: e.target.value })
+                  }
+                  rows={2}
+                  placeholder="Short description shown to clients on the station category card"
+                  className="textarea textarea-bordered text-xs rounded-lg bg-[var(--surface-input)] w-full"
                 />
               </label>
               <label className="form-control">
@@ -733,6 +747,11 @@ export default function RadioAdminClient({
                     {category.sortOrder} · {category.options.length} option
                     {category.options.length === 1 ? "" : "s"}
                   </div>
+                  {category.description && (
+                    <p className="text-[11px] text-base-content/70 mt-1 max-w-2xl">
+                      {category.description}
+                    </p>
+                  )}
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span
@@ -749,6 +768,7 @@ export default function RadioAdminClient({
                         id: category.id,
                         code: category.code,
                         name: category.name,
+                        description: category.description || "",
                         unitLabel: category.unitLabel || "",
                         pricingMode: category.pricingMode,
                         sortOrder: String(category.sortOrder),

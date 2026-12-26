@@ -29,6 +29,7 @@ export interface RadioClientCategoryView {
   id: number;
   code: string;
   name: string;
+  description: string | null;
   unitLabel: string | null;
   pricingMode: RadioPricingMode;
   sortOrder: number;
@@ -151,6 +152,7 @@ export async function getRadioStationCatalogForClient(
       id: category.id,
       code: category.code,
       name: category.name,
+      description: category.description ?? null,
       unitLabel: category.unitLabel,
       pricingMode: category.pricingMode as RadioPricingMode,
       sortOrder: category.sortOrder,
@@ -225,6 +227,7 @@ export interface AdminRadioCategoryView {
   id: number;
   code: string;
   name: string;
+  description: string | null;
   unitLabel: string | null;
   pricingMode: RadioPricingMode;
   sortOrder: number;
@@ -455,6 +458,7 @@ export async function getAdminRadioData(): Promise<AdminRadioData> {
       id: category.id,
       code: category.code,
       name: category.name,
+      description: category.description ?? null,
       unitLabel: category.unitLabel,
       pricingMode: category.pricingMode as RadioPricingMode,
       sortOrder: category.sortOrder,

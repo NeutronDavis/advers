@@ -2009,6 +2009,7 @@ model AdCategory {
   id                Int               @id @default(autoincrement())
   code              String            @unique @db.VarChar(30)
   name              String            @db.VarChar(100)
+  description       String?           @db.Text
   unitLabel         String?           @db.VarChar(20) @map("unit_label")
   pricingMode       RadioPricingMode  @map("pricing_mode")
   sortOrder         Int               @default(0) @map("sort_order")

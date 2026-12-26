@@ -192,6 +192,7 @@ export async function saveRadioCategoryAction(input: unknown): Promise<RadioAdmi
     const payload = {
       code: data.code,
       name: data.name,
+      description: data.description?.trim() ? data.description.trim() : null,
       unitLabel: data.unitLabel?.trim() ? data.unitLabel.trim() : null,
       pricingMode: data.pricingMode,
       sortOrder: data.sortOrder ?? 0,
