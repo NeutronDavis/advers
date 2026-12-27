@@ -32,13 +32,12 @@ export default function DesktopDashboard({
 }: {
   posts: AdversPostView[];
 }) {
-  const { campaigns, openCreateModal } = useCampaign();
+  const { campaigns } = useCampaign();
   const [searchQuery, setSearchQuery] = useState("");
 
   const totalCampaignsCount = campaigns.length;
   const activeCampaignsCount = campaigns.filter((c) => c.status === "ACTIVE").length;
   const inReviewCount = campaigns.filter((c) => c.status === "IN_REVIEW").length;
-  const totalSpend = campaigns.reduce((acc, curr) => acc + curr.budget, 0);
   const currentMonth = new Date().toISOString().slice(0, 7);
   const campaignsThisMonth = campaigns.filter((c) =>
     c.createdAt.startsWith(currentMonth)
@@ -69,18 +68,10 @@ export default function DesktopDashboard({
             Discover advertising opportunities and manage campaigns across channels.
           </p>
         </div>
-
-        <button
-          onClick={() => openCreateModal()}
-          className="btn bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl px-5 py-2.5 h-auto text-xs font-bold shadow-md flex items-center gap-2 self-start sm:self-auto"
-        >
-          <span className="text-base leading-none">＋</span>
-          <span>Create campaign</span>
-        </button>
       </section>
 
-      {/* 2. STATS ROW (4 METRICS) */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {/* 2. STATS ROW (3 METRICS) */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         {/* Total Campaigns */}
         <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-2xl p-4 sm:p-5 shadow-xs">
           <div className="flex items-center justify-between text-[var(--portal-muted)] text-[11px] font-bold">
@@ -111,22 +102,6 @@ export default function DesktopDashboard({
           </div>
           <div className="text-[11px] text-[var(--portal-success)] font-bold mt-1 flex items-center gap-1">
             <span>● Running smoothly</span>
-          </div>
-        </div>
-
-        {/* Campaign Spend */}
-        <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-2xl p-4 sm:p-5 shadow-xs">
-          <div className="flex items-center justify-between text-[var(--portal-muted)] text-[11px] font-bold">
-            <span>Campaign spend</span>
-            <div className="w-8 h-8 rounded-lg bg-[var(--portal-gold-soft-2)] text-[var(--portal-gold-ink)] flex items-center justify-center font-bold text-sm">
-              ₦
-            </div>
-          </div>
-          <div className="text-2xl sm:text-3xl font-black text-[var(--portal-ink)] tracking-tight mt-2.5">
-            ₦{(totalSpend / 1000).toLocaleString("en-NG")}k
-          </div>
-          <div className="text-[11px] text-[var(--portal-muted)] font-medium mt-1">
-            Total deployed media budget
           </div>
         </div>
 

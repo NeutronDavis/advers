@@ -1994,6 +1994,7 @@ model RadioStation {
   frequency         String?           @db.VarChar(20)
   city              String?           @db.VarChar(100)
   reachNote         String?           @db.VarChar(255) @map("reach_note")
+  logoUrl           String?           @db.Text @map("logo_url")
   isActive          Boolean           @default(true) @map("is_active")
   createdAt         DateTime          @default(now()) @map("created_at")
   stationCategories StationCategory[]

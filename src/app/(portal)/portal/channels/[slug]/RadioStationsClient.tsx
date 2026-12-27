@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin, Search } from "lucide-react";
+import { ArrowRight, MapPin, Radio, Search } from "lucide-react";
 import type { ChannelCatalogItem } from "@/lib/channels";
 import type { RadioStationCardView } from "@/server/data/radio";
 
@@ -101,16 +101,29 @@ export default function RadioStationsClient({
               className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] hover:border-[var(--portal-gold)] rounded-3xl p-5 shadow-xs transition-all space-y-3 group"
             >
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-black text-[var(--portal-ink)] group-hover:text-[var(--portal-gold-ink)] transition-colors">
-                    {station.name}
-                  </h2>
-                  <div className="text-[11px] font-bold text-[var(--portal-gold-ink)] font-mono">
-                    {station.frequency ? `${station.frequency} FM` : "FM station"}
-                    {station.city ? ` · ${station.city}` : ""}
+                <div className="flex items-start gap-3 min-w-0">
+                  <div className="w-11 h-11 rounded-2xl bg-[var(--portal-gold-soft-2)] text-[var(--portal-gold-ink)] flex items-center justify-center shrink-0 overflow-hidden border border-[var(--portal-line)]">
+                    {station.logoUrl ? (
+                      <img
+                        src={station.logoUrl}
+                        alt={`${station.name} logo`}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <Radio className="w-5 h-5" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="text-base font-black text-[var(--portal-ink)] group-hover:text-[var(--portal-gold-ink)] transition-colors truncate">
+                      {station.name}
+                    </h2>
+                    <div className="text-[11px] font-bold text-[var(--portal-gold-ink)] font-mono">
+                      {station.frequency ? `${station.frequency} FM` : "FM station"}
+                      {station.city ? ` · ${station.city}` : ""}
+                    </div>
                   </div>
                 </div>
-                <span className="badge badge-xs badge-success badge-soft font-bold">
+                <span className="badge badge-xs badge-success badge-soft font-bold shrink-0">
                   {station.categoriesCount} categories
                 </span>
               </div>

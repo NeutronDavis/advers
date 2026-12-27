@@ -36,7 +36,7 @@ export default function RecentCampaignsList({
   onCreate,
 }: {
   campaigns: Campaign[];
-  onCreate: () => void;
+  onCreate?: () => void;
 }) {
   if (campaigns.length === 0) {
     return (
@@ -47,14 +47,16 @@ export default function RecentCampaignsList({
         <p className="text-[11px] text-[var(--text-secondary)]">
           Launch your first campaign across any advertising channel.
         </p>
-        <button
-          type="button"
-          onClick={onCreate}
-          className="btn btn-sm rounded-xl border-none bg-[var(--advers-orange)] text-[var(--color-primary-content)] font-bold gap-1.5"
-        >
-          <Plus className="w-3.5 h-3.5" aria-hidden />
-          Create Campaign
-        </button>
+        {onCreate && (
+          <button
+            type="button"
+            onClick={onCreate}
+            className="btn btn-sm rounded-xl border-none bg-[var(--advers-orange)] text-[var(--color-primary-content)] font-bold gap-1.5"
+          >
+            <Plus className="w-3.5 h-3.5" aria-hidden />
+            Create Campaign
+          </button>
+        )}
       </div>
     );
   }

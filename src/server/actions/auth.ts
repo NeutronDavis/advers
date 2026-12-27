@@ -135,6 +135,7 @@ export async function signupAction(
     email: String(formData.get("email") || ""),
     phone: String(formData.get("phone") || ""),
     password: String(formData.get("password") || ""),
+    accountType: String(formData.get("accountType") || "ADVERTISER"),
     terms: termsValue === "on" || termsValue === "true",
   });
 
@@ -150,31 +151,65 @@ export async function signupAction(
 
   const passwordHash = await hashPassword(parsed.data.password);
   const acceptedAt = new Date();
+  const accountType = parsed.data.accountType;
   const user = await prisma.$transaction(async (tx) => {
-    const client = await tx.client.create({
-      data: {
-        name: parsed.data.name.trim(),
-        notes: "Account created at signup. Complete the business profile next.",
-      },
-    });
+    let created;
+    let clientId: string | null = null;
 
-    const created = await tx.user.create({
-      data: {
-        name: parsed.data.name.trim(),
-        email,
-        phone: parsed.data.phone || null,
-        passwordHash,
-        role: "CLIENT",
-        orgRole: "OWNER",
-        status: "UNVERIFIED",
-        clientId: client.id,
-        source: "WEBSITE",
-        termsAcceptedAt: acceptedAt,
-        termsVersion: TERMS_VERSION,
-        privacyAcceptedAt: acceptedAt,
-        privacyVersion: PRIVACY_VERSION,
-      },
-    });
+    if (accountType === "BOOSTER") {
+      created = await tx.user.create({
+        data: {
+          name: parsed.data.name.trim(),
+          email,
+          phone: parsed.data.phone || null,
+          passwordHash,
+          role: "CLIENT",
+          orgRole: "MEMBER",
+          status: "UNVERIFIED",
+          clientId: null,
+          source: "BOOSTER",
+          termsAcceptedAt: acceptedAt,
+          termsVersion: TERMS_VERSION,
+          privacyAcceptedAt: acceptedAt,
+          privacyVersion: PRIVACY_VERSION,
+        },
+      });
+      await tx.boosterProfile.create({
+        data: {
+          userId: created.id,
+          displayName: parsed.data.name.trim(),
+          handle: null,
+          categoriesJson: "[]",
+          status: "ACTIVE",
+        },
+      });
+    } else {
+      const client = await tx.client.create({
+        data: {
+          name: parsed.data.name.trim(),
+          notes: "Account created at signup. Complete the business profile next.",
+        },
+      });
+      clientId = client.id;
+
+      created = await tx.user.create({
+        data: {
+          name: parsed.data.name.trim(),
+          email,
+          phone: parsed.data.phone || null,
+          passwordHash,
+          role: "CLIENT",
+          orgRole: "OWNER",
+          status: "UNVERIFIED",
+          clientId: client.id,
+          source: "WEBSITE",
+          termsAcceptedAt: acceptedAt,
+          termsVersion: TERMS_VERSION,
+          privacyAcceptedAt: acceptedAt,
+          privacyVersion: PRIVACY_VERSION,
+        },
+      });
+    }
 
     await tx.legalAcceptance.createMany({
       data: [
@@ -186,9 +221,12 @@ export async function signupAction(
     await tx.activityLog.create({
       data: {
         userId: created.id,
-        clientId: client.id,
+        clientId,
         action: "SIGNUP",
-        description: `${created.name} created an Advers account and business record.`,
+        description:
+          accountType === "BOOSTER"
+            ? `${created.name} created an Advers AdBooster account.`
+            : `${created.name} created an Advers account and business record.`,
       },
     });
 
@@ -196,7 +234,7 @@ export async function signupAction(
   });
 
   await setSessionCookie(user.id, undefined, user.sessionVersion);
-  redirect("/portal/dashboard");
+  redirect(accountType === "BOOSTER" ? "/booster/profile/edit" : "/portal/dashboard");
 }
 
 export async function logoutAction(): Promise<void> {

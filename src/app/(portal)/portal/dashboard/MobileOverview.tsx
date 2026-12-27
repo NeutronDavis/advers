@@ -51,7 +51,7 @@ export default function MobileOverview({
   posts: AdversPostView[];
 }) {
   const router = useRouter();
-  const { campaigns, openCreateModal } = useCampaign();
+  const { campaigns } = useCampaign();
   const [isRefreshing, startRefresh] = useTransition();
 
   const recentCampaigns = campaigns.slice(0, 5);
@@ -101,10 +101,7 @@ export default function MobileOverview({
           viewAllHref="/portal/campaigns"
           viewAllLabel="See all"
         />
-        <RecentCampaignsList
-          campaigns={recentCampaigns}
-          onCreate={() => openCreateModal()}
-        />
+        <RecentCampaignsList campaigns={recentCampaigns} />
       </section>
     </div>
   );

@@ -1,16 +1,20 @@
 "use server";
 
+import { createHash } from "crypto";
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
+import type { MediaAssetDTO } from "@/lib/media";
 import {
   decimalToScaled,
   formatDateOnly,
   minorToMoneyString,
   parseDateOnly,
 } from "@/lib/radio-pricing";
+import { inspectImage } from "@/server/media/inspect";
 import { timeStringToPrismaDate } from "@/server/radio/pricing";
+import { deleteUploadedFile, saveUploadedFile } from "@/server/storage";
 import {
   radioCategoryOptionSchema,
   radioCategorySchema,
@@ -78,6 +82,7 @@ export async function saveRadioStationAction(input: unknown): Promise<RadioAdmin
       frequency: data.frequency?.trim() ? data.frequency.trim() : null,
       city: data.city?.trim() ? data.city.trim() : null,
       reachNote: data.reachNote?.trim() ? data.reachNote.trim() : null,
+      logoUrl: data.logoUrl?.trim() ? data.logoUrl.trim() : null,
       isActive: data.isActive ?? true,
     };
 
@@ -100,6 +105,104 @@ export async function saveRadioStationAction(input: unknown): Promise<RadioAdmin
     return {
       success: false,
       error: errorMessage(error, "Could not save the radio station."),
+    };
+  }
+}
+
+export type RadioStationLogoUploadResult =
+  | { success: true; asset: MediaAssetDTO }
+  | { success: false; error: string };
+
+const MAX_STATION_LOGO_BYTES = 5 * 1024 * 1024;
+const STATION_LOGO_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+export async function uploadRadioStationLogoAction(
+  formData: FormData
+): Promise<RadioStationLogoUploadResult> {
+  const session = await requireAdminSession();
+  if (!session) return { success: false, error: "Admin access required." };
+
+  const file = formData.get("file");
+  if (!(file instanceof File)) {
+    return { success: false, error: "Choose a logo image to upload." };
+  }
+  if (file.size <= 0) {
+    return { success: false, error: "The logo file is empty." };
+  }
+  if (file.size > MAX_STATION_LOGO_BYTES) {
+    return { success: false, error: "Logo image must be 5 MB or smaller." };
+  }
+  const mime = file.type.toLowerCase();
+  if (!STATION_LOGO_MIME_TYPES.includes(mime)) {
+    return {
+      success: false,
+      error: "Use a JPEG, PNG or WebP image for the station logo.",
+    };
+  }
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+  let dimensions: { width: number; height: number };
+  try {
+    dimensions = await inspectImage(buffer);
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Invalid image file.",
+    };
+  }
+
+  let stored: Awaited<ReturnType<typeof saveUploadedFile>>;
+  try {
+    stored = await saveUploadedFile({
+      buffer,
+      originalName: file.name,
+      userId: session.id,
+    });
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Could not upload the logo.",
+    };
+  }
+
+  try {
+    const asset = await prisma.mediaAsset.create({
+      data: {
+        ownerId: session.id,
+        kind: "IMAGE",
+        storageKey: stored.storageKey,
+        url: stored.url,
+        mime,
+        bytes: file.size,
+        width: dimensions.width,
+        height: dimensions.height,
+        durationSec: null,
+        metadataSource: "SERVER",
+        checksum: createHash("sha256").update(buffer).digest("hex"),
+        scanStatus: "PENDING",
+        status: "VALIDATED",
+      },
+    });
+    return {
+      success: true,
+      asset: {
+        id: asset.id,
+        url: asset.url,
+        kind: "IMAGE",
+        mime: asset.mime,
+        bytes: asset.bytes,
+        width: asset.width,
+        height: asset.height,
+        durationSec: asset.durationSec,
+      },
+    };
+  } catch (error) {
+    await deleteUploadedFile(stored.storageKey);
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Could not save the station logo.",
     };
   }
 }

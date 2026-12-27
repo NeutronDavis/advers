@@ -8,7 +8,7 @@ export default function Hero() {
   return (
     <section
       id="hero-section"
-      className="relative w-full bg-[var(--surface-page)] border-b border-[var(--border-default)] pt-16 sm:pt-24 lg:pt-28 pb-16 sm:pb-24"
+      className="relative w-full bg-[var(--surface-page)] border-b border-[var(--border-default)] flex items-center min-h-[calc(100svh-4rem)] sm:min-h-[calc(100svh-5rem)] py-12 sm:py-16"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 w-full">
         <div className="max-w-3xl space-y-6 sm:space-y-7">

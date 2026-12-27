@@ -27,6 +27,7 @@ import {
   saveTaxSettingAction,
   saveVolumeDiscountAction,
   setStationCategoryAvailabilityAction,
+  uploadRadioStationLogoAction,
   type RadioAdminResult,
 } from "@/server/actions/radio-admin";
 import RateMatrix from "./RateMatrix";
@@ -53,6 +54,7 @@ const EMPTY_STATION = {
   frequency: "",
   city: "",
   reachNote: "",
+  logoUrl: "",
   isActive: true,
 };
 
@@ -113,6 +115,7 @@ export default function RadioAdminClient({
   const [activeTab, setActiveTab] = useState<TabKey>("stations");
   const [isPending, startTransition] = useTransition();
   const [busyKey, setBusyKey] = useState<string | null>(null);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -172,7 +175,27 @@ export default function RadioAdminClient({
     });
   };
 
-  const totalBusy = isPending || busyKey !== null;
+  const totalBusy = isPending || busyKey !== null || uploadingLogo;
+
+  const handleStationLogoChange = async (file: File | null) => {
+    setError(null);
+    setNotice(null);
+    if (!file) return;
+    setUploadingLogo(true);
+    try {
+      const data = new FormData();
+      data.append("file", file);
+      const result = await uploadRadioStationLogoAction(data);
+      if (!result.success) {
+        setError(result.error);
+        return;
+      }
+      setStationForm((current) => ({ ...current, logoUrl: result.asset.url }));
+      setNotice("Station logo uploaded.");
+    } finally {
+      setUploadingLogo(false);
+    }
+  };
 
   return (
     <div className="space-y-5 pb-10">
@@ -251,6 +274,7 @@ export default function RadioAdminClient({
                       frequency: stationForm.frequency || null,
                       city: stationForm.city || null,
                       reachNote: stationForm.reachNote || null,
+                      logoUrl: stationForm.logoUrl || null,
                       isActive: stationForm.isActive,
                     }),
                   stationForm.id ? "Station updated." : "Station created.",
@@ -305,6 +329,51 @@ export default function RadioAdminClient({
                 />
                 <span className="label-text text-xs">Active</span>
               </label>
+              <div className="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-xl border border-base-300 bg-[var(--surface-hover)]">
+                <div className="w-16 h-16 rounded-xl border border-base-300 bg-base-100 overflow-hidden flex items-center justify-center shrink-0">
+                  {stationForm.logoUrl ? (
+                    <img
+                      src={stationForm.logoUrl}
+                      alt="Station logo preview"
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <Radio className="w-6 h-6 text-base-content/40" />
+                  )}
+                </div>
+                <div className="flex-1 space-y-1">
+                  <span className="label-text text-[11px] font-bold">
+                    Station logo (optional)
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    disabled={uploadingLogo}
+                    onChange={(event) => {
+                      const file = event.target.files?.[0] ?? null;
+                      event.target.value = "";
+                      void handleStationLogoChange(file);
+                    }}
+                    className="file-input file-input-bordered file-input-sm w-full text-xs rounded-lg bg-[var(--surface-input)]"
+                  />
+                  <p className="text-[10px] text-base-content/60">
+                    JPEG, PNG or WebP up to 5 MB. Uploaded to Cloudinary.
+                    {uploadingLogo ? " Uploading..." : ""}
+                  </p>
+                </div>
+                {stationForm.logoUrl && (
+                  <button
+                    type="button"
+                    disabled={uploadingLogo}
+                    onClick={() =>
+                      setStationForm((current) => ({ ...current, logoUrl: "" }))
+                    }
+                    className="btn btn-xs btn-ghost text-error border border-base-300 rounded-lg font-bold self-start sm:self-center"
+                  >
+                    Remove logo
+                  </button>
+                )}
+              </div>
               <div className="sm:col-span-2 flex flex-wrap items-center justify-end gap-2">
                 {stationForm.id && (
                   <button
@@ -344,7 +413,22 @@ export default function RadioAdminClient({
                 <tbody className="divide-y divide-base-300/60 text-xs">
                   {data.stations.map((station) => (
                     <tr key={station.id}>
-                      <td className="font-bold">{station.name}</td>
+                      <td>
+                        <div className="flex items-center gap-2">
+                          {station.logoUrl ? (
+                            <img
+                              src={station.logoUrl}
+                              alt=""
+                              className="w-8 h-8 rounded-lg object-contain border border-base-300 bg-base-100 p-0.5 shrink-0"
+                            />
+                          ) : (
+                            <div className="w-8 h-8 rounded-lg border border-base-300 bg-base-100 text-base-content/40 flex items-center justify-center shrink-0">
+                              <Radio className="w-3.5 h-3.5" />
+                            </div>
+                          )}
+                          <span className="font-bold">{station.name}</span>
+                        </div>
+                      </td>
                       <td>{station.frequency || "—"}</td>
                       <td>{station.city || "—"}</td>
                       <td className="max-w-[220px] truncate text-base-content/70">
@@ -370,6 +454,7 @@ export default function RadioAdminClient({
                                 frequency: station.frequency || "",
                                 city: station.city || "",
                                 reachNote: station.reachNote || "",
+                                logoUrl: station.logoUrl || "",
                                 isActive: station.isActive,
                               })
                             }

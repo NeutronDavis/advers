@@ -250,6 +250,78 @@ function mapJob(job: {
   };
 }
 
+export interface PublicBoosterJobView {
+  id: string;
+  jobNumber: string;
+  title: string;
+  category: string;
+  categoryLabel: string;
+  description: string;
+  scope: string | null;
+  location: string;
+  isRemote: boolean;
+  deadline: string | null;
+  budget: number;
+  currency: string;
+  paymentModel: string;
+  paymentModelLabel: string;
+  status: string;
+  statusLabel: string;
+  statusBadgeClass: string;
+  verificationLevel: string | null;
+  requiredSkills: string[];
+  proofRequirements: string[];
+  clientName: string | null;
+  campaignName: string | null;
+  businessProfileName: string | null;
+  teamName: string | null;
+  createdAt: string;
+}
+
+export async function getPublicBoosterJob(
+  jobId: string
+): Promise<PublicBoosterJobView | null> {
+  const job = await prisma.boosterJob.findUnique({
+    where: { id: jobId },
+    include: {
+      client: { select: { name: true } },
+      campaign: { select: { name: true } },
+      businessProfile: { select: { name: true } },
+      team: { select: { id: true, name: true } },
+    },
+  });
+  if (!job) return null;
+
+  const mapped = mapJob(job);
+  return {
+    id: mapped.id,
+    jobNumber: mapped.jobNumber,
+    title: mapped.title,
+    category: mapped.category,
+    categoryLabel: mapped.categoryLabel,
+    description: mapped.description,
+    scope: mapped.scope,
+    location: mapped.location,
+    isRemote: mapped.isRemote,
+    deadline: mapped.deadline,
+    budget: mapped.budget,
+    currency: job.currency,
+    paymentModel: mapped.paymentModel,
+    paymentModelLabel: mapped.paymentModelLabel,
+    status: mapped.status,
+    statusLabel: mapped.statusLabel,
+    statusBadgeClass: mapped.statusBadgeClass,
+    verificationLevel: mapped.verificationLevel,
+    requiredSkills: mapped.requiredSkills,
+    proofRequirements: mapped.proofRequirements,
+    clientName: mapped.clientName,
+    campaignName: mapped.campaignName,
+    businessProfileName: mapped.businessProfileName,
+    teamName: mapped.teamName,
+    createdAt: mapped.createdAt,
+  };
+}
+
 export async function getBoosterProfileForUser(
   userId: string
 ): Promise<BoosterProfileData | null> {

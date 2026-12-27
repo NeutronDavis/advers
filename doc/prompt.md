@@ -131,3 +131,8 @@ Ask me before changing the schema. If something is unclear, ask instead of guess
 
 
 - on the `/portal/channels/fm-radio/1` page for instace the radio category lists, dont display the category item only display a discription for those category
+
+- At the home page, make the hero 1 view hight.
+- i want to be able to upload the image logo of a radio station during station ragistration.
+- this application is meant for two diffrent users including the Admin. The Advertiser and the AdBoosters, so when signing up they should be able to diffrenciate the concern, sign up as an Advertiser or sign up as an Adbooster, it can be more like a switch.
+- At the `/portal/dashboard` page, remove the `Campaign spend` KPI. Also remove the `Create Campaign` buttonwith it's form

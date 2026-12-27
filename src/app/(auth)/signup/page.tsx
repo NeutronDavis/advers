@@ -19,17 +19,23 @@ export default function SignupPage() {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [terms, setTerms] = useState(false);
+  const [accountType, setAccountType] = useState<"ADVERTISER" | "BOOSTER">(
+    "ADVERTISER"
+  );
   const [state, formAction, isPending] = useActionState(signupAction, undefined);
+  const isBooster = accountType === "BOOSTER";
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="space-y-2">
         <h1 className="text-3xl font-extrabold text-base-content tracking-tight">
-          Create Client Account
+          {isBooster ? "Join as an AdBooster" : "Create Advertiser Account"}
         </h1>
         <p className="text-sm text-base-content/70 font-medium">
-          Get started with your digital presence &amp; billboard ad campaigns.
+          {isBooster
+            ? "Earn by completing marketing work for brands and advertisers across Nigeria."
+            : "Get started with your digital presence & billboard ad campaigns."}
         </p>
       </div>
 
@@ -42,6 +48,44 @@ export default function SignupPage() {
 
       {/* Form */}
       <form action={formAction} className="space-y-4">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-base-content/70 block mb-1.5">
+            I want to
+          </span>
+          <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl border border-base-300 bg-base-200">
+            <button
+              type="button"
+              onClick={() => setAccountType("ADVERTISER")}
+              aria-pressed={accountType === "ADVERTISER"}
+              className={`rounded-xl px-3 py-2.5 text-left transition-all ${
+                accountType === "ADVERTISER"
+                  ? "bg-[var(--color-primary)] text-[var(--color-primary-content)] shadow-sm"
+                  : "text-base-content/70 hover:bg-base-100"
+              }`}
+            >
+              <span className="block text-xs font-black">Advertiser</span>
+              <span className="block text-[10px] opacity-80 mt-0.5">
+                Advertise my brand
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAccountType("BOOSTER")}
+              aria-pressed={isBooster}
+              className={`rounded-xl px-3 py-2.5 text-left transition-all ${
+                isBooster
+                  ? "bg-[var(--color-primary)] text-[var(--color-primary-content)] shadow-sm"
+                  : "text-base-content/70 hover:bg-base-100"
+              }`}
+            >
+              <span className="block text-xs font-black">AdBooster</span>
+              <span className="block text-[10px] opacity-80 mt-0.5">
+                Earn completing marketing work
+              </span>
+            </button>
+          </div>
+          <input type="hidden" name="accountType" value={accountType} />
+        </div>
         <div>
           <label
             htmlFor="signup-name"
@@ -176,7 +220,9 @@ export default function SignupPage() {
             </>
           ) : (
             <>
-              <span>Get Started</span>
+              <span>
+                {isBooster ? "Create AdBooster Account" : "Get Started"}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}

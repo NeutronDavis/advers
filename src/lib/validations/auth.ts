@@ -12,6 +12,7 @@ export const SignupSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
   phone: z.string().min(10, "Please enter a valid phone number").optional().or(z.literal("")),
   password: z.string().min(6, "Password must be at least 6 characters"),
+  accountType: z.enum(["ADVERTISER", "BOOSTER"]).default("ADVERTISER"),
   terms: z.boolean().refine((val) => val === true, {
     message: "You must accept the Terms and Privacy Policy",
   }),

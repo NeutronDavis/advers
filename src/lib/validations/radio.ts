@@ -67,6 +67,7 @@ export const radioStationSchema = z.object({
   frequency: z.string().trim().max(20).nullable().optional(),
   city: z.string().trim().max(100).nullable().optional(),
   reachNote: z.string().trim().max(255).nullable().optional(),
+  logoUrl: z.string().trim().max(2048).nullable().optional(),
   isActive: z.boolean().optional().default(true),
 });
 

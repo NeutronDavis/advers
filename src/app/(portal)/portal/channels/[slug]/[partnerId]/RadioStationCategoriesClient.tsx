@@ -32,8 +32,16 @@ export default function RadioStationCategoriesClient({
 
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-3 border-b border-[var(--portal-line)]">
         <div className="flex items-start gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-[var(--portal-gold-soft-2)] text-[var(--portal-gold-ink)] flex items-center justify-center shrink-0">
-            <Radio className="w-6 h-6" />
+          <div className="w-12 h-12 rounded-2xl bg-[var(--portal-gold-soft-2)] text-[var(--portal-gold-ink)] flex items-center justify-center shrink-0 overflow-hidden border border-[var(--portal-line)]">
+            {station.station.logoUrl ? (
+              <img
+                src={station.station.logoUrl}
+                alt={`${station.station.name} logo`}
+                className="w-full h-full object-contain"
+              />
+            ) : (
+              <Radio className="w-6 h-6" />
+            )}
           </div>
           <div>
             <div className="text-[10px] font-black uppercase tracking-widest text-[var(--portal-gold-ink-strong)]">
