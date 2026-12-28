@@ -11,13 +11,13 @@ import {
   MapPin,
   Music,
   ShieldCheck,
-  Video,
 } from "lucide-react";
 import { requireStaff } from "@/lib/auth";
 import { formatDate, formatNaira } from "@/lib/format";
 import { campaignStatusBadgeClass } from "@/lib/campaign-status";
 import { radioBookingStatusBadgeClass, radioBookingStatusLabel } from "@/lib/radio-status";
 import { getAdminCampaignModerationDetail } from "@/server/data/admin-moderation";
+import ModerationActions from "./ModerationActions";
 
 export const dynamic = "force-dynamic";
 
@@ -88,6 +88,20 @@ export default async function AdminCampaignModerationDetailPage({
           </div>
         </div>
       </div>
+
+      <ModerationActions
+        campaignId={campaign.id}
+        campaignName={campaign.name}
+        status={campaign.status}
+        statusLabel={campaign.statusLabel}
+        budget={campaign.budget}
+        hasQuote={campaign.quotes.length > 0}
+        radioBooking={
+          campaign.radioBooking
+            ? { id: campaign.radioBooking.id, status: campaign.radioBooking.status }
+            : null
+        }
+      />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="card bg-base-200 border border-base-300 rounded-2xl p-4 space-y-2 text-xs lg:col-span-2">
