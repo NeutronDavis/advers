@@ -8,18 +8,15 @@ import {
   CheckCircle2,
   Plus,
   Send,
-  Share2,
   ShieldAlert,
   Sparkles,
   Star,
   X,
   XCircle,
 } from "lucide-react";
-import { formatDate, formatNaira } from "@/lib/format";
-import {
-  boosterJobSharePath,
-  boosterJobShareText,
-} from "@/lib/booster-job-share";
+import { boosterJobSharePath } from "@/lib/booster-job-share";
+import BoosterJobCardView from "@/components/booster/BoosterJobCard";
+import BoosterJobShareButton from "@/components/booster/BoosterJobShareButton";
 import {
   BOOSTER_JOB_CATEGORY_LABELS,
   BOOSTER_PAYMENT_MODEL_LABELS,
@@ -92,33 +89,6 @@ export default function AdvertiserBoosterJobsClient({
       setNotice(message);
       router.refresh();
     });
-  };
-
-  const shareJob = async (job: BoosterJobCard) => {
-    setError(null);
-    setNotice(null);
-    const url = `${window.location.origin}${boosterJobSharePath(job.id)}`;
-    const text = boosterJobShareText(job);
-
-    if (
-      typeof navigator !== "undefined" &&
-      typeof navigator.share === "function"
-    ) {
-      try {
-        await navigator.share({ title: job.title, text, url });
-        return;
-      } catch (error) {
-        if ((error as Error).name === "AbortError") return;
-        // Fall through to clipboard copy when native share is unavailable.
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(url);
-      setNotice("Job link copied. Paste it anywhere to share.");
-    } catch {
-      window.prompt("Copy this job link:", url);
-    }
   };
 
   const submit = (event: React.FormEvent) => {
@@ -472,53 +442,38 @@ export default function AdvertiserBoosterJobsClient({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {jobs.map((job) => (
-            <div
+            <BoosterJobCardView
               key={job.id}
-              className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-5 shadow-xs space-y-3"
+              job={job}
+              tone="portal"
+              href={boosterJobSharePath(job.id)}
+              actions={
+                <>
+                  <BoosterJobShareButton
+                    job={job}
+                    className="btn btn-xs btn-ghost border border-[var(--portal-line)] rounded-lg font-bold gap-1"
+                    onNotice={setNotice}
+                  />
+                  {["DRAFT", "PUBLISHED", "APPLICATIONS_OPEN"].includes(job.status) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!window.confirm("Cancel this Booster job request?")) return;
+                        run(
+                          () => cancelAdvertiserBoosterJobAction(job.id),
+                          "Booster job request cancelled."
+                        );
+                      }}
+                      disabled={isPending}
+                      className="btn btn-xs btn-ghost text-[var(--portal-muted)] hover:text-error rounded-lg font-bold gap-1"
+                    >
+                      <XCircle className="w-3.5 h-3.5" />
+                      Cancel
+                    </button>
+                  )}
+                </>
+              }
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="badge badge-xs bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-muted)] font-bold">
-                      {job.categoryLabel}
-                    </span>
-                    <span className={`badge badge-xs font-bold ${job.statusBadgeClass}`}>
-                      {job.statusLabel}
-                    </span>
-                  </div>
-                  <h2 className="text-sm font-black text-[var(--portal-ink)] mt-1.5">
-                    {job.title}
-                  </h2>
-                  <div className="text-[10px] text-[var(--portal-muted)] font-mono">
-                    {job.jobNumber}
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <div className="text-sm font-black text-[var(--portal-ink)] font-mono">
-                    {formatNaira(job.budget)}
-                  </div>
-                  <div className="text-[9px] text-[var(--portal-muted)]">
-                    {job.paymentModelLabel}
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-[11px] text-[var(--portal-body)] line-clamp-2">
-                {job.description}
-              </p>
-
-              <div className="grid grid-cols-2 gap-2 text-[10px] text-[var(--portal-muted)]">
-                <span>{job.isRemote ? "Remote" : job.location}</span>
-                <span className="text-right">
-                  {job.deadline ? `Due ${formatDate(job.deadline)}` : "Flexible deadline"}
-                </span>
-                <span>{job.campaignName || "No campaign link"}</span>
-                <span className="text-right">
-                  {job.applicationsCount} application
-                  {job.applicationsCount === 1 ? "" : "s"}
-                </span>
-              </div>
-
               {job.assignedBoosterName && (
                 <div className="p-2.5 rounded-xl bg-[var(--portal-success-soft)] text-[11px] text-[var(--portal-body)]">
                   Assigned Booster:{" "}
@@ -656,40 +611,7 @@ export default function AdvertiserBoosterJobsClient({
                     )}
                   </div>
                 )}
-
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--portal-line-soft)]">
-                <span className="text-[10px] text-[var(--portal-muted)]">
-                  Requested {formatDate(job.createdAt)}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => void shareJob(job)}
-                    className="btn btn-xs btn-ghost border border-[var(--portal-line)] rounded-lg font-bold gap-1"
-                  >
-                    <Share2 className="w-3.5 h-3.5" />
-                    Share job
-                  </button>
-                  {["DRAFT", "PUBLISHED", "APPLICATIONS_OPEN"].includes(job.status) && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (!window.confirm("Cancel this Booster job request?")) return;
-                        run(
-                          () => cancelAdvertiserBoosterJobAction(job.id),
-                          "Booster job request cancelled."
-                        );
-                      }}
-                      disabled={isPending}
-                      className="btn btn-xs btn-ghost text-[var(--portal-muted)] hover:text-error rounded-lg font-bold gap-1"
-                    >
-                      <XCircle className="w-3.5 h-3.5" />
-                      Cancel
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
+            </BoosterJobCardView>
           ))}
         </div>
       )}

@@ -247,6 +247,8 @@ export default function RateMatrix({
                 <option key={station.id} value={station.id}>
                   {station.name}
                   {station.frequency ? ` (${station.frequency})` : ""}
+                  {station.city ? ` · ${station.city}` : ""}
+                  {station.state ? `, ${station.state}` : ""}
                   {!station.isActive ? " — inactive" : ""}
                 </option>
               ))}

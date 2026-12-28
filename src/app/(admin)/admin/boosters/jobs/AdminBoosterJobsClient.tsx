@@ -28,6 +28,8 @@ import {
   publishBoosterJobAction,
   reviewBoosterDeliverableAction,
 } from "@/server/actions/admin-booster-jobs";
+import BoosterJobCardView from "@/components/booster/BoosterJobCard";
+import BoosterJobShareButton from "@/components/booster/BoosterJobShareButton";
 import type { AdminBoosterJobView } from "@/server/data/booster";
 
 type ActionResult = { success: true } | { success: false; error: string };
@@ -502,65 +504,63 @@ export default function AdminBoosterJobsClient({
         ))}
       </div>
 
-      <div className="space-y-4">
+      <div
+        className={
+          filtered.length === 0
+            ? "space-y-4"
+            : "grid grid-cols-1 xl:grid-cols-2 gap-4"
+        }
+      >
         {filtered.length === 0 ? (
           <div className="card bg-base-200 border border-base-300 rounded-3xl p-12 text-center text-xs text-base-content/60">
             No Booster jobs in this stage.
           </div>
         ) : (
           filtered.map((job) => (
-            <div
+            <BoosterJobCardView
               key={job.id}
-              className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
-            >
-              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-3 border-b border-base-300">
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono text-xs font-bold text-primary">
-                      {job.jobNumber}
-                    </span>
-                    <span className={`badge badge-sm font-bold ${job.statusBadgeClass}`}>
-                      {job.statusLabel}
-                    </span>
-                    <span className="badge badge-sm badge-ghost font-bold">
-                      {job.categoryLabel}
-                    </span>
-                  </div>
-                  <h2 className="text-base font-black mt-1">{job.title}</h2>
-                  <div className="text-xs text-base-content/60">
-                    {job.clientName || "No client"} ·{" "}
-                    {job.isRemote ? "Remote" : job.location}
-                    {job.deadline ? ` · due ${formatDate(job.deadline)}` : ""}
-                    {job.teamName ? ` · Team: ${job.teamName}` : ""}
-                  </div>
-                </div>
-                <div className="text-left lg:text-right">
-                  <div className="text-sm font-black font-mono">
-                    {formatNaira(job.budget)}
-                  </div>
-                  <div className="text-[10px] text-base-content/60">
-                    {job.paymentModelLabel}
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-xs text-base-content/70 line-clamp-3">
-                {job.description}
-              </p>
-
-              {job.requiredSkills.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {job.requiredSkills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="badge badge-xs bg-[var(--surface-hover)] border-none font-medium"
+              job={job}
+              tone="base"
+              href={`/jobs/${job.id}`}
+              actions={
+                <>
+                  <BoosterJobShareButton job={job} onNotice={setNotice} />
+                  {["DRAFT", "PUBLISHED"].includes(job.status) && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        run(
+                          () => publishBoosterJobAction(job.id),
+                          `${job.title} published.`
+                        )
+                      }
+                      disabled={isPending}
+                      className="btn btn-sm btn-primary rounded-xl text-xs font-bold gap-1.5"
                     >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              )}
-
+                      <Send className="w-4 h-4" />
+                      Publish
+                    </button>
+                  )}
+                  {job.status !== "CLOSED" && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!window.confirm("Close this Booster job?")) return;
+                        run(
+                          () => closeBoosterJobAction(job.id),
+                          `${job.title} closed.`
+                        );
+                      }}
+                      disabled={isPending}
+                      className="btn btn-sm btn-ghost text-base-content/60 rounded-xl text-xs font-bold gap-1.5"
+                    >
+                      <X className="w-4 h-4" />
+                      Close job
+                    </button>
+                  )}
+                </>
+              }
+            >
               {job.applications.length > 0 && (
                 <div className="p-3 rounded-2xl bg-[var(--surface-hover)] space-y-2">
                   <div className="text-[10px] font-bold uppercase text-base-content/50">
@@ -714,42 +714,7 @@ export default function AdminBoosterJobsClient({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-base-300">
-                {["DRAFT", "PUBLISHED"].includes(job.status) && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      run(
-                        () => publishBoosterJobAction(job.id),
-                        `${job.title} published.`
-                      )
-                    }
-                    disabled={isPending}
-                    className="btn btn-sm btn-primary rounded-xl text-xs font-bold gap-1.5"
-                  >
-                    <Send className="w-4 h-4" />
-                    Publish
-                  </button>
-                )}
-                {job.status !== "CLOSED" && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!window.confirm("Close this Booster job?")) return;
-                      run(
-                        () => closeBoosterJobAction(job.id),
-                        `${job.title} closed.`
-                      );
-                    }}
-                    disabled={isPending}
-                    className="btn btn-sm btn-ghost text-base-content/60 rounded-xl text-xs font-bold gap-1.5"
-                  >
-                    <X className="w-4 h-4" />
-                    Close job
-                  </button>
-                )}
-              </div>
-            </div>
+            </BoosterJobCardView>
           ))
         )}
       </div>

@@ -41,10 +41,10 @@ export async function generateMetadata({
   const description = boosterJobMetaDescription(job);
   const path = boosterJobSharePath(job.id);
   const image = {
-    url: `${path}/opengraph-image`,
-    width: 1200,
-    height: 630,
-    alt: `${job.title} — Advers Booster Job`,
+    url: "/logo.png",
+    width: 500,
+    height: 500,
+    alt: "Advers logo",
   };
 
   return {

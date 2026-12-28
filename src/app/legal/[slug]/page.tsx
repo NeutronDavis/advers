@@ -53,6 +53,14 @@ export async function generateMetadata({
       description: doc.summary,
       type: "article",
       url: `/legal/${doc.slug}`,
+      images: [
+        {
+          url: "/logo.png",
+          width: 500,
+          height: 500,
+          alt: "Advers logo",
+        },
+      ],
     },
   };
 }

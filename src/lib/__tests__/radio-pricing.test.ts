@@ -328,6 +328,15 @@ test("validation rejects negative prices, invalid percents and bad times", () =>
     false
   );
   assert.equal(radioStationSchema.safeParse({ name: "" }).success, false);
+  assert.equal(
+    radioStationSchema.safeParse({
+      name: "Cool FM",
+      frequency: "95.9",
+      city: "Port Harcourt",
+      state: "Rivers State",
+    }).success,
+    true
+  );
 });
 
 test("FLAT_BY_DAY rate lookup selects weekday/weekend, prefers specific rows and supports legacy fallback", () => {

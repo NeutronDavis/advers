@@ -1,4 +1,4 @@
-- @doc/ADVERS_Product_and_Engineering_Build_Specification.md  here is the PRODUCT & ENGINEERING BUILD SPECIFICATION for this project , i want you to go through it and alos go through the application to know what was done and what needs to be done properlly 
+`- @doc/ADVERS_Product_and_Engineering_Build_Specification.md  here is the PRODUCT & ENGINEERING BUILD SPECIFICATION for this project , i want you to go through it and alos go through the application to know what was done and what needs to be done properlly 
 - First  ill need an implimentation plan stating what need to be done properlly 
 - secondly,  the project is using daizy UI SKILL, follow the already use design pattern of the application for any other adjustment 
 
@@ -25,7 +25,7 @@ Remaining production blockers
 8. Manual accessibility/contrast and load/performance testing.
 9. ESLint configuration (current gate is typecheck + tests + build).
 
-
+ 
 ## update
 - in the landing page, take out everything about SME including the billing we are not doing it any more 
 - go through this the application and take out everythig concerning SME and 
@@ -136,3 +136,8 @@ Ask me before changing the schema. If something is unclear, ask instead of guess
 - i want to be able to upload the image logo of a radio station during station ragistration.
 - this application is meant for two diffrent users including the Admin. The Advertiser and the AdBoosters, so when signing up they should be able to diffrenciate the concern, sign up as an Advertiser or sign up as an Adbooster, it can be more like a switch.
 - At the `/portal/dashboard` page, remove the `Campaign spend` KPI. Also remove the `Create Campaign` buttonwith it's form
+
+- when sending the application url to a friend on a platform like whatsap, it should display the logo.png angn not something else
+- a booster should be able to share a job, admin too shoul be able to see a share. also arrange the jobs accross admin , client and booster in a card
+- any user that create a job ether admin or client they sould be a ble to clik the card and view the job
+- the radio stations should be segmented into diffrent states for instace Cool FM, ther\e is cool fm in portharcourt, lagos etc. The reason is because each states have diffrent rate for the each category items so that means at the clent side for instance when a user clicks on FM and then the card list of the radio station of it's kind when any of it is cliked it opens another page listing out all the category for that radio station and when

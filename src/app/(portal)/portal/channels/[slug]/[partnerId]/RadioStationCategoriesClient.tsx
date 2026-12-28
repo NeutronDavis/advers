@@ -54,7 +54,13 @@ export default function RadioStationCategoriesClient({
               {station.station.frequency
                 ? `${station.station.frequency} FM`
                 : "FM Radio"}
-              {station.station.city ? ` · ${station.station.city}` : ""}
+              {[station.station.city, station.station.state]
+                .filter(Boolean)
+                .length > 0
+                ? ` · ${[station.station.city, station.station.state]
+                    .filter(Boolean)
+                    .join(", ")}`
+                : ""}
             </div>
             {station.station.reachNote && (
               <div className="text-xs text-[var(--portal-body)] mt-1 flex items-start gap-1.5">

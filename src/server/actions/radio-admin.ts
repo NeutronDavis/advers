@@ -81,6 +81,7 @@ export async function saveRadioStationAction(input: unknown): Promise<RadioAdmin
       name: data.name,
       frequency: data.frequency?.trim() ? data.frequency.trim() : null,
       city: data.city?.trim() ? data.city.trim() : null,
+      state: data.state?.trim() ? data.state.trim() : null,
       reachNote: data.reachNote?.trim() ? data.reachNote.trim() : null,
       logoUrl: data.logoUrl?.trim() ? data.logoUrl.trim() : null,
       isActive: data.isActive ?? true,

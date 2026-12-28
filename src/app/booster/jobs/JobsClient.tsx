@@ -4,11 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  Briefcase,
-  Clock,
   Compass,
   Filter,
-  MapPin,
   Search,
   ShieldCheck,
 } from "lucide-react";
@@ -16,7 +13,8 @@ import {
   BOOSTER_JOB_CATEGORY_LABELS,
   BOOSTER_PAYMENT_MODEL_LABELS,
 } from "@/lib/booster-status";
-import { formatDate, formatNaira } from "@/lib/format";
+import BoosterJobCardView from "@/components/booster/BoosterJobCard";
+import BoosterJobShareButton from "@/components/booster/BoosterJobShareButton";
 import type { BoosterJobCard } from "@/server/data/booster";
 
 export default function JobsClient({
@@ -176,88 +174,31 @@ export default function JobsClient({
           {filtered.map((job) => {
             const applied = appliedJobIds.includes(job.id);
             return (
-              <Link
+              <BoosterJobCardView
                 key={job.id}
+                job={job}
+                tone="base"
                 href={`/booster/jobs/${job.id}`}
-                className="card bg-base-200 border border-base-300 hover:border-primary/40 rounded-3xl p-5 shadow-xs transition-all space-y-3"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="badge badge-xs badge-primary badge-soft font-bold">
-                        {job.categoryLabel}
-                      </span>
-                      <span className={`badge badge-xs font-bold ${job.statusBadgeClass}`}>
-                        {job.statusLabel}
-                      </span>
-                      {applied && (
-                        <span className="badge badge-xs badge-success badge-soft font-bold">
-                          Applied
-                        </span>
-                      )}
-                    </div>
-                    <h2 className="text-sm font-black mt-1.5">{job.title}</h2>
-                    <div className="text-[10px] text-base-content/50 font-mono">
-                      {job.jobNumber}
-                    </div>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-sm font-black font-mono">
-                      {formatNaira(job.budget)}
-                    </div>
-                    <div className="text-[9px] text-base-content/50">
-                      {job.paymentModelLabel}
-                    </div>
-                  </div>
-                </div>
-
-                <p className="text-[11px] text-base-content/70 line-clamp-2">
-                  {job.description}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3 text-[10px] text-base-content/60">
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-3 h-3" />
-                    {job.isRemote ? "Remote" : job.location}
-                  </span>
-                  {job.deadline && (
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      Due {formatDate(job.deadline)}
+                extraBadges={
+                  applied ? (
+                    <span className="badge badge-xs badge-success badge-soft font-bold">
+                      Applied
                     </span>
-                  )}
-                  {job.clientName && (
-                    <span className="flex items-center gap-1">
-                      <Briefcase className="w-3 h-3" />
-                      {job.clientName}
-                    </span>
-                  )}
-                </div>
-
-                {job.requiredSkills.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
-                    {job.requiredSkills.slice(0, 5).map((skill) => (
-                      <span
-                        key={skill}
-                        className="badge badge-xs bg-[var(--surface-hover)] border-none font-medium"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                <div className="flex items-center justify-between pt-2 border-t border-base-300">
-                  <span className="text-[10px] text-base-content/50">
-                    {job.proofRequirements.length} proof requirement
-                    {job.proofRequirements.length === 1 ? "" : "s"}
-                  </span>
-                  <span className="text-xs font-bold text-primary flex items-center gap-1">
-                    View &amp; apply
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </Link>
+                  ) : null
+                }
+                actions={
+                  <>
+                    <BoosterJobShareButton job={job} />
+                    <Link
+                      href={`/booster/jobs/${job.id}`}
+                      className="relative z-10 flex items-center gap-1 text-xs font-bold text-primary"
+                    >
+                      View &amp; apply
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </>
+                }
+              />
             );
           })}
         </div>

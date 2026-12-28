@@ -12,6 +12,7 @@ export interface RadioStationCardView {
   name: string;
   frequency: string | null;
   city: string | null;
+  state: string | null;
   reachNote: string | null;
   logoUrl: string | null;
   categoriesCount: number;
@@ -70,6 +71,7 @@ export interface RadioClientStationDetail {
     name: string;
     frequency: string | null;
     city: string | null;
+    state: string | null;
     reachNote: string | null;
     logoUrl: string | null;
   };
@@ -103,6 +105,7 @@ export async function getRadioStationsForClient(): Promise<RadioStationCardView[
     name: station.name,
     frequency: station.frequency,
     city: station.city,
+    state: station.state ?? null,
     reachNote: station.reachNote,
     logoUrl: station.logoUrl ?? null,
     categoriesCount: station.stationCategories.filter(
@@ -175,6 +178,7 @@ export async function getRadioStationCatalogForClient(
       name: station.name,
       frequency: station.frequency,
       city: station.city,
+      state: station.state ?? null,
       reachNote: station.reachNote,
       logoUrl: station.logoUrl ?? null,
     },
@@ -222,6 +226,7 @@ export interface AdminRadioStationView {
   name: string;
   frequency: string | null;
   city: string | null;
+  state: string | null;
   reachNote: string | null;
   logoUrl: string | null;
   isActive: boolean;
@@ -455,6 +460,7 @@ export async function getAdminRadioData(): Promise<AdminRadioData> {
       name: station.name,
       frequency: station.frequency,
       city: station.city,
+      state: station.state ?? null,
       reachNote: station.reachNote,
       logoUrl: station.logoUrl ?? null,
       isActive: station.isActive,

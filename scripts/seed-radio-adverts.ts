@@ -23,40 +23,49 @@ export async function seedRadioAdverts(prisma: PrismaClient): Promise<void> {
       name: "Cool FM",
       frequency: "95.9",
       city: "Port Harcourt",
+      state: "Rivers State",
       reachNote: "PH, Ahoada, Degema, Yenagoa, Aba, Uyo, Owerri (~14m)",
     },
     {
       name: "Wazobia FM",
       frequency: "94.1",
       city: "Port Harcourt",
+      state: "Rivers State",
       reachNote: "PH, Ahoada, Degema, Yenagoa, Aba, Uyo, Owerri (~14m)",
     },
     {
       name: "Nigeria Info",
       frequency: "92.3",
       city: "Port Harcourt",
+      state: "Rivers State",
       reachNote: "PH, Ahoada, Degema, Yenagoa, Aba, Uyo, Owerri (~14m)",
     },
     {
       name: "Kids FM",
       frequency: "101.7",
       city: "Port Harcourt",
+      state: "Rivers State",
       reachNote: "PH, Ahoada, Degema, Yenagoa, Aba, Uyo, Owerri (~14m)",
     },
   ];
 
-   const stations = new Map<string, { id: number; name: string }>();
+  const stations = new Map<string, { id: number; name: string }>();
   for (const station of stationSeed) {
     let record = await prisma.radioStation.findFirst({
       where: {
         name: station.name,
-        frequency: station.frequency,
         city: station.city,
+        OR: [{ state: station.state }, { state: null }],
       },
     });
     if (!record) {
       record = await prisma.radioStation.create({
         data: { ...station, isActive: true },
+      });
+    } else if (!record.state) {
+      record = await prisma.radioStation.update({
+        where: { id: record.id },
+        data: { state: station.state },
       });
     }
     stations.set(station.name, { id: record.id, name: record.name });

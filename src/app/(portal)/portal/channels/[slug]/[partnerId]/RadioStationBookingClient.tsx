@@ -392,7 +392,13 @@ export default function RadioStationBookingClient({
             </h1>
             <div className="text-[11px] text-[var(--portal-muted)] font-mono mt-1">
               {station.station.frequency ? `${station.station.frequency} FM` : "FM Radio"}
-              {station.station.city ? ` · ${station.station.city}` : ""}
+              {[station.station.city, station.station.state]
+                .filter(Boolean)
+                .length > 0
+                ? ` · ${[station.station.city, station.station.state]
+                    .filter(Boolean)
+                    .join(", ")}`
+                : ""}
             </div>
             {station.station.reachNote && (
               <div className="text-xs text-[var(--portal-body)] mt-1 flex items-start gap-1.5">

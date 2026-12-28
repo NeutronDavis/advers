@@ -53,6 +53,7 @@ const EMPTY_STATION = {
   name: "",
   frequency: "",
   city: "",
+  state: "",
   reachNote: "",
   logoUrl: "",
   isActive: true,
@@ -273,6 +274,7 @@ export default function RadioAdminClient({
                       name: stationForm.name,
                       frequency: stationForm.frequency || null,
                       city: stationForm.city || null,
+                      state: stationForm.state || null,
                       reachNote: stationForm.reachNote || null,
                       logoUrl: stationForm.logoUrl || null,
                       isActive: stationForm.isActive,
@@ -308,6 +310,15 @@ export default function RadioAdminClient({
                   value={stationForm.city}
                   onChange={(e) => setStationForm({ ...stationForm, city: e.target.value })}
                   placeholder="Port Harcourt"
+                  className={INPUT}
+                />
+              </label>
+              <label className="form-control">
+                <span className="label-text text-[11px] font-bold">State</span>
+                <input
+                  value={stationForm.state}
+                  onChange={(e) => setStationForm({ ...stationForm, state: e.target.value })}
+                  placeholder="Rivers State"
                   className={INPUT}
                 />
               </label>
@@ -405,6 +416,7 @@ export default function RadioAdminClient({
                     <th>Station</th>
                     <th>Frequency</th>
                     <th>City</th>
+                    <th>State</th>
                     <th>Reach note</th>
                     <th>Status</th>
                     <th className="text-right">Actions</th>
@@ -431,6 +443,7 @@ export default function RadioAdminClient({
                       </td>
                       <td>{station.frequency || "—"}</td>
                       <td>{station.city || "—"}</td>
+                      <td>{station.state || "—"}</td>
                       <td className="max-w-[220px] truncate text-base-content/70">
                         {station.reachNote || "—"}
                       </td>
@@ -453,6 +466,7 @@ export default function RadioAdminClient({
                                 name: station.name,
                                 frequency: station.frequency || "",
                                 city: station.city || "",
+                                state: station.state || "",
                                 reachNote: station.reachNote || "",
                                 logoUrl: station.logoUrl || "",
                                 isActive: station.isActive,
@@ -555,6 +569,7 @@ export default function RadioAdminClient({
                       {station.name}
                       {station.frequency ? ` (${station.frequency})` : ""}
                       {station.city ? ` · ${station.city}` : ""}
+                      {station.state ? `, ${station.state}` : ""}
                       {!station.isActive ? " — inactive" : ""}
                     </option>
                   ))}

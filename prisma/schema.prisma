@@ -1993,6 +1993,7 @@ model RadioStation {
   name              String            @db.VarChar(100)
   frequency         String?           @db.VarChar(20)
   city              String?           @db.VarChar(100)
+  state             String?           @db.VarChar(100)
   reachNote         String?           @db.VarChar(255) @map("reach_note")
   logoUrl           String?           @db.Text @map("logo_url")
   isActive          Boolean           @default(true) @map("is_active")
@@ -2002,7 +2003,7 @@ model RadioStation {
   alcoholRules      AlcoholRule[]
   bookings          RadioBooking[]
 
-  @@unique([name, frequency, city])
+  @@unique([name, city, state])
   @@map("radio_stations")
 }
 

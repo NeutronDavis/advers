@@ -27,6 +27,7 @@ import {
   startBoosterJobAction,
   submitBoosterDeliverableAction,
 } from "@/server/actions/booster";
+import BoosterJobShareButton from "@/components/booster/BoosterJobShareButton";
 import type { BoosterJobDetailData } from "@/server/data/booster";
 
 type ActionResult = { success: true } | { success: false; error: string };
@@ -124,12 +125,15 @@ export default function JobDetailClient({
             {job.jobNumber}
           </div>
         </div>
-        <div className="text-left sm:text-right">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-base-content/50">
-            Budget
+        <div className="flex flex-col items-start gap-2 sm:items-end">
+          <BoosterJobShareButton job={job} />
+          <div className="text-left sm:text-right">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-base-content/50">
+              Budget
+            </div>
+            <div className="text-2xl font-black font-mono">{formatNaira(job.budget)}</div>
+            <div className="text-[10px] text-base-content/50">{job.paymentModelLabel}</div>
           </div>
-          <div className="text-2xl font-black font-mono">{formatNaira(job.budget)}</div>
-          <div className="text-[10px] text-base-content/50">{job.paymentModelLabel}</div>
         </div>
       </div>
 

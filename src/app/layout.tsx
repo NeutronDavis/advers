@@ -21,12 +21,21 @@ export const metadata: Metadata = {
     siteName: "Advers",
     title: "Advers | Nigeria's Multi-Channel Advertising Platform",
     description: DESCRIPTION,
+    images: [
+      {
+        url: "/logo.png",
+        width: 500,
+        height: 500,
+        alt: "Advers logo",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     site: "@ADVERS_ad",
     title: "Advers | Nigeria's Multi-Channel Advertising Platform",
     description: DESCRIPTION,
+    images: ["/logo.png"],
   },
   icons: {
     icon: [
