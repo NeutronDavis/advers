@@ -94,7 +94,7 @@ export interface ModerationCampaign {
   } | null;
 }
 
-type TabKey = "PENDING" | "QUOTE" | "AWAITING" | "ALL";
+type TabKey = "ALL" | "PENDING" | "QUOTE" | "AWAITING";
 
 type ActionResult = { success: true } | { success: false; error: string };
 
@@ -116,11 +116,15 @@ export default function ModerationClient({
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [activeTab, setActiveTab] = useState<TabKey>("PENDING");
+  const [activeTab, setActiveTab] = useState<TabKey>("ALL");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [quoteFor, setQuoteFor] = useState<string | null>(null);
   const [quoteForm, setQuoteForm] = useState(EMPTY_QUOTE);
+
+  const openCampaignDetail = (campaignId: string) => {
+    router.push(`/admin/moderation/${campaignId}`);
+  };
 
   const run = (action: () => Promise<ActionResult>, message: string) => {
     setError(null);
@@ -180,6 +184,7 @@ export default function ModerationClient({
     Number(quoteForm.taxAmount || 0);
 
   const tabs: { key: TabKey; label: string; statuses: string[] }[] = [
+    { key: "ALL", label: "All Campaigns", statuses: [] },
     {
       key: "PENDING",
       label: "Pending review",
@@ -195,7 +200,6 @@ export default function ModerationClient({
       label: "Awaiting advertiser / payment",
       statuses: ["AWAITING_APPROVAL", "AWAITING_PAYMENT", "CONFIRMED", "IN_PROGRESS"],
     },
-    { key: "ALL", label: "All campaigns", statuses: [] },
   ];
 
   const counts = Object.fromEntries(
@@ -302,7 +306,29 @@ export default function ModerationClient({
             return (
               <div
                 key={campaign.id}
-                className="card bg-base-200 border border-base-300 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4"
+                role="link"
+                tabIndex={0}
+                onClick={(event) => {
+                  const target = event.target as HTMLElement;
+                  if (
+                    target.closest(
+                      "button, a, input, select, textarea, label, [data-card-ignore]"
+                    )
+                  ) {
+                    return;
+                  }
+                  openCampaignDetail(campaign.id);
+                }}
+                onKeyDown={(event) => {
+                  if (
+                    event.target === event.currentTarget &&
+                    (event.key === "Enter" || event.key === " ")
+                  ) {
+                    event.preventDefault();
+                    openCampaignDetail(campaign.id);
+                  }
+                }}
+                className="card bg-base-200 border border-base-300 hover:border-primary/40 cursor-pointer rounded-3xl p-5 sm:p-6 shadow-xs space-y-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-3 border-b border-base-300">
                   <div>

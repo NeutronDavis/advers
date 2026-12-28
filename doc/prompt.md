@@ -141,3 +141,16 @@ Ask me before changing the schema. If something is unclear, ask instead of guess
 - a booster should be able to share a job, admin too shoul be able to see a share. also arrange the jobs accross admin , client and booster in a card
 - any user that create a job ether admin or client they sould be a ble to clik the card and view the job
 - the radio stations should be segmented into diffrent states for instace Cool FM, ther\e is cool fm in portharcourt, lagos etc. The reason is because each states have diffrent rate for the each category items so that means at the clent side for instance when a user clicks on FM and then the card list of the radio station of it's kind when any of it is cliked it opens another page listing out all the category for that radio station and when
+
+- at the admin side, take off the listed modules
+1. Channel Specs
+2. Trust & Dispute
+3. Proof of Performance 
+4. AdBooster Network
+5. Marketplace Moderation
+
+- in the `/admin/moderation` first `All Campaign` tab should be the first secondly display all the the campaigns in a card, also they should be a view page to view the campaign details and media provided  when a user clicks on the campaign card. at the side bare remove the badge `3 New` in the `Campaign Moderation` nav
+
+- In the `Media Inventory` module let the module display al the media uploaded into cloudinary form all the campaigns that wer rejected, and approved but completed campaigns so that the admin user can manage by deleting the file from cloudinary for storage management.
+
+- in this `/portal/campaigns` page 

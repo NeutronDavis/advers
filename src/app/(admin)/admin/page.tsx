@@ -3,8 +3,6 @@ import Link from "next/link";
 import {
   ShieldCheck,
   Tv,
-  FileCheck,
-  Sparkles,
   TrendingUp,
   AlertTriangle,
   ArrowRight,
@@ -434,7 +432,7 @@ export default async function AdminOperationsCockpitPage({
       </div>
 
       {/* Quick links */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link
           href="/admin/moderation"
           className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
@@ -445,30 +443,6 @@ export default async function AdminOperationsCockpitPage({
           <div>
             <div className="text-xs font-bold text-base-content">Campaign moderation</div>
             <div className="text-[11px] text-base-content/60">Review creative and dispatch orders</div>
-          </div>
-        </Link>
-        <Link
-          href="/admin/pop"
-          className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
-        >
-          <div className="w-10 h-10 rounded-xl bg-success/10 text-success flex items-center justify-center">
-            <FileCheck className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="text-xs font-bold text-base-content">Proof of performance</div>
-            <div className="text-[11px] text-base-content/60">Verify field and broadcast evidence</div>
-          </div>
-        </Link>
-        <Link
-          href="/admin/adboosters"
-          className="card bg-base-200 border border-base-300 rounded-2xl p-5 shadow-xs hover:border-primary/40 transition-colors flex items-center gap-3"
-        >
-          <div className="w-10 h-10 rounded-xl bg-warning/10 text-warning flex items-center justify-center">
-            <Sparkles className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="text-xs font-bold text-base-content">AdBoosters network</div>
-            <div className="text-[11px] text-base-content/60">Audit promoters and commissions</div>
           </div>
         </Link>
         <Link

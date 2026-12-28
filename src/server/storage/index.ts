@@ -112,34 +112,75 @@ export async function saveUploadedFile(input: {
   };
 }
 
+export interface DeleteStoredFileResult {
+  success: boolean;
+  error?: string;
+}
+
 /**
- * Deletes a Cloudinary asset by storage key. Legacy local keys (`uploads/...`)
- * still fall back to removing the file under `public/` for pre-Cloudinary rows.
+ * Strict delete used by admin storage management. Returns success only after
+ * the Cloudinary asset is destroyed (or already absent). Legacy local keys
+ * (`uploads/...`) remove the file under `public/`.
  */
-export async function deleteUploadedFile(storageKey: string): Promise<void> {
+export async function deleteStoredFile(
+  storageKey: string
+): Promise<DeleteStoredFileResult> {
   if (isLegacyLocalStorageKey(storageKey)) {
     const absolutePath = path.join(process.cwd(), "public", storageKey);
     try {
       await unlink(absolutePath);
-    } catch {
-      // Best-effort cleanup.
+      return { success: true };
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+        return { success: true };
+      }
+      return {
+        success: false,
+        error:
+          error instanceof Error ? error.message : "Could not delete the local file.",
+      };
     }
-    return;
   }
 
   const parsed = parseCloudinaryStorageKey(storageKey);
-  if (!parsed) return;
+  if (!parsed) {
+    return {
+      success: false,
+      error: "This asset does not have a valid Cloudinary storage key.",
+    };
+  }
 
   try {
     getCloudinaryConfig();
-    await cloudinary.uploader.destroy(parsed.publicId, {
+    const result = await cloudinary.uploader.destroy(parsed.publicId, {
       resource_type: parsed.resourceType,
       invalidate: true,
     });
+    if (result.result === "ok" || result.result === "not found") {
+      return { success: true };
+    }
+    return {
+      success: false,
+      error: `Cloudinary returned "${result.result ?? "unknown"}".`,
+    };
   } catch (error) {
-    console.warn(
-      "Could not delete Cloudinary asset:",
-      error instanceof Error ? error.message : error
-    );
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not delete the Cloudinary asset.",
+    };
+  }
+}
+
+/**
+ * Deletes a Cloudinary asset by storage key (best-effort cleanup for upload
+ * failure paths). Legacy local keys (`uploads/...`) remove the file under `public/`.
+ */
+export async function deleteUploadedFile(storageKey: string): Promise<void> {
+  const result = await deleteStoredFile(storageKey);
+  if (!result.success) {
+    console.warn("Could not delete Cloudinary asset:", result.error);
   }
 }
