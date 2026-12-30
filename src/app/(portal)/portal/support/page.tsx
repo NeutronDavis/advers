@@ -6,7 +6,6 @@ import {
   Headphones,
   MessageSquare,
   HelpCircle,
-  Phone,
   Mail,
   Send,
   CheckCircle2,
@@ -63,7 +62,7 @@ export default function HelpAndSupportPage() {
       </div>
 
       {/* Contact Channels Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* WhatsApp Direct */}
         <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-5 shadow-xs space-y-3">
           <div className="w-10 h-10 rounded-xl bg-[var(--portal-success-soft)] text-[var(--portal-success-strong)] flex items-center justify-center font-bold">
@@ -84,27 +83,6 @@ export default function HelpAndSupportPage() {
             className="btn btn-sm bg-[var(--portal-success)] hover:bg-[var(--portal-success-strong)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold w-full"
           >
             Chat on WhatsApp
-          </a>
-        </div>
-
-        {/* Priority Phone */}
-        <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-5 shadow-xs space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-[var(--portal-gold-soft-2)] text-[var(--portal-gold-ink)] flex items-center justify-center font-bold">
-            <Phone className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-sm font-bold text-[var(--portal-ink)]">
-              Direct Phone Line
-            </h3>
-            <p className="text-[11px] text-[var(--portal-muted)] mt-0.5">
-              Monday to Saturday, 8:00 AM – 7:00 PM WAT.
-            </p>
-          </div>
-          <a
-            href="tel:+2348000000000"
-            className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold w-full"
-          >
-            Call Support Desk
           </a>
         </div>
 
