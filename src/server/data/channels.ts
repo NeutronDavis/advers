@@ -27,6 +27,7 @@ export interface MediaPartnerView {
   state: string;
   locationDetails: string;
   screenSpecs: string | null;
+  dimension: string | null;
   loopCapacity: string | null;
   availableSlots: number;
   ratePerUnit: number;
@@ -81,6 +82,7 @@ function mapPartner(
     state: string;
     locationDetails: string;
     screenSpecs: string | null;
+    dimension: string | null;
     loopCapacity: string | null;
     availableSlots: number;
     ratePerUnit: number;
@@ -114,6 +116,7 @@ function mapPartner(
     state: partner.state,
     locationDetails: partner.locationDetails,
     screenSpecs: partner.screenSpecs,
+    dimension: partner.dimension,
     loopCapacity: partner.loopCapacity,
     availableSlots: partner.availableSlots,
     ratePerUnit: partner.ratePerUnit,

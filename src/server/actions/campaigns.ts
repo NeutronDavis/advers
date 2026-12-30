@@ -6,6 +6,7 @@ import { CampaignStatus, ChannelType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { canTransitionCampaign } from "@/lib/campaign-status";
+import { notifyAdmins } from "@/lib/notifications";
 import { mapCampaignRecord } from "@/server/data/campaigns";
 import { getChannelSpecFields } from "@/server/data/channel-specs";
 import { enforceRateLimit } from "@/server/security/rate-limit";
@@ -160,6 +161,54 @@ async function prepareChannelSubmission(input: {
   };
 }
 
+async function buildCampaignRateSnapshot(
+  inventoryId: string | null,
+  mediaSlotId: string | null
+) {
+  if (!inventoryId) return null;
+  const [inventory, slot] = await Promise.all([
+    prisma.mediaInventory.findUnique({
+      where: { id: inventoryId },
+      select: {
+        id: true,
+        inventoryCode: true,
+        name: true,
+        vendorName: true,
+        locationDetails: true,
+        city: true,
+        state: true,
+        dimension: true,
+        ratePerUnit: true,
+        unitType: true,
+      },
+    }),
+    mediaSlotId
+      ? prisma.mediaSlot.findUnique({
+          where: { id: mediaSlotId },
+          select: { id: true, label: true, rate: true, unitType: true },
+        })
+      : Promise.resolve(null),
+  ]);
+  if (!inventory) return null;
+  return {
+    inventoryId: inventory.id,
+    inventoryCode: inventory.inventoryCode,
+    placementName: inventory.name,
+    company: inventory.vendorName,
+    location: `${inventory.locationDetails}, ${inventory.city}, ${inventory.state}`,
+    dimension: inventory.dimension,
+    baseRate: inventory.ratePerUnit,
+    baseUnitType: inventory.unitType,
+    slotId: slot?.id ?? null,
+    slotLabel: slot?.label ?? null,
+    slotRate: slot?.rate ?? null,
+    slotUnitType: slot?.unitType ?? null,
+    applicableRate: slot?.rate ?? inventory.ratePerUnit,
+    applicableUnitType: slot?.unitType ?? inventory.unitType,
+    capturedAt: new Date().toISOString(),
+  };
+}
+
 export type CreateCampaignInput = z.input<typeof CreateCampaignSchema>;
 
 export type CreateCampaignResult =
@@ -224,7 +273,11 @@ export async function createCampaignAction(
   let inventoryId: string | null = null;
   if (parsed.data.inventoryId) {
     const inventory = await prisma.mediaInventory.findFirst({
-      where: { id: parsed.data.inventoryId, status: "OPERATIONAL" },
+      where: {
+        id: parsed.data.inventoryId,
+        channel: channelType,
+        status: "OPERATIONAL",
+      },
       select: { id: true },
     });
     if (!inventory) {
@@ -237,11 +290,14 @@ export async function createCampaignAction(
   if (parsed.data.mediaSlotId) {
     const slot = await prisma.mediaSlot.findUnique({
       where: { id: parsed.data.mediaSlotId },
-      include: { inventory: { select: { id: true, status: true } } },
+      include: {
+        inventory: { select: { id: true, status: true, channel: true } },
+      },
     });
     if (
       !slot ||
       slot.inventory.status !== "OPERATIONAL" ||
+      slot.inventory.channel !== channelType ||
       !["AVAILABLE", "LIMITED"].includes(slot.status) ||
       slot.booked >= slot.capacity
     ) {
@@ -259,6 +315,8 @@ export async function createCampaignAction(
     mediaSlotId = slot.id;
     inventoryId = slot.inventoryId;
   }
+
+  const rateSnapshot = await buildCampaignRateSnapshot(inventoryId, mediaSlotId);
 
   const campaign = await prisma.$transaction(async (tx) => {
     const created = await tx.campaign.create({
@@ -284,7 +342,10 @@ export async function createCampaignAction(
           parsed.data.creativeAssetUrl?.trim() || channelPrep.primary?.url || null,
         creativeAssetType:
           parsed.data.creativeAssetType?.trim() || channelPrep.primary?.mime || null,
-        channelConfigJson: JSON.stringify(channelPrep.config),
+        channelConfigJson: JSON.stringify({
+          ...channelPrep.config,
+          ...(rateSnapshot ? { __rateSnapshot: rateSnapshot } : {}),
+        }),
         notes: parsed.data.notes?.trim() || null,
         businessProfileId,
         inventoryId,
@@ -325,6 +386,13 @@ export async function createCampaignAction(
     });
 
     return created;
+  });
+
+  await notifyAdmins({
+    event: "CAMPAIGN_SUBMITTED",
+    title: "New campaign submitted",
+    body: `${session.name} submitted "${campaign.name}" for review.`,
+    link: `/admin/moderation/${campaign.id}`,
   });
 
   revalidatePath("/portal/dashboard");
@@ -432,6 +500,8 @@ export async function saveCampaignDraftAction(
     }
   }
 
+  const rateSnapshot = await buildCampaignRateSnapshot(inventoryId, mediaSlotId);
+
   const campaign = await prisma.$transaction(async (tx) => {
     const created = await tx.campaign.create({
       data: {
@@ -456,7 +526,10 @@ export async function saveCampaignDraftAction(
           parsed.data.creativeAssetUrl?.trim() || channelPrep.primary?.url || null,
         creativeAssetType:
           parsed.data.creativeAssetType?.trim() || channelPrep.primary?.mime || null,
-        channelConfigJson: JSON.stringify(channelPrep.config),
+        channelConfigJson: JSON.stringify({
+          ...channelPrep.config,
+          ...(rateSnapshot ? { __rateSnapshot: rateSnapshot } : {}),
+        }),
         notes: parsed.data.notes?.trim() || null,
         businessProfileId,
         inventoryId,
@@ -586,6 +659,13 @@ export async function submitCampaignDraftAction(
         metadata: JSON.stringify({ campaignId: campaign.id }),
       },
     });
+  });
+
+  await notifyAdmins({
+    event: "CAMPAIGN_SUBMITTED",
+    title: "Campaign submitted for review",
+    body: `${session.name} submitted draft "${campaign.name}" for review.`,
+    link: `/admin/moderation/${campaign.id}`,
   });
 
   revalidatePath(`/portal/campaigns/${campaign.id}`);

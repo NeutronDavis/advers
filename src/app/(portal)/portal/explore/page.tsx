@@ -23,6 +23,7 @@ export default async function ExploreAdvertisingPage() {
     state: item.state,
     locationDetails: item.locationDetails,
     screenSpecs: item.screenSpecs,
+    dimension: item.dimension,
     loopCapacity: item.loopCapacity,
     availableSlots: item.availableSlots,
     ratePerUnit: item.ratePerUnit,

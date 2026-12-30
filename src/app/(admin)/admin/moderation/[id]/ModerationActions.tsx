@@ -25,6 +25,12 @@ import {
   approveRadioBookingAction,
   rejectRadioBookingAction,
 } from "@/server/actions/radio-bookings";
+import {
+  approveCampaignAction,
+  archiveCampaignAction,
+  resumeCampaignAction,
+  suspendCampaignAction,
+} from "@/server/actions/admin-campaign-management";
 import { radioBookingStatusLabel } from "@/lib/radio-status";
 
 type ActionResult = { success: true } | { success: false; error: string };
@@ -47,6 +53,7 @@ export default function ModerationActions({
   statusLabel,
   budget,
   hasQuote,
+  archived,
   radioBooking,
 }: {
   campaignId: string;
@@ -55,6 +62,7 @@ export default function ModerationActions({
   statusLabel: string;
   budget: number;
   hasQuote: boolean;
+  archived: boolean;
   radioBooking: { id: string; status: string } | null;
 }) {
   const router = useRouter();
@@ -81,12 +89,20 @@ export default function ModerationActions({
 
   const normalized = normalizeCampaignStatus(status);
   const isRadioBooking = Boolean(radioBooking);
-  const canStartReview = !isRadioBooking && normalized === "SUBMITTED";
+  const canStartReview = !archived && !isRadioBooking && normalized === "SUBMITTED";
+  const canApprove =
+    !archived &&
+    !isRadioBooking &&
+    ["SUBMITTED", "UNDER_REVIEW", "QUOTE_REQUIRED", "AWAITING_APPROVAL"].includes(
+      normalized
+    );
   const canQuote =
+    !archived &&
     !isRadioBooking &&
     !hasQuote &&
     ["UNDER_REVIEW", "QUOTE_REQUIRED"].includes(normalized);
   const canDecide =
+    !archived &&
     !isRadioBooking &&
     [
       "SUBMITTED",
@@ -95,6 +111,10 @@ export default function ModerationActions({
       "PENDING_REVIEW",
       "REVISION_REQUESTED",
     ].includes(normalized);
+  const canSuspend =
+    !archived && ["CONFIRMED", "IN_PROGRESS"].includes(normalized);
+  const canResume = !archived && normalized === "ON_HOLD";
+  const canArchive = !archived;
 
   const openQuote = () => {
     setError(null);
@@ -162,7 +182,7 @@ export default function ModerationActions({
         </div>
       )}
 
-      {radioBooking?.status === "IN_REVIEW" && (
+      {!archived && radioBooking?.status === "IN_REVIEW" && (
         <div className="flex flex-wrap items-center justify-end gap-2 p-3 rounded-xl border border-primary/30 bg-primary/5">
           <button
             type="button"
@@ -313,6 +333,9 @@ export default function ModerationActions({
       )}
 
       <div className="flex flex-wrap items-center justify-end gap-2">
+        {archived && (
+          <span className="badge badge-sm badge-ghost font-bold">Archived</span>
+        )}
         {canStartReview && (
           <button
             type="button"
@@ -335,10 +358,67 @@ export default function ModerationActions({
             type="button"
             onClick={openQuote}
             disabled={isPending}
-            className="btn btn-sm btn-primary rounded-xl text-xs font-bold gap-1.5"
+            className="btn btn-sm btn-ghost border border-base-300 rounded-xl text-xs font-bold gap-1.5"
           >
             <FileText className="w-4 h-4" />
-            Approve &amp; create quote
+            Issue quote
+          </button>
+        )}
+
+        {canApprove && (
+          <button
+            type="button"
+            onClick={() =>
+              run(
+                () => approveCampaignAction(campaignId),
+                `${campaignName} approved. Invoice created and advertiser notified to pay.`
+              )
+            }
+            disabled={isPending}
+            className="btn btn-sm btn-primary rounded-xl text-xs font-bold gap-1.5"
+          >
+            {isPending ? (
+              <span className="loading loading-spinner loading-xs" />
+            ) : (
+              <CheckCircle2 className="w-4 h-4" />
+            )}
+            Approve
+          </button>
+        )}
+
+        {canSuspend && (
+          <button
+            type="button"
+            onClick={() => {
+              const reason = window.prompt("Reason for suspending this campaign:");
+              if (reason === null) return;
+              run(
+                () => suspendCampaignAction(campaignId, reason || undefined),
+                `${campaignName} suspended.`
+              );
+            }}
+            disabled={isPending}
+            className="btn btn-sm btn-ghost text-warning rounded-xl text-xs font-bold gap-1.5"
+          >
+            <Clock className="w-4 h-4" />
+            Suspend
+          </button>
+        )}
+
+        {canResume && (
+          <button
+            type="button"
+            onClick={() =>
+              run(
+                () => resumeCampaignAction(campaignId),
+                `${campaignName} resumed.`
+              )
+            }
+            disabled={isPending}
+            className="btn btn-sm btn-primary rounded-xl text-xs font-bold gap-1.5"
+          >
+            <Clock className="w-4 h-4" />
+            Resume
           </button>
         )}
 
@@ -381,9 +461,37 @@ export default function ModerationActions({
           </>
         )}
 
-        {!canStartReview &&
+        {canArchive && (
+          <button
+            type="button"
+            onClick={() => {
+              if (
+                !window.confirm(
+                  "Archive this campaign? It will be hidden from default lists but financial/audit history is preserved."
+                )
+              ) {
+                return;
+              }
+              run(
+                () => archiveCampaignAction(campaignId),
+                `${campaignName} archived.`
+              );
+            }}
+            disabled={isPending}
+            className="btn btn-sm btn-ghost text-error rounded-xl text-xs font-bold gap-1.5"
+          >
+            <XCircle className="w-4 h-4" />
+            Archive
+          </button>
+        )}
+
+        {!archived &&
+          !canStartReview &&
+          !canApprove &&
           !canQuote &&
           !canDecide &&
+          !canSuspend &&
+          !canResume &&
           radioBooking?.status !== "IN_REVIEW" && (
             <span className="badge badge-sm badge-ghost font-bold gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />

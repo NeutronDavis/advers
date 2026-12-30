@@ -31,6 +31,7 @@ export interface ExploreInventoryItem {
   state: string;
   locationDetails: string;
   screenSpecs: string | null;
+  dimension: string | null;
   loopCapacity: string | null;
   availableSlots: number;
   ratePerUnit: number;
@@ -387,8 +388,9 @@ export default function ExploreClient({
                   </span>
                 </div>
 
-                {item.screenSpecs && (
+                {(item.dimension || item.screenSpecs) && (
                   <div className="text-[10px] text-[var(--portal-muted)]">
+                    {item.dimension ? `Board dimension: ${item.dimension} · ` : ""}
                     {item.screenSpecs}
                     {item.loopCapacity ? ` · ${item.loopCapacity}` : ""}
                   </div>

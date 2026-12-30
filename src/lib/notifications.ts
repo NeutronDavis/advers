@@ -60,6 +60,34 @@ export async function dispatchNotificationSafe(
   }
 }
 
+export async function notifyAdmins(
+  input: Omit<NotificationInput, "userId">
+): Promise<void> {
+  try {
+    const admins = await prisma.user.findMany({
+      where: { role: "ADMIN" },
+      select: { id: true },
+    });
+    if (admins.length === 0) return;
+    await prisma.notification.createMany({
+      data: admins.map((admin) => ({
+        userId: admin.id,
+        event: input.event,
+        title: input.title,
+        body: input.body,
+        link: input.link || null,
+        channel: "IN_APP" as const,
+        readAt: null,
+      })),
+    });
+  } catch (error) {
+    console.error(
+      "Admin notification delivery failed:",
+      error instanceof Error ? error.message : error
+    );
+  }
+}
+
 export async function dispatchNotification(
   input: NotificationInput
 ): Promise<void> {

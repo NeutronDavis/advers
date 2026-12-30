@@ -17,9 +17,15 @@ export default async function AdminLayout({
   if (!hasAcceptedCurrentLegalTerms(user)) {
     redirect(legalAcceptancePath("/admin"));
   }
-  const unreadInboxCount = await prisma.feedback.count({
-    where: { status: "NEW" },
-  });
+  const [newInquiryCount, unreadAlertCount] = await Promise.all([
+    prisma.feedback.count({
+      where: { status: "NEW" },
+    }),
+    prisma.notification.count({
+      where: { userId: user.id, channel: "IN_APP", readAt: null },
+    }),
+  ]);
+  const unreadInboxCount = newInquiryCount + unreadAlertCount;
 
   return (
     <AdminShell user={user} unreadInboxCount={unreadInboxCount}>

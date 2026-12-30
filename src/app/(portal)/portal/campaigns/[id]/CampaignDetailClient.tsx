@@ -44,13 +44,23 @@ type ActionResult = { success: true } | { success: false; error: string };
 
 export default function CampaignDetailClient({
   campaign,
+  initialPaymentStatus = null,
 }: {
   campaign: CampaignDetailData;
+  initialPaymentStatus?: "success" | "failed" | null;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    initialPaymentStatus === "failed"
+      ? "Payment was not completed. You can try again when ready."
+      : null
+  );
+  const [notice, setNotice] = useState<string | null>(
+    initialPaymentStatus === "success"
+      ? "Payment received. Your campaign is now confirmed."
+      : null
+  );
 
   const latestQuote = campaign.quotes[0];
   const latestInvoice = campaign.invoices[0];
@@ -86,6 +96,30 @@ export default function CampaignDetailClient({
         return;
       }
       setNotice(message);
+      router.refresh();
+    });
+  };
+
+  const handlePayNow = (invoiceId: string) => {
+    setError(null);
+    setNotice(null);
+    startTransition(async () => {
+      const result = await payCampaignInvoiceAction(invoiceId);
+      if (!result.success) {
+        setError(result.error);
+        return;
+      }
+      if (result.alreadyPaid) {
+        setNotice("This invoice has already been paid.");
+        router.refresh();
+        return;
+      }
+      if (result.authorizationUrl) {
+        setNotice("Redirecting you to Paystack checkout...");
+        window.location.assign(result.authorizationUrl);
+        return;
+      }
+      setNotice("Payment initialized. Follow the checkout instructions.");
       router.refresh();
     });
   };
@@ -595,24 +629,24 @@ export default function CampaignDetailClient({
                 </div>
 
                 {canPay && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      run(
-                        () => payCampaignInvoiceAction(latestInvoice!.id),
-                        "Payment received. Campaign confirmed."
-                      )
-                    }
-                    disabled={isPending}
-                    className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5"
-                  >
-                    {isPending ? (
-                      <span className="loading loading-spinner loading-xs" />
-                    ) : (
-                      <CreditCard className="w-4 h-4" />
-                    )}
-                    {radioBooking ? "Pay for scheduled campaign (mock)" : "Pay now (mock)"}
-                  </button>
+                  <div className="flex flex-col items-stretch sm:items-end gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handlePayNow(latestInvoice!.id)}
+                      disabled={isPending}
+                      className="btn btn-sm bg-[var(--portal-obsidian)] hover:bg-[var(--portal-obsidian-hover)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold gap-1.5"
+                    >
+                      {isPending ? (
+                        <span className="loading loading-spinner loading-xs" />
+                      ) : (
+                        <CreditCard className="w-4 h-4" />
+                      )}
+                      Pay with Paystack
+                    </button>
+                    <span className="text-[10px] text-[var(--portal-muted)] text-right">
+                      Secure checkout powered by Paystack
+                    </span>
+                  </div>
                 )}
               </div>
             )}

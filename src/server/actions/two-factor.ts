@@ -86,7 +86,7 @@ export async function confirmTwoFactorAction(
       link: "/portal/settings/security",
     });
     revalidatePath("/portal/settings/security");
-    revalidatePath("/portal/wallet");
+    revalidatePath("/portal/dashboard");
     return { success: true };
   } catch (error) {
     return {
@@ -123,7 +123,7 @@ export async function disableTwoFactorAction(
       link: "/portal/settings/security",
     });
     revalidatePath("/portal/settings/security");
-    revalidatePath("/portal/wallet");
+    revalidatePath("/portal/dashboard");
     return { success: true };
   } catch (error) {
     return {
@@ -172,7 +172,7 @@ export async function recoverTwoFactorAction(
   });
 
   revalidatePath("/portal/settings/security");
-  revalidatePath("/portal/wallet");
+  revalidatePath("/portal/dashboard");
   return { success: true };
 }
 

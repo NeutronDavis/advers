@@ -41,7 +41,7 @@ export default function HelpAndSupportPage() {
     },
     {
       q: "Can I cancel a scheduled campaign before it goes live?",
-      a: "Yes. Campaigns in 'Draft' or 'Pending Review' can be cancelled immediately with 100% wallet refund. Once a campaign has been locked with a broadcast station or printer, cancellation is subject to the media partner's lead-time policy.",
+      a: "Yes. Campaigns in 'Draft' or 'Pending Review' can be cancelled immediately and are eligible for a full refund to your original payment method. Once a campaign has been locked with a broadcast station or printer, cancellation is subject to the media partner's lead-time policy.",
     },
   ];
 

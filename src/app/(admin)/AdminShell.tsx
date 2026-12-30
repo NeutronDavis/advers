@@ -17,6 +17,7 @@ import {
   Megaphone,
   RefreshCw,
   Radio,
+  Layers,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { logoutAction } from "@/server/actions/auth";
@@ -68,6 +69,7 @@ export default function AdminShell({
       href: "/admin/moderation",
       icon: ShieldCheck,
     },
+    { name: "Channels & Rates", href: "/admin/channels", icon: Layers },
     { name: "Media Inventory", href: "/admin/inventory", icon: Tv },
     { name: "Radio Adverts", href: "/admin/radio", icon: Radio },
     { name: "Booster Jobs", href: "/admin/boosters/jobs", icon: Briefcase },

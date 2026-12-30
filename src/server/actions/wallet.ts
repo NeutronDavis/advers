@@ -166,7 +166,7 @@ export async function fundWalletAction(input: {
     },
   });
 
-  revalidatePath("/portal/wallet");
+  revalidatePath("/portal/dashboard");
   return {
     success: true,
     reference,
@@ -210,7 +210,7 @@ export async function completeMockOnrampAction(
     },
   });
 
-  revalidatePath("/portal/wallet");
+  revalidatePath("/portal/dashboard");
   return { success: true };
 }
 
@@ -252,7 +252,7 @@ export async function addPayoutDestinationAction(input: {
         isDefault: existing === 0,
       },
     });
-    revalidatePath("/portal/wallet");
+    revalidatePath("/portal/dashboard");
     return { success: true, id: destination.id };
   } catch (error) {
     if (
@@ -295,7 +295,7 @@ export async function disablePayoutDestinationAction(
     }
   });
 
-  revalidatePath("/portal/wallet");
+  revalidatePath("/portal/dashboard");
   return { success: true };
 }
 
@@ -321,7 +321,7 @@ export async function setDefaultPayoutDestinationAction(
     }),
   ]);
 
-  revalidatePath("/portal/wallet");
+  revalidatePath("/portal/dashboard");
   return { success: true };
 }
 
@@ -512,9 +512,9 @@ export async function requestAdvertiserWithdrawalAction(input: {
       event: "WITHDRAWAL_FAILED",
       title: "Withdrawal failed",
       body: `${formatMoney(total)} was returned to your wallet.`,
-      link: "/portal/wallet",
+      link: "/portal/dashboard",
     });
-    revalidatePath("/portal/wallet");
+    revalidatePath("/portal/dashboard");
   };
 
   let payout;
@@ -571,7 +571,7 @@ export async function requestAdvertiserWithdrawalAction(input: {
       event: "WITHDRAWAL_SUBMITTED",
       title: "Withdrawal submitted",
       body: `${formatMoney(amount)} USDC is being sent to ${destination.label}.`,
-      link: "/portal/wallet",
+      link: "/portal/dashboard",
     });
   }
 
@@ -589,7 +589,7 @@ export async function requestAdvertiserWithdrawalAction(input: {
     },
   });
 
-  revalidatePath("/portal/wallet");
+  revalidatePath("/portal/dashboard");
   return {
     success: true,
     id: withdrawal.id,

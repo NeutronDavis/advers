@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Inbox,
   Search,
@@ -13,7 +14,9 @@ import {
   Building,
   Archive,
   ChevronRight,
+  Bell,
 } from "lucide-react";
+import { markAdminAlertsReadAction } from "@/server/actions/admin-alerts";
 
 export interface DatabaseFeedbackDTO {
   id: string;
@@ -30,10 +33,22 @@ export interface DatabaseFeedbackDTO {
   createdAt: string;
 }
 
+export interface AdminAlertDTO {
+  id: string;
+  event: string;
+  title: string;
+  body: string;
+  link: string | null;
+  readAt: string | null;
+  createdAt: string;
+}
+
 export default function InboxClient({
   initialInquiries,
+  adminAlerts = [],
 }: {
   initialInquiries: DatabaseFeedbackDTO[];
+  adminAlerts?: AdminAlertDTO[];
 }) {
   const [filter, setFilter] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -42,6 +57,15 @@ export default function InboxClient({
   );
   const [staffNote, setStaffNote] = useState<string>("");
   const [mobileDetailOpen, setMobileDetailOpen] = useState<boolean>(false);
+  const router = useRouter();
+  const [markingAlerts, startMarkingAlerts] = useTransition();
+
+  const markAlertsRead = () => {
+    startMarkingAlerts(async () => {
+      await markAdminAlertsReadAction();
+      router.refresh();
+    });
+  };
 
   // Filtering
   const filteredInquiries = initialInquiries.filter((item) => {
@@ -98,6 +122,56 @@ export default function InboxClient({
           ))}
         </div>
       </div>
+
+      {adminAlerts.length > 0 && (
+        <section className="card bg-base-200 border border-base-300 rounded-3xl p-4 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xs font-black uppercase tracking-wider text-base-content/70 flex items-center gap-1.5">
+              <Bell className="w-3.5 h-3.5 text-primary" />
+              Placement alerts
+            </h2>
+            <div className="flex items-center gap-2">
+              <span className="badge badge-xs badge-primary badge-soft font-bold">
+                {adminAlerts.filter((alert) => !alert.readAt).length} unread
+              </span>
+              {adminAlerts.some((alert) => !alert.readAt) && (
+                <button
+                  type="button"
+                  onClick={markAlertsRead}
+                  disabled={markingAlerts}
+                  className="btn btn-xs btn-ghost border border-base-300 rounded-lg font-bold"
+                >
+                  {markingAlerts ? "Marking..." : "Mark all read"}
+                </button>
+              )}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+            {adminAlerts.slice(0, 8).map((alert) => (
+              <Link
+                key={alert.id}
+                href={alert.link || "/admin/moderation"}
+                className="p-3 rounded-2xl border border-base-300 bg-base-100/40 hover:border-primary/40 transition-colors block"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-base-content">
+                    {alert.title}
+                  </span>
+                  {!alert.readAt && (
+                    <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                  )}
+                </div>
+                <p className="text-[11px] text-base-content/60 mt-0.5 line-clamp-2">
+                  {alert.body}
+                </p>
+                <div className="text-[10px] text-base-content/40 mt-1">
+                  {new Date(alert.createdAt).toLocaleString("en-NG")}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Unified Single Panel Split-Screen View (Left List + Vertical Divider + Right Body) */}
       <div className="bg-base-200 rounded-3xl border border-base-300 shadow-3d overflow-hidden flex flex-col lg:flex-row min-h-[650px]">

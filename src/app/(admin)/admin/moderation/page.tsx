@@ -15,6 +15,7 @@ export default async function CampaignModerationPage() {
   await requireStaff();
 
   const campaigns = await prisma.campaign.findMany({
+    where: { archivedAt: null },
     include: {
       client: { select: { name: true } },
       businessProfile: { select: { name: true } },

@@ -41,6 +41,7 @@ export interface AdminCampaignModerationDetail {
   notes: string | null;
   creativeAssetUrl: string | null;
   creativeAssetType: string | null;
+  archivedAt: string | null;
   createdAt: string;
   clientName: string;
   businessProfileName: string | null;
@@ -194,6 +195,7 @@ export async function getAdminCampaignModerationDetail(
     notes: campaign.notes,
     creativeAssetUrl: campaign.creativeAssetUrl,
     creativeAssetType: campaign.creativeAssetType,
+    archivedAt: campaign.archivedAt ? campaign.archivedAt.toISOString() : null,
     createdAt: campaign.createdAt.toISOString(),
     clientName: campaign.client?.name || campaign.contactName || "Advertiser",
     businessProfileName: campaign.businessProfile?.name ?? null,

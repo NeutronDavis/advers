@@ -8,6 +8,7 @@ import {
   Clock,
   Filter,
   MapPin,
+  Ruler,
   Search,
   ShieldCheck,
 } from "lucide-react";
@@ -143,6 +144,15 @@ export default function ChannelPartnersClient({
                   {partner.locationDetails} · {partner.city}, {partner.state}
                 </span>
               </div>
+
+              {partner.dimension && (
+                <div className="flex items-center gap-1.5 text-[11px] text-[var(--portal-body)]">
+                  <Ruler className="w-3.5 h-3.5 text-[var(--portal-muted)] shrink-0" />
+                  <span>
+                    Board dimension: <strong>{partner.dimension}</strong>
+                  </span>
+                </div>
+              )}
 
               <div className="grid grid-cols-2 gap-2 p-3 bg-[var(--portal-soft)] rounded-2xl text-[11px]">
                 <div>

@@ -17,6 +17,7 @@ export default async function AdminBoosterJobsPage() {
       take: 100,
     }),
     prisma.campaign.findMany({
+      where: { archivedAt: null },
       select: {
         id: true,
         name: true,

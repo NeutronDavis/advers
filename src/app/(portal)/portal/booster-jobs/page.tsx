@@ -20,7 +20,7 @@ export default async function AdvertiserBoosterJobsPage() {
   const [jobs, campaigns, businessProfiles] = await Promise.all([
     getAdvertiserBoosterJobs(user.clientId),
     prisma.campaign.findMany({
-      where: { clientId: user.clientId },
+      where: { clientId: user.clientId, archivedAt: null },
       select: { id: true, name: true, campaignNumber: true },
       orderBy: { createdAt: "desc" },
       take: 50,

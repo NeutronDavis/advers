@@ -154,3 +154,14 @@ Ask me before changing the schema. If something is unclear, ask instead of guess
 - In the `Media Inventory` module let the module display al the media uploaded into cloudinary form all the campaigns that wer rejected, and approved but completed campaigns so that the admin user can manage by deleting the file from cloudinary for storage management.
 
 - in this `/portal/campaigns` page 
+
+### Answer
+1. Admin approve before payment
+2. Campaign delete should be soft archive
+3. ignore this for now
+4. Dont remove the Ernings & Withdrawals for the AdBooster
+5. when the campaign is approved by the admin, the client can click on the campaign and make payment, a paystack payment gatway will be initialized, but currently we dont have paystack account yet so we will wait
+6. yes, introduce them
+
+## Update
+- when adding a billboard into the selected billbord chanael either static or led billboard, they shuld be a bilboard company name , location, dimention of the bord

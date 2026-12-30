@@ -146,7 +146,7 @@ export async function resolveAdvertiserWithdrawalAction(input: {
     },
   });
   revalidatePath("/admin/reconciliation");
-  revalidatePath("/portal/wallet");
+  revalidatePath("/portal/dashboard");
   return { success: true };
 }
 
@@ -193,10 +193,10 @@ export async function setWalletStatusAction(input: {
       input.status === "ACTIVE"
         ? "Your wallet can be used again."
         : "Your wallet is restricted. Contact support for details.",
-    link: "/portal/wallet",
+    link: "/portal/dashboard",
   });
 
   revalidatePath("/admin/reconciliation");
-  revalidatePath("/portal/wallet");
+  revalidatePath("/portal/dashboard");
   return { success: true };
 }

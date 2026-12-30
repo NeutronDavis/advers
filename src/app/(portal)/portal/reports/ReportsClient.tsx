@@ -6,9 +6,9 @@ import {
   Building2,
   CheckCircle2,
   Clock,
+  FileText,
   Layers,
   TrendingUp,
-  Wallet,
 } from "lucide-react";
 import { formatNaira } from "@/lib/format";
 
@@ -74,7 +74,7 @@ export default function ReportsClient({
       label: "Quoted",
       value: formatNaira(totals.totalQuoted),
       subtext: "Issued campaign quotes",
-      icon: <Wallet className="w-4 h-4" />,
+      icon: <FileText className="w-4 h-4" />,
     },
   ];
 

@@ -34,3 +34,15 @@ test("terminal campaign states cannot move backwards", () => {
   assert.equal(canTransitionCampaign("CANCELLED", "SUBMITTED"), false);
   assert.equal(canTransitionCampaign("REJECTED", "UNDER_REVIEW"), false);
 });
+
+test("admin approval, suspension and resume transitions are supported", () => {
+  assert.equal(canTransitionCampaign("SUBMITTED", "AWAITING_PAYMENT"), true);
+  assert.equal(canTransitionCampaign("UNDER_REVIEW", "AWAITING_PAYMENT"), true);
+  assert.equal(canTransitionCampaign("QUOTE_REQUIRED", "AWAITING_PAYMENT"), true);
+  assert.equal(canTransitionCampaign("AWAITING_APPROVAL", "AWAITING_PAYMENT"), true);
+  assert.equal(canTransitionCampaign("CONFIRMED", "ON_HOLD"), true);
+  assert.equal(canTransitionCampaign("IN_PROGRESS", "ON_HOLD"), true);
+  assert.equal(canTransitionCampaign("ON_HOLD", "CONFIRMED"), true);
+  assert.equal(canTransitionCampaign("ON_HOLD", "IN_PROGRESS"), true);
+  assert.equal(canTransitionCampaign("DRAFT", "AWAITING_PAYMENT"), false);
+});

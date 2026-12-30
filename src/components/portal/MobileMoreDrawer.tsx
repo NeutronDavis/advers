@@ -9,12 +9,10 @@ import {
   Settings,
   Sparkles,
   Users,
-  Wallet,
   X,
 } from "lucide-react";
 
 const ITEMS = [
-  { label: "Wallet & payments", href: "/portal/wallet", icon: Wallet },
   { label: "Reports", href: "/portal/reports", icon: BarChart3 },
   { label: "AdBoosters", href: "/portal/adboosters", icon: Sparkles },
   { label: "Influencer Hub", href: "/portal/influencers", icon: Users },

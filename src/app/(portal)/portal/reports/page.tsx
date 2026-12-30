@@ -30,7 +30,7 @@ export default async function ReportsPage({
       orderBy: [{ isPrimary: "desc" }, { createdAt: "asc" }],
     }),
     prisma.campaign.findMany({
-      where: { clientId: session.clientId },
+      where: { clientId: session.clientId, archivedAt: null },
       select: {
         id: true,
         name: true,

@@ -19,8 +19,12 @@ import {
   FileText,
   Music,
   Video,
+  Wallet,
 } from "lucide-react";
 import { getChannelTypeByMarketingLabel } from "@/lib/channels";
+import { formatNaira } from "@/lib/format";
+import type { ChannelRatePreview } from "@/lib/types/rates";
+import { getRatePreviewAction } from "@/server/actions/channel-rates";
 import type { ChannelSpecField } from "@/lib/channel-specs";
 import type { MediaAssetDTO } from "@/lib/media";
 import {
@@ -71,6 +75,8 @@ export default function CampaignCreateModal() {
   const [channelAssets, setChannelAssets] = useState<Record<string, MediaAssetDTO>>({});
   const [channelErrors, setChannelErrors] = useState<Record<string, string>>({});
   const [uploadingField, setUploadingField] = useState<string | null>(null);
+  const [ratePreview, setRatePreview] = useState<ChannelRatePreview | null>(null);
+  const [rateLoading, setRateLoading] = useState(false);
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -96,6 +102,34 @@ export default function CampaignCreateModal() {
       return next;
     });
   }, [isModalOpen, selectedChannel, businessProfiles]);
+
+  useEffect(() => {
+    if (!isModalOpen || !form.channel) {
+      setRatePreview(null);
+      setRateLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setRateLoading(true);
+    getRatePreviewAction({
+      channel: form.channel,
+      inventoryId: selectedInventoryId,
+      mediaSlotId: selectedMediaSlotId,
+    })
+      .then((result) => {
+        if (cancelled) return;
+        setRatePreview(result.success ? result.preview : null);
+        setRateLoading(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setRatePreview(null);
+        setRateLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isModalOpen, form.channel, selectedInventoryId, selectedMediaSlotId]);
 
   if (!isModalOpen) return null;
 
@@ -412,6 +446,56 @@ export default function CampaignCreateModal() {
               Your selected time slot is attached. The media partner will confirm
               the booking during review.
             </span>
+          </div>
+        )}
+
+        {form.channel && (
+          <div className="p-3 rounded-2xl bg-[var(--portal-soft)] border border-[var(--portal-line)] text-[11px] text-[var(--portal-body)] flex items-start gap-2">
+            <Wallet className="w-4 h-4 text-[var(--portal-gold-ink)] shrink-0 mt-0.5" />
+            {rateLoading ? (
+              <span>Fetching the latest rate from Advers...</span>
+            ) : ratePreview ? (
+              <div className="space-y-0.5">
+                <div className="font-black text-[var(--portal-ink)]">
+                  {ratePreview.scope === "channel"
+                    ? `Current rate: from ${formatNaira(ratePreview.rate)}${
+                        ratePreview.maxRate
+                          ? ` – ${formatNaira(ratePreview.maxRate)}`
+                          : ""
+                      } ${
+                        ratePreview.unitType
+                          ? ratePreview.unitType.replace(/_/g, " ")
+                          : "(varies by placement)"
+                      }`
+                    : `Current rate: ${formatNaira(ratePreview.rate)} ${
+                        ratePreview.unitType?.replace(/_/g, " ") ?? ""
+                      }`}
+                </div>
+                {ratePreview.scope === "channel" ? (
+                  <div className="text-[10px] text-[var(--portal-muted)]">
+                    {ratePreview.label}. Select a partner or time slot for the
+                    exact placement rate.
+                  </div>
+                ) : (
+                  <div className="text-[10px] text-[var(--portal-muted)]">
+                    {ratePreview.placementName}
+                    {ratePreview.slotLabel ? ` · ${ratePreview.slotLabel}` : ""}
+                    {ratePreview.company ? ` · ${ratePreview.company}` : ""}
+                    {ratePreview.location ? ` · ${ratePreview.location}` : ""}
+                    {ratePreview.dimension ? ` · ${ratePreview.dimension}` : ""}
+                  </div>
+                )}
+                <div className="text-[10px] text-[var(--portal-muted)]">
+                  Latest admin-managed rate shown before submission. Final invoice
+                  is confirmed after review and approval.
+                </div>
+              </div>
+            ) : (
+              <span>
+                No live rate is published for this selection yet. The media desk
+                will confirm pricing during review.
+              </span>
+            )}
           </div>
         )}
 

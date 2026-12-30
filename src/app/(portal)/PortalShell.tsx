@@ -9,7 +9,6 @@ import {
   Compass,
   Sparkles,
   Users,
-  Wallet,
   Headphones,
   Bell,
   LogOut,
@@ -113,7 +112,6 @@ export default function PortalShell({
 
   const manageNav = [
     { label: "Notifications", href: "/portal/notifications", icon: Bell },
-    { label: "Wallet & payments", href: "/portal/wallet", icon: Wallet },
     { label: "Team & access", href: "/portal/team", icon: UserCog },
     { label: "Account settings", href: "/portal/settings", icon: Settings },
     { label: "Help & support", href: "/portal/support", icon: Headphones },

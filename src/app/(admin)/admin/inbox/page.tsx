@@ -6,12 +6,28 @@ import InboxClient, { DatabaseFeedbackDTO } from "./InboxClient";
 export const dynamic = "force-dynamic";
 
 export default async function AdminInboxPage() {
-  await requireStaff();
+  const session = await requireStaff();
 
   // Query actual Feedback & Inquiry database items directly via Prisma
-  const feedbackItems = await prisma.feedback.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+  const [feedbackItems, notifications] = await Promise.all([
+    prisma.feedback.findMany({
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.notification.findMany({
+      where: { userId: session.id, channel: "IN_APP" },
+      orderBy: { createdAt: "desc" },
+      take: 20,
+    }),
+  ]);
+  const adminAlerts = notifications.map((notification) => ({
+    id: notification.id,
+    event: notification.event,
+    title: notification.title,
+    body: notification.body,
+    link: notification.link,
+    readAt: notification.readAt ? notification.readAt.toISOString() : null,
+    createdAt: notification.createdAt.toISOString(),
+  }));
 
   const initialInquiries: DatabaseFeedbackDTO[] = feedbackItems.map((item) => ({
     id: item.id,
@@ -28,5 +44,7 @@ export default async function AdminInboxPage() {
     createdAt: item.createdAt.toISOString(),
   }));
 
-  return <InboxClient initialInquiries={initialInquiries} />;
+  return (
+    <InboxClient initialInquiries={initialInquiries} adminAlerts={adminAlerts} />
+  );
 }

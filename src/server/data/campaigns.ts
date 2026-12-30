@@ -77,8 +77,8 @@ export async function getCampaignsForUser(
 ): Promise<Campaign[]> {
   const campaigns = await prisma.campaign.findMany({
     where: user.clientId
-      ? { OR: [{ userId: user.id }, { clientId: user.clientId }] }
-      : { userId: user.id },
+      ? { archivedAt: null, OR: [{ userId: user.id }, { clientId: user.clientId }] }
+      : { archivedAt: null, userId: user.id },
     include: { radioBooking: { select: { status: true } } },
     orderBy: { createdAt: "desc" },
   });

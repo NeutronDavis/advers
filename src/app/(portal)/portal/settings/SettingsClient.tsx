@@ -9,8 +9,6 @@ import {
   Save,
   CheckCircle2,
   AlertCircle,
-  CreditCard,
-  ArrowRight,
   Bell,
   ShieldCheck,
   Mail,
@@ -143,19 +141,17 @@ export default function SettingsClient({
         </div>
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
           <Link
+            href="/portal/campaigns"
+            className="btn btn-sm bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-body)] rounded-xl text-xs font-bold gap-1.5"
+          >
+            <span>My campaigns</span>
+          </Link>
+          <Link
             href="/portal/settings/security"
             className="btn btn-sm bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-body)] rounded-xl text-xs font-bold gap-1.5"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Security &amp; 2FA</span>
-          </Link>
-          <Link
-            href="/portal/wallet"
-            className="btn btn-sm bg-[var(--portal-soft)] border-[var(--portal-line)] text-[var(--portal-body)] rounded-xl text-xs font-bold gap-1.5"
-          >
-            <CreditCard className="w-3.5 h-3.5" />
-            <span>Wallet &amp; payments</span>
-            <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
       </div>

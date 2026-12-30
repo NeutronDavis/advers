@@ -11,6 +11,7 @@ import {
   Clock,
   FileCheck,
   MapPin,
+  Ruler,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -87,6 +88,9 @@ export default function PartnerDetailClient({
   );
   const selectedSlot = partner.slots.find((slot) => slot.id === selectedSlotId);
   const requirements = channelRequirements(channel);
+  const isBillboardPartner =
+    partner.channelType === "DIGITAL_BILLBOARD" ||
+    partner.channelType === "STATIC_BILLBOARD";
 
   const book = () => {
     if (!selectedSlot) return;
@@ -173,13 +177,24 @@ export default function PartnerDetailClient({
               </div>
               <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
                 <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
-                  Media owner
+                  {isBillboardPartner ? "Billboard company" : "Media owner"}
                 </div>
                 <div className="font-bold text-[var(--portal-ink)] mt-1 flex items-center gap-1">
                   <Building2 className="w-3.5 h-3.5 text-[var(--portal-muted)]" />
                   {partner.vendorName}
                 </div>
               </div>
+              {partner.dimension && (
+                <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
+                  <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
+                    Board dimension
+                  </div>
+                  <div className="font-bold text-[var(--portal-ink)] mt-1 flex items-center gap-1">
+                    <Ruler className="w-3.5 h-3.5 text-[var(--portal-muted)]" />
+                    {partner.dimension}
+                  </div>
+                </div>
+              )}
               <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
                 <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
                   Availability

@@ -5,9 +5,13 @@ import { CampaignStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { normalizeCampaignStatus } from "@/lib/campaign-status";
+import {
+  initializePaystackTransaction,
+  isPaystackConfigured,
+} from "@/server/payments/paystack";
 
 export type CommerceResult =
-  | { success: true }
+  | { success: true; authorizationUrl?: string; alreadyPaid?: boolean }
   | { success: false; error: string };
 
 function isTerminal(status: string): boolean {
@@ -187,82 +191,70 @@ export async function payCampaignInvoiceAction(
     return { success: false, error: "You do not have access to this invoice." };
   }
 
-  if (invoice.status === "PAID") return { success: true };
+  if (invoice.status === "PAID") {
+    return { success: true, alreadyPaid: true };
+  }
   if (!["PENDING", "OVERDUE"].includes(invoice.status)) {
     return { success: false, error: "This invoice cannot be paid." };
   }
+  if (normalizeCampaignStatus(campaign.status) !== "AWAITING_PAYMENT") {
+    return {
+      success: false,
+      error: "This campaign is not awaiting payment.",
+    };
+  }
+  if (!isPaystackConfigured()) {
+    return {
+      success: false,
+      error:
+        "Paystack payment is not configured yet. Please try again once payment gateway credentials are added.",
+    };
+  }
 
-  const reference = `MOCK-CAMPAIGN-${invoice.id}`;
-  const existingPayment = await prisma.payment.findUnique({ where: { reference } });
-  if (existingPayment) return { success: true };
+  const reference = `CAMPAIGN-${invoice.id}-${Date.now()}`;
+  const amountMinor = invoice.amountMinor ?? BigInt(invoice.amount) * BigInt(100);
+  const payment = await prisma.payment.create({
+    data: {
+      invoiceId: invoice.id,
+      amount: invoice.amount,
+      currency: invoice.currency,
+      amountMinor,
+      paymentMethod: "PAYSTACK",
+      reference,
+      status: "PENDING",
+    },
+  });
 
-  await prisma.$transaction(async (tx) => {
-    await tx.payment.create({
-      data: {
+  try {
+    const initialized = await initializePaystackTransaction({
+      email: session.email,
+      amountKobo: Number(amountMinor),
+      reference,
+      metadata: {
         invoiceId: invoice.id,
-        amount: invoice.amount,
-        currency: invoice.currency,
-        amountMinor: invoice.amountMinor ?? BigInt(invoice.amount) * BigInt(100),
-        paymentMethod: "MOCK_CHECKOUT",
-        reference,
-        status: "SUCCESS",
-      },
-    });
-
-    await tx.invoice.update({
-      where: { id: invoice.id },
-      data: { status: "PAID", paidAt: new Date() },
-    });
-
-    await tx.campaign.update({
-      where: { id: campaign.id },
-      data: { status: CampaignStatus.CONFIRMED },
-    });
-
-    await tx.radioBooking.updateMany({
-      where: { campaignId: campaign.id },
-      data: { status: "PAID", paidAt: new Date() },
-    });
-
-    await tx.campaignStatusEvent.create({
-      data: {
         campaignId: campaign.id,
-        fromStatus: campaign.status,
-        toStatus: CampaignStatus.CONFIRMED,
-        actorId: session.id,
-        note: "Payment received. Campaign confirmed.",
+        invoiceNumber: invoice.invoiceNumber,
       },
     });
-
-    await tx.ledgerEntry.create({
-      data: {
-        type: "CAMPAIGN_PAYMENT",
-        status: "HELD",
-        payerId: session.id,
-        grossAmount: invoice.amount,
-        feeAmount: 0,
-        netAmount: invoice.amount,
-        reference: `LEDGER-CAMPAIGN-${invoice.id}`,
-        campaignId: campaign.id,
-        metadataJson: JSON.stringify({ invoiceId: invoice.id }),
-      },
-    });
-
-    await tx.activityLog.create({
-      data: {
-        userId: session.id,
-        clientId: campaign.clientId,
-        action: "CAMPAIGN_PAYMENT_SUCCESS",
-        description: `${session.name} paid ${invoice.invoiceNumber} for "${campaign.name}".`,
-        metadata: JSON.stringify({ campaignId: campaign.id, invoiceId: invoice.id }),
-      },
-    });
-  }, { maxWait: 10000, timeout: 30000 });
-
-  revalidatePath(`/portal/campaigns/${campaign.id}`);
-  revalidatePath("/portal/campaigns");
-  revalidatePath("/admin/moderation");
-  return { success: true };
+    return {
+      success: true,
+      authorizationUrl: initialized.authorizationUrl,
+    };
+  } catch (error) {
+    await prisma.payment
+      .update({
+        where: { id: payment.id },
+        data: { status: "FAILED" },
+      })
+      .catch(() => undefined);
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not initialize Paystack payment.",
+    };
+  }
 }
 
 export async function cancelCampaignAction(

@@ -6,7 +6,7 @@ import { CampaignStatus, ChannelType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { normalizeCampaignStatus } from "@/lib/campaign-status";
-import { dispatchNotificationSafe } from "@/lib/notifications";
+import { dispatchNotificationSafe, notifyAdmins } from "@/lib/notifications";
 import { decimalToScaled, parseDateOnly } from "@/lib/radio-pricing";
 import { MAX_MEDIA_BYTES, hasMp3Signature, isMp3Upload } from "@/lib/media";
 import {
@@ -321,6 +321,13 @@ export async function createRadioBookingAction(
       return { campaignId: createdCampaign.id };
     }, { maxWait: 10000, timeout: 30000 });
 
+    await notifyAdmins({
+      event: "RADIO_BOOKING_SUBMITTED",
+      title: "New radio booking submitted",
+      body: `${session.name} submitted a radio booking for review.`,
+      link: `/admin/moderation/${result.campaignId}`,
+    });
+
     revalidateBookingPaths(result.campaignId);
     return { success: true, campaignId: result.campaignId };
   } catch (error) {
@@ -353,6 +360,9 @@ export async function approveRadioBookingAction(
   });
   if (!booking) return { success: false, error: "Radio booking not found." };
   const campaign = booking.campaign;
+  if (campaign.archivedAt) {
+    return { success: false, error: "Archived campaigns cannot be approved." };
+  }
 
   if (booking.status === "PAID") {
     return { success: true, campaignId: campaign.id };

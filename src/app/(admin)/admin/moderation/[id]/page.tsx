@@ -89,6 +89,16 @@ export default async function AdminCampaignModerationDetailPage({
         </div>
       </div>
 
+      {campaign.archivedAt && (
+        <div className="alert alert-warning text-xs rounded-2xl">
+          <AlertCircle className="w-4 h-4" />
+          <span>
+            This campaign was archived on {formatDate(campaign.archivedAt)}. It is
+            hidden from default lists but retained for audit and financial history.
+          </span>
+        </div>
+      )}
+
       <ModerationActions
         campaignId={campaign.id}
         campaignName={campaign.name}
@@ -96,6 +106,7 @@ export default async function AdminCampaignModerationDetailPage({
         statusLabel={campaign.statusLabel}
         budget={campaign.budget}
         hasQuote={campaign.quotes.length > 0}
+        archived={Boolean(campaign.archivedAt)}
         radioBooking={
           campaign.radioBooking
             ? { id: campaign.radioBooking.id, status: campaign.radioBooking.status }

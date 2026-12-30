@@ -117,7 +117,7 @@ export async function settleOnramp(
     event: "WALLET_FUNDED",
     title: "Wallet funded",
     body: `${formatMoney({ amountMinor: amount, currency })} is now available in your wallet.`,
-    link: "/portal/wallet",
+    link: "/portal/campaigns",
   });
 
   return { alreadyProcessed: false };
@@ -157,7 +157,7 @@ export async function failOnramp(
       event: "WALLET_FUNDING_FAILED",
       title: "Wallet funding failed",
       body: "The funding attempt did not complete. No funds were added.",
-      link: "/portal/wallet",
+      link: "/portal/campaigns",
     });
   }
   return { alreadyProcessed: false };
@@ -218,7 +218,7 @@ export async function settlePayout(
     event: "WITHDRAWAL_PAID",
     title: "Withdrawal paid",
     body: `${formatMoney({ amountMinor: withdrawal.amountMinor, currency })} was sent to your wallet.`,
-    link: "/portal/wallet",
+    link: "/portal/campaigns",
   });
 
   return { alreadyProcessed: false };
@@ -276,7 +276,7 @@ async function reverseWithdrawalHold(
     event: "WITHDRAWAL_FAILED",
     title: "Withdrawal failed",
     body: `${formatMoney({ amountMinor: total, currency })} was returned to your wallet.`,
-    link: "/portal/wallet",
+    link: "/portal/campaigns",
   });
 }
 

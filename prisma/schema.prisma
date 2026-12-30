@@ -770,6 +770,7 @@ model Campaign {
   duration                  String // e.g. "2 weeks"
   startDate                 DateTime?
   endDate                   DateTime?
+  archivedAt                DateTime?                  @map("archived_at")
   creativeAssetUrl          String?
   creativeAssetType         String? // e.g. "MP4 Video 1080x1920"
   arconCode                 String? // ARCON approval number
@@ -825,6 +826,7 @@ model MediaInventory {
   state           String
   locationDetails String
   screenSpecs     String?
+  dimension       String?     @db.VarChar(100)
   loopCapacity    String? // e.g. "12 slots (15s spot)"
   availableSlots  Int         @default(1)
   ratePerUnit     Int // in Naira (₦)
