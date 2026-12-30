@@ -247,49 +247,6 @@ export default function ExploreClient({
               <p className="text-xs text-[var(--portal-body)] leading-relaxed">
                 {channel.description}
               </p>
-
-              {/* Specs Pills */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-3 bg-[var(--portal-soft)] rounded-2xl text-[11px]">
-                <div>
-                  <div className="text-[10px] text-[var(--portal-muted)] font-bold uppercase">
-                    Starts from
-                  </div>
-                  <div className="text-xs font-black text-[var(--portal-ink)] mt-0.5">
-                    {channel.minBudget}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[10px] text-[var(--portal-muted)] font-bold uppercase">
-                    Duration
-                  </div>
-                  <div className="text-xs font-black text-[var(--portal-ink)] mt-0.5">
-                    {channel.typicalDuration}
-                  </div>
-                </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <div className="text-[10px] text-[var(--portal-muted)] font-bold uppercase">
-                    Estimated Reach
-                  </div>
-                  <div className="text-xs font-bold text-[var(--portal-success)] mt-0.5 truncate">
-                    {channel.reach}
-                  </div>
-                </div>
-              </div>
-
-              {/* Available Cities */}
-              <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[10px] font-bold text-[var(--portal-muted)] mr-1">
-                  Key Hubs:
-                </span>
-                {channel.locations.map((loc) => (
-                  <span
-                    key={loc}
-                    className="badge badge-xs bg-[var(--portal-surface)] border-[var(--portal-line)] text-[10px] text-[var(--portal-body)] font-medium"
-                  >
-                    {loc}
-                  </span>
-                ))}
-              </div>
             </div>
 
             <div className="pt-3 border-t border-[var(--portal-line-soft)] flex items-center justify-between">
