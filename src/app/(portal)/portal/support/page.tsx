@@ -78,7 +78,7 @@ export default function HelpAndSupportPage() {
             </p>
           </div>
           <a
-            href="https://wa.me/2348000000000"
+            href="https://wa.me/2347076128264"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-sm bg-[var(--portal-success)] hover:bg-[var(--portal-success-strong)] text-[var(--color-neutral-content)] border-none rounded-xl text-xs font-bold w-full"
@@ -118,14 +118,14 @@ export default function HelpAndSupportPage() {
               Media Email Desk
             </h3>
             <p className="text-[11px] text-[var(--portal-muted)] mt-0.5">
-              Send heavy media files or RFPs to media@advers.ng.
+              Send heavy media files or RFPs to support@advers.com.ng.
             </p>
           </div>
           <a
-            href="mailto:media@advers.ng"
+            href="mailto:support@advers.com.ng"
             className="btn btn-sm btn-ghost border-[var(--portal-line)] rounded-xl text-xs font-bold w-full"
           >
-            media@advers.ng
+            support@advers.com.ng
           </a>
         </div>
       </div>
