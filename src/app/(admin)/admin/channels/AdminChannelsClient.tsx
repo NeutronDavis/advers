@@ -29,7 +29,7 @@ import type {
   AdminChannelSpecDTO,
   AdminChannelsData,
 } from "@/server/data/admin-channels";
-import { uploadMediaAssetAction } from "@/server/actions/media";
+import { uploadMediaFileDirect } from "@/lib/upload-client";
 import {
   deleteChannelInventoryAction,
   deleteChannelSlotAction,
@@ -805,9 +805,7 @@ function InventoryFormModal({
     }
     setUploadingImage(true);
     try {
-      const data = new FormData();
-      data.append("file", file);
-      const upload = await uploadMediaAssetAction(data);
+      const upload = await uploadMediaFileDirect(file);
       if (!upload.success) {
         setImageError(upload.error);
         return;

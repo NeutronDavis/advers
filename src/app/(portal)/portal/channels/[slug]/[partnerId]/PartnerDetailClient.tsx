@@ -28,7 +28,7 @@ import {
   getBillboardPeriodMeta,
   validateBillboardQuote,
 } from "@/lib/billboard-pricing";
-import { uploadMediaAssetAction } from "@/server/actions/media";
+import { uploadMediaFileDirect } from "@/lib/upload-client";
 import type {
   MediaPartnerDetailView,
   MediaSlotView,
@@ -169,9 +169,7 @@ export default function PartnerDetailClient({
     }
     setUploadingCreative(true);
     try {
-      const data = new FormData();
-      data.append("file", file);
-      const upload = await uploadMediaAssetAction(data);
+      const upload = await uploadMediaFileDirect(file);
       if (!upload.success) {
         setCreativeError(upload.error);
         return;

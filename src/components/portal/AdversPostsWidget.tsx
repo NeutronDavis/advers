@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { AdversPostView } from "@/server/data/posts";
+import { ADVERS_LAUNCH_VIDEO_URL } from "@/lib/advers-posts";
 import AdversPostRequestModal from "@/components/portal/AdversPostRequestModal";
 
 interface WidgetSlide {
@@ -34,8 +35,8 @@ const INTRO_SLIDE: WidgetSlide = {
   body: "Promote your business, products and services inside the Advers app. Request an ADVERS Posts placement from the media desk.",
   ctaLabel: "Request to Advertise",
   ctaUrl: null,
-  imageUrl: null,
-  mediaType: "IMAGE",
+  imageUrl: ADVERS_LAUNCH_VIDEO_URL,
+  mediaType: "VIDEO",
   sponsorName: null,
   sponsorLogoUrl: null,
   category: null,

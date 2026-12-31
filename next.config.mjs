@@ -4,10 +4,12 @@ const nextConfig = {
   experimental: {
     agentUpgrade: "security",
     serverActions: {
-      // Media uploads go through a server action in v1. Production should use
-      // direct-to-storage signed uploads instead of a large action body.
+      // Media uploads now go directly to Cloudinary from the browser using
+      // signed upload tickets; keep room for smaller legacy action payloads.
       bodySizeLimit: "205mb",
     },
+    // Keep large request buffering safe for any remaining server-action payloads.
+    proxyClientMaxBodySize: "205mb",
   },
   images: {
     remotePatterns: [

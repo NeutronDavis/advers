@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import type { MediaAssetDTO } from "@/lib/media";
-import { uploadMediaAssetAction } from "@/server/actions/media";
+import { uploadMediaFileDirect } from "@/lib/upload-client";
 import { submitAdversPostRequestAction } from "@/server/actions/advers-post-requests";
 
 const ATTACHMENT_ACCEPT =
@@ -76,9 +76,7 @@ export default function AdversPostRequestModal({
     }
     setUploadingAttachment(true);
     try {
-      const data = new FormData();
-      data.append("file", file);
-      const upload = await uploadMediaAssetAction(data);
+      const upload = await uploadMediaFileDirect(file);
       if (!upload.success) {
         setAttachmentError(upload.error);
         return;

@@ -180,3 +180,6 @@ Ask me before changing the schema. If something is unclear, ask instead of guess
 - the ADVERS post on the AdBooster dashboard is still displaying the big card on mobile view, use the exactly way it is display on client side, and note, the KPI should should come first on desktop mode but the onmobie the mobile advers post display first
 
 - i would like the advers post request form to take file, which meand that the admin inbox will also preview and download file 
+
+
+- for the ADVERS Post accross the two place client and AdBooster dashboard, use the video `https://res.cloudinary.com/dv9a7vum/video/upload/v1798737306/Advers_Launch_16x9.mp4` for the initial post . the video is the advers launch video and it is 16:9 mp4 

@@ -3,7 +3,7 @@
 import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Image as ImageIcon, Loader2, Trash2, Upload } from "lucide-react";
-import { uploadMediaAssetAction } from "@/server/actions/media";
+import { uploadMediaFileDirect } from "@/lib/upload-client";
 import {
   addPortfolioMediaItemAction,
   deletePortfolioItemAction,
@@ -39,9 +39,7 @@ export default function PortfolioMediaManager({
     setUploading(true);
     startTransition(async () => {
       try {
-        const data = new FormData();
-        data.append("file", file);
-        const upload = await uploadMediaAssetAction(data);
+        const upload = await uploadMediaFileDirect(file);
         if (!upload.success) {
           setError(upload.error);
           return;

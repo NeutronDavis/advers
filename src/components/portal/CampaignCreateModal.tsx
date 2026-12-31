@@ -35,7 +35,7 @@ import {
   validateChannelSubmission,
   type ChannelAssetMeta,
 } from "@/lib/channel-validation";
-import { uploadMediaAssetAction } from "@/server/actions/media";
+import { uploadMediaFileDirect } from "@/lib/upload-client";
 
 const EMPTY_FORM = {
   name: "",
@@ -337,14 +337,7 @@ export default function CampaignCreateModal() {
     });
     setUploadingField(field.key);
     try {
-      const metadata = await readMediaMetadata(file);
-      const data = new FormData();
-      data.append("file", file);
-      if (metadata.width) data.append("width", String(metadata.width));
-      if (metadata.height) data.append("height", String(metadata.height));
-      if (metadata.durationSec) data.append("durationSec", String(metadata.durationSec));
-
-      const result = await uploadMediaAssetAction(data);
+      const result = await uploadMediaFileDirect(file);
       if (!result.success) {
         setChannelErrors((current) => ({ ...current, [field.key]: result.error }));
         return;

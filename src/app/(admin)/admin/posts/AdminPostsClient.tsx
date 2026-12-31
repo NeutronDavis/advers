@@ -23,7 +23,7 @@ import {
   publishAdversPostAction,
   updateAdversPostAction,
 } from "@/server/actions/advers-posts";
-import { uploadMediaAssetAction } from "@/server/actions/media";
+import { uploadMediaFileDirect } from "@/lib/upload-client";
 import type { AdversPostView } from "@/server/data/posts";
 
 type ActionResult = { success: true } | { success: false; error: string };
@@ -73,9 +73,7 @@ export default function AdminPostsClient({
     }
     setUploadingMedia(true);
     try {
-      const data = new FormData();
-      data.append("file", file);
-      const upload = await uploadMediaAssetAction(data);
+      const upload = await uploadMediaFileDirect(file);
       if (!upload.success) {
         setMediaError(upload.error);
         return;
