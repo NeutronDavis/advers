@@ -456,11 +456,11 @@ export default function AdminChannelsClient({
                   </div>
 
                   {inventory.imageUrl && (
-                    <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--surface-hover)] aspect-[16/10] max-h-72">
+                    <div className="overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--surface-hover)] aspect-video">
                       <img
                         src={inventory.imageUrl}
                         alt={`${inventory.name} billboard`}
-                        className="block h-full w-full object-contain"
+                        className="block h-full w-full object-cover"
                       />
                     </div>
                   )}
@@ -1035,11 +1035,11 @@ function InventoryFormModal({
             </label>
             <div className="flex flex-col sm:flex-row gap-3">
               {form.imageUrl ? (
-                <div className="relative w-full sm:w-48 h-32 rounded-xl overflow-hidden border border-[var(--border-default)] bg-[var(--surface-hover)] shrink-0 flex items-center justify-center">
+                <div className="relative w-full sm:w-48 aspect-video rounded-xl overflow-hidden border border-[var(--border-default)] bg-[var(--surface-hover)] shrink-0">
                   <img
                     src={form.imageUrl}
                     alt="Billboard preview"
-                    className="block w-full h-full object-contain"
+                    className="block w-full h-full object-cover"
                   />
                   <button
                     type="button"

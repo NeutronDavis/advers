@@ -241,11 +241,11 @@ export default function PartnerDetailClient({
       </div>
 
       {partner.imageUrl && (
-        <div className="flex items-center justify-center overflow-hidden rounded-3xl border border-[var(--portal-line)] bg-[var(--portal-soft)]">
+        <div className="overflow-hidden rounded-3xl border border-[var(--portal-line)] bg-[var(--portal-surface)] aspect-video">
           <img
             src={partner.imageUrl}
             alt={`${partner.name} billboard`}
-            className="block h-auto max-h-[520px] w-full object-contain"
+            className="block h-full w-full object-cover"
           />
         </div>
       )}
