@@ -313,11 +313,11 @@ export default function ExploreClient({
                 className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] hover:border-[var(--portal-gold)] rounded-3xl p-5 shadow-xs space-y-3 transition-all"
               >
                 {item.imageUrl && (
-                  <div className="overflow-hidden rounded-2xl border border-[var(--portal-line)]">
+                  <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-[var(--portal-line)] bg-[var(--portal-soft)] aspect-[16/10] max-h-72">
                     <img
                       src={item.imageUrl}
                       alt={`${item.name} billboard`}
-                      className="w-full h-40 object-cover"
+                      className="block h-full w-full object-contain"
                     />
                   </div>
                 )}

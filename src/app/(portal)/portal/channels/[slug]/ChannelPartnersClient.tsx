@@ -120,11 +120,11 @@ export default function ChannelPartnersClient({
               className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] hover:border-[var(--portal-gold)] rounded-3xl p-5 shadow-xs transition-all space-y-3 group"
             >
               {partner.imageUrl && (
-                <div className="overflow-hidden rounded-2xl border border-[var(--portal-line)]">
+                <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-[var(--portal-line)] bg-[var(--portal-soft)] aspect-[16/10] max-h-72">
                   <img
                     src={partner.imageUrl}
                     alt={`${partner.name} billboard`}
-                    className="w-full h-40 object-cover"
+                    className="block h-full w-full object-contain"
                   />
                 </div>
               )}
