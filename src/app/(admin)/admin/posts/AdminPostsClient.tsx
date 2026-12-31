@@ -6,10 +6,14 @@ import {
   AlertCircle,
   Archive,
   CheckCircle2,
+  Image as ImageIcon,
   Megaphone,
   Pencil,
   Plus,
   Send,
+  Trash2,
+  Upload,
+  Video,
   X,
 } from "lucide-react";
 import { formatDate } from "@/lib/format";
@@ -19,6 +23,7 @@ import {
   publishAdversPostAction,
   updateAdversPostAction,
 } from "@/server/actions/advers-posts";
+import { uploadMediaAssetAction } from "@/server/actions/media";
 import type { AdversPostView } from "@/server/data/posts";
 
 type ActionResult = { success: true } | { success: false; error: string };
@@ -27,6 +32,7 @@ const EMPTY_FORM = {
   title: "",
   body: "",
   imageUrl: "",
+  mediaType: "IMAGE",
   ctaLabel: "Learn more",
   ctaUrl: "",
   sponsorName: "",
@@ -51,6 +57,48 @@ export default function AdminPostsClient({
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [uploadingMedia, setUploadingMedia] = useState(false);
+  const [mediaError, setMediaError] = useState<string | null>(null);
+
+  const handleMediaUpload = async (file: File) => {
+    setMediaError(null);
+    const mime = file.type.toLowerCase();
+    const imageTypes = ["image/jpeg", "image/png", "image/webp"];
+    const videoTypes = ["video/mp4", "video/webm", "video/quicktime"];
+    if (!imageTypes.includes(mime) && !videoTypes.includes(mime)) {
+      setMediaError(
+        "Upload an image (JPEG, PNG or WebP) or video (MP4, WebM or MOV)."
+      );
+      return;
+    }
+    setUploadingMedia(true);
+    try {
+      const data = new FormData();
+      data.append("file", file);
+      const upload = await uploadMediaAssetAction(data);
+      if (!upload.success) {
+        setMediaError(upload.error);
+        return;
+      }
+      if (!["IMAGE", "VIDEO"].includes(upload.asset.kind)) {
+        setMediaError("ADVERS Posts accept only image or video files.");
+        return;
+      }
+      setForm((current) => ({
+        ...current,
+        imageUrl: upload.asset.url,
+        mediaType: upload.asset.kind,
+      }));
+    } catch (uploadError) {
+      setMediaError(
+        uploadError instanceof Error
+          ? uploadError.message
+          : "Could not upload the media file."
+      );
+    } finally {
+      setUploadingMedia(false);
+    }
+  };
 
   const run = (action: () => Promise<ActionResult>, message: string) => {
     setError(null);
@@ -73,15 +121,18 @@ export default function AdminPostsClient({
     setEditingId(null);
     setForm(EMPTY_FORM);
     setError(null);
+    setMediaError(null);
     setShowForm(true);
   };
 
   const openEdit = (post: AdversPostView) => {
     setEditingId(post.id);
+    setMediaError(null);
     setForm({
       title: post.title,
       body: post.body,
       imageUrl: post.imageUrl || "",
+      mediaType: post.mediaType === "VIDEO" ? "VIDEO" : "IMAGE",
       ctaLabel: post.ctaLabel || "Learn more",
       ctaUrl: post.ctaUrl || "",
       sponsorName: post.sponsorName,
@@ -103,6 +154,7 @@ export default function AdminPostsClient({
       title: form.title,
       body: form.body,
       imageUrl: form.imageUrl,
+      mediaType: form.mediaType === "VIDEO" ? ("VIDEO" as const) : ("IMAGE" as const),
       ctaLabel: form.ctaLabel,
       ctaUrl: form.ctaUrl,
       sponsorName: form.sponsorName,
@@ -217,17 +269,94 @@ export default function AdminPostsClient({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <label className="text-xs font-bold">Image URL</label>
-              <input
-                type="url"
-                maxLength={4096}
-                value={form.imageUrl}
-                onChange={(event) =>
-                  setForm((current) => ({ ...current, imageUrl: event.target.value }))
-                }
-                className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)]"
-              />
+            <div className="space-y-2">
+              <label className="text-xs font-bold">Post media (image or video)</label>
+              {form.imageUrl ? (
+                <div className="relative rounded-2xl overflow-hidden border border-base-300 bg-[var(--surface-input)]">
+                  {form.mediaType === "VIDEO" ? (
+                    <video
+                      src={form.imageUrl}
+                      controls
+                      muted
+                      className="w-full h-44 object-cover bg-black/30"
+                    />
+                  ) : (
+                    <img
+                      src={form.imageUrl}
+                      alt="ADVERS post preview"
+                      className="w-full h-44 object-cover"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((current) => ({
+                        ...current,
+                        imageUrl: "",
+                        mediaType: "IMAGE",
+                      }))
+                    }
+                    disabled={uploadingMedia}
+                    className="btn btn-xs btn-circle btn-error absolute top-2 right-2"
+                    aria-label="Remove post media"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="badge badge-xs badge-neutral absolute bottom-2 left-2 gap-1 font-bold">
+                    {form.mediaType === "VIDEO" ? (
+                      <Video className="w-3 h-3" />
+                    ) : (
+                      <ImageIcon className="w-3 h-3" />
+                    )}
+                    {form.mediaType === "VIDEO" ? "Video" : "Image"}
+                  </span>
+                </div>
+              ) : (
+                <div className="h-44 rounded-2xl border border-dashed border-base-300 bg-[var(--surface-input)] flex flex-col items-center justify-center text-base-content/50 gap-1">
+                  {form.mediaType === "VIDEO" ? (
+                    <Video className="w-8 h-8" />
+                  ) : (
+                    <ImageIcon className="w-8 h-8" />
+                  )}
+                  <span className="text-[11px] font-bold">
+                    No media uploaded
+                  </span>
+                </div>
+              )}
+              <label
+                className={`btn btn-sm btn-ghost border border-base-300 rounded-xl font-bold gap-1.5 w-fit ${
+                  uploadingMedia ? "pointer-events-none opacity-60" : "cursor-pointer"
+                }`}
+              >
+                {uploadingMedia ? (
+                  <span className="loading loading-spinner loading-xs" />
+                ) : (
+                  <Upload className="w-4 h-4" />
+                )}
+                {uploadingMedia
+                  ? "Uploading media..."
+                  : form.imageUrl
+                    ? "Replace media"
+                    : "Upload image or video"}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                  className="hidden"
+                  disabled={uploadingMedia}
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) void handleMediaUpload(file);
+                    event.target.value = "";
+                  }}
+                />
+              </label>
+              <p className="text-[10px] text-base-content/50">
+                Upload an image (JPEG, PNG, WebP) or video (MP4, WebM, MOV). The
+                carousel renders images and videos automatically.
+              </p>
+              {mediaError && (
+                <p className="text-[10px] font-bold text-error">{mediaError}</p>
+              )}
             </div>
             <div className="space-y-1">
               <label className="text-xs font-bold">Sponsor logo URL</label>

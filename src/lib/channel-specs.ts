@@ -52,12 +52,11 @@ function field(
 
 export const DEFAULT_CHANNEL_SPECS: Record<ChannelTypeValue, ChannelSpecField[]> = {
   DIGITAL_BILLBOARD: [
-    field("media_file", "Screen creative (video or image)", "FILE", true, {
-      mediaKind: "VIDEO",
+    field("media_file", "Screen creative (image or video)", "FILE", true, {
       accept: `${VIDEO_ACCEPT},${IMAGE_ACCEPT}`,
       maxBytes: 100 * 1024 * 1024,
       maxDurationSec: 30,
-      help: "MP4/WebM video or a high-resolution still. Most screens loop 10–30s spots.",
+      help: "MP4/WebM/MOV video or a high-resolution image. Most screens loop 10–30s spots.",
       sortOrder: 1,
     }),
     field("duration_seconds", "Spot duration (seconds)", "NUMBER", true, {
@@ -78,12 +77,12 @@ export const DEFAULT_CHANNEL_SPECS: Record<ChannelTypeValue, ChannelSpecField[]>
     }),
   ],
   STATIC_BILLBOARD: [
-    field("artwork", "Artwork / poster", "FILE", true, {
+    field("artwork", "Artwork / poster (image)", "FILE", true, {
       mediaKind: "IMAGE",
       accept: IMAGE_ACCEPT,
       maxBytes: 40 * 1024 * 1024,
       minWidth: 1000,
-      help: "High-resolution print-ready artwork.",
+      help: "High-resolution print-ready image artwork (JPEG, PNG or WebP).",
       sortOrder: 1,
     }),
     field("dimensions", "Artwork dimensions", "TEXT", true, {

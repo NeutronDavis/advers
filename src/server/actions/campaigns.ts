@@ -7,6 +7,12 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { canTransitionCampaign } from "@/lib/campaign-status";
 import { notifyAdmins } from "@/lib/notifications";
+import {
+  billboardCreativeRule,
+  validateBillboardQuote,
+  withBillboardCreativeRules,
+  type BillboardQuote,
+} from "@/lib/billboard-pricing";
 import { mapCampaignRecord } from "@/server/data/campaigns";
 import { getChannelSpecFields } from "@/server/data/channel-specs";
 import { enforceRateLimit } from "@/server/security/rate-limit";
@@ -35,6 +41,7 @@ const CreateCampaignSchema = z.object({
   businessProfileId: z.string().optional(),
   inventoryId: z.string().optional(),
   mediaSlotId: z.string().optional(),
+  billingQuantity: z.number().int().positive().optional(),
   productService: z.string().optional(),
   targetAudience: z.string().optional(),
   startDate: OptionalDate,
@@ -93,6 +100,8 @@ async function prepareChannelSubmission(input: {
   | { ok: false; error: string }
 > {
   const fields = await getChannelSpecFields(input.channel);
+  const validationFields = withBillboardCreativeRules(fields, input.channel);
+  const billboardRule = billboardCreativeRule(input.channel);
   const config = parseChannelConfig(input.channelConfigJson);
   const fileFieldValues = fields
     .filter((field) => field.inputType === "FILE")
@@ -127,8 +136,45 @@ async function prepareChannelSubmission(input: {
     };
   }
 
+  if (billboardRule) {
+    const fileFields = fields.filter((field) => field.inputType === "FILE");
+    if (input.requireRequired && fileFields.length > 0) {
+      const hasAllowedAsset = fileFields.some((field) => {
+        const asset = assetsByField[field.key];
+        return Boolean(
+          asset &&
+            (billboardRule.allowedKinds as string[]).includes(asset.kind)
+        );
+      });
+      if (!hasAllowedAsset) {
+        return {
+          ok: false,
+          error:
+            input.channel === ChannelType.STATIC_BILLBOARD
+              ? "Upload a billboard image (JPEG, PNG or WebP) to book a static billboard."
+              : "Upload an image or video creative to book a digital billboard.",
+        };
+      }
+    }
+    for (const field of fileFields) {
+      const asset = assetsByField[field.key];
+      if (
+        asset &&
+        !(billboardRule.allowedKinds as string[]).includes(asset.kind)
+      ) {
+        return {
+          ok: false,
+          error:
+            input.channel === ChannelType.STATIC_BILLBOARD
+              ? "Static billboards require an image file (JPEG, PNG or WebP)."
+              : "Digital billboards accept an image or video file.",
+        };
+      }
+    }
+  }
+
   const validation = validateChannelSubmission({
-    fields,
+    fields: validationFields,
     config,
     assets: assetsByField,
     requireRequired: input.requireRequired,
@@ -163,7 +209,8 @@ async function prepareChannelSubmission(input: {
 
 async function buildCampaignRateSnapshot(
   inventoryId: string | null,
-  mediaSlotId: string | null
+  mediaSlotId: string | null,
+  billboardQuote?: BillboardQuote | null
 ) {
   if (!inventoryId) return null;
   const [inventory, slot] = await Promise.all([
@@ -178,6 +225,7 @@ async function buildCampaignRateSnapshot(
         city: true,
         state: true,
         dimension: true,
+        orientation: true,
         ratePerUnit: true,
         unitType: true,
       },
@@ -197,14 +245,22 @@ async function buildCampaignRateSnapshot(
     company: inventory.vendorName,
     location: `${inventory.locationDetails}, ${inventory.city}, ${inventory.state}`,
     dimension: inventory.dimension,
+    orientation: inventory.orientation,
     baseRate: inventory.ratePerUnit,
     baseUnitType: inventory.unitType,
     slotId: slot?.id ?? null,
     slotLabel: slot?.label ?? null,
     slotRate: slot?.rate ?? null,
     slotUnitType: slot?.unitType ?? null,
-    applicableRate: slot?.rate ?? inventory.ratePerUnit,
-    applicableUnitType: slot?.unitType ?? inventory.unitType,
+    applicableRate: billboardQuote
+      ? inventory.ratePerUnit
+      : slot?.rate ?? inventory.ratePerUnit,
+    applicableUnitType: billboardQuote
+      ? billboardQuote.unitType
+      : slot?.unitType ?? inventory.unitType,
+    billingQuantity: billboardQuote?.quantity ?? null,
+    billingTotal: billboardQuote?.total ?? null,
+    duration: billboardQuote?.duration ?? null,
     capturedAt: new Date().toISOString(),
   };
 }
@@ -270,53 +326,102 @@ export async function createCampaignAction(
     businessProfileId = profile.id;
   }
 
+  const isBillboard =
+    channelType === ChannelType.DIGITAL_BILLBOARD ||
+    channelType === ChannelType.STATIC_BILLBOARD;
+
   let inventoryId: string | null = null;
-  if (parsed.data.inventoryId) {
+  let mediaSlotId: string | null = null;
+  let billboardQuote: BillboardQuote | null = null;
+
+  if (isBillboard) {
+    if (!parsed.data.inventoryId) {
+      return {
+        success: false,
+        error: "Select a billboard placement to book.",
+      };
+    }
     const inventory = await prisma.mediaInventory.findFirst({
       where: {
         id: parsed.data.inventoryId,
         channel: channelType,
         status: "OPERATIONAL",
       },
-      select: { id: true },
+      select: { id: true, ratePerUnit: true, unitType: true },
     });
     if (!inventory) {
-      return { success: false, error: "That media inventory is not available." };
+      return { success: false, error: "That billboard is not available." };
     }
-    inventoryId = inventory.id;
-  }
-
-  let mediaSlotId: string | null = null;
-  if (parsed.data.mediaSlotId) {
-    const slot = await prisma.mediaSlot.findUnique({
-      where: { id: parsed.data.mediaSlotId },
-      include: {
-        inventory: { select: { id: true, status: true, channel: true } },
-      },
+    if (parsed.data.billingQuantity === undefined) {
+      return {
+        success: false,
+        error: "Choose how many days, weeks or months you want to book.",
+      };
+    }
+    const quote = validateBillboardQuote({
+      unitType: inventory.unitType,
+      ratePerUnit: inventory.ratePerUnit,
+      quantity: parsed.data.billingQuantity,
     });
-    if (
-      !slot ||
-      slot.inventory.status !== "OPERATIONAL" ||
-      slot.inventory.channel !== channelType ||
-      !["AVAILABLE", "LIMITED"].includes(slot.status) ||
-      slot.booked >= slot.capacity
-    ) {
-      return {
-        success: false,
-        error: "That time slot is no longer available. Choose another time.",
-      };
+    if (!quote.valid) {
+      return { success: false, error: quote.error };
     }
-    if (inventoryId && slot.inventoryId !== inventoryId) {
-      return {
-        success: false,
-        error: "The selected time slot does not belong to the selected partner.",
-      };
+    billboardQuote = quote;
+    inventoryId = inventory.id;
+  } else {
+    if (parsed.data.inventoryId) {
+      const inventory = await prisma.mediaInventory.findFirst({
+        where: {
+          id: parsed.data.inventoryId,
+          channel: channelType,
+          status: "OPERATIONAL",
+        },
+        select: { id: true },
+      });
+      if (!inventory) {
+        return {
+          success: false,
+          error: "That media inventory is not available.",
+        };
+      }
+      inventoryId = inventory.id;
     }
-    mediaSlotId = slot.id;
-    inventoryId = slot.inventoryId;
+
+    if (parsed.data.mediaSlotId) {
+      const slot = await prisma.mediaSlot.findUnique({
+        where: { id: parsed.data.mediaSlotId },
+        include: {
+          inventory: { select: { id: true, status: true, channel: true } },
+        },
+      });
+      if (
+        !slot ||
+        slot.inventory.status !== "OPERATIONAL" ||
+        slot.inventory.channel !== channelType ||
+        !["AVAILABLE", "LIMITED"].includes(slot.status) ||
+        slot.booked >= slot.capacity
+      ) {
+        return {
+          success: false,
+          error: "That time slot is no longer available. Choose another time.",
+        };
+      }
+      if (inventoryId && slot.inventoryId !== inventoryId) {
+        return {
+          success: false,
+          error: "The selected time slot does not belong to the selected partner.",
+        };
+      }
+      mediaSlotId = slot.id;
+      inventoryId = slot.inventoryId;
+    }
   }
 
-  const rateSnapshot = await buildCampaignRateSnapshot(inventoryId, mediaSlotId);
+  const rateSnapshot = await buildCampaignRateSnapshot(
+    inventoryId,
+    mediaSlotId,
+    billboardQuote
+  );
 
   const campaign = await prisma.$transaction(async (tx) => {
     const created = await tx.campaign.create({
@@ -329,8 +434,8 @@ export async function createCampaignAction(
         status: CampaignStatus.SUBMITTED,
         objective: parsed.data.goal,
         targetLocation: parsed.data.location,
-        budget: parsed.data.budget,
-        duration: parsed.data.duration,
+        budget: billboardQuote ? billboardQuote.total : parsed.data.budget,
+        duration: billboardQuote ? billboardQuote.duration : parsed.data.duration,
         startDate: parsed.data.startDate,
         endDate: parsed.data.endDate,
         productService: parsed.data.productService?.trim() || null,
@@ -412,6 +517,7 @@ const SaveDraftSchema = z.object({
   businessProfileId: z.string().optional(),
   inventoryId: z.string().optional(),
   mediaSlotId: z.string().optional(),
+  billingQuantity: z.number().int().positive().optional(),
   productService: z.string().optional(),
   targetAudience: z.string().optional(),
   startDate: OptionalDate,
@@ -479,28 +585,65 @@ export async function saveCampaignDraftAction(
     if (profile) businessProfileId = profile.id;
   }
 
-  let inventoryId: string | null = null;
-  if (parsed.data.inventoryId) {
-    const inventory = await prisma.mediaInventory.findFirst({
-      where: { id: parsed.data.inventoryId, status: "OPERATIONAL" },
-      select: { id: true },
-    });
-    if (inventory) inventoryId = inventory.id;
-  }
+  const isBillboard =
+    channelType === ChannelType.DIGITAL_BILLBOARD ||
+    channelType === ChannelType.STATIC_BILLBOARD;
 
+  let inventoryId: string | null = null;
   let mediaSlotId: string | null = null;
-  if (parsed.data.mediaSlotId) {
-    const slot = await prisma.mediaSlot.findUnique({
-      where: { id: parsed.data.mediaSlotId },
-      select: { id: true, inventoryId: true },
-    });
-    if (slot && (!inventoryId || slot.inventoryId === inventoryId)) {
-      mediaSlotId = slot.id;
-      inventoryId = slot.inventoryId;
+  let billboardQuote: BillboardQuote | null = null;
+
+  if (isBillboard) {
+    if (parsed.data.inventoryId) {
+      const inventory = await prisma.mediaInventory.findFirst({
+        where: {
+          id: parsed.data.inventoryId,
+          channel: channelType,
+          status: "OPERATIONAL",
+        },
+        select: { id: true, ratePerUnit: true, unitType: true },
+      });
+      if (inventory) {
+        inventoryId = inventory.id;
+        if (parsed.data.billingQuantity !== undefined) {
+          const quote = validateBillboardQuote({
+            unitType: inventory.unitType,
+            ratePerUnit: inventory.ratePerUnit,
+            quantity: parsed.data.billingQuantity,
+          });
+          if (!quote.valid) {
+            return { success: false, error: quote.error };
+          }
+          billboardQuote = quote;
+        }
+      }
+    }
+  } else {
+    if (parsed.data.inventoryId) {
+      const inventory = await prisma.mediaInventory.findFirst({
+        where: { id: parsed.data.inventoryId, status: "OPERATIONAL" },
+        select: { id: true },
+      });
+      if (inventory) inventoryId = inventory.id;
+    }
+
+    if (parsed.data.mediaSlotId) {
+      const slot = await prisma.mediaSlot.findUnique({
+        where: { id: parsed.data.mediaSlotId },
+        select: { id: true, inventoryId: true },
+      });
+      if (slot && (!inventoryId || slot.inventoryId === inventoryId)) {
+        mediaSlotId = slot.id;
+        inventoryId = slot.inventoryId;
+      }
     }
   }
 
-  const rateSnapshot = await buildCampaignRateSnapshot(inventoryId, mediaSlotId);
+  const rateSnapshot = await buildCampaignRateSnapshot(
+    inventoryId,
+    mediaSlotId,
+    billboardQuote
+  );
 
   const campaign = await prisma.$transaction(async (tx) => {
     const created = await tx.campaign.create({
@@ -513,8 +656,10 @@ export async function saveCampaignDraftAction(
         status: CampaignStatus.DRAFT,
         objective: parsed.data.goal || "To be defined",
         targetLocation: parsed.data.location || "To be confirmed",
-        budget: parsed.data.budget || 0,
-        duration: parsed.data.duration || "To be confirmed",
+        budget: billboardQuote ? billboardQuote.total : parsed.data.budget || 0,
+        duration: billboardQuote
+          ? billboardQuote.duration
+          : parsed.data.duration || "To be confirmed",
         startDate: parsed.data.startDate,
         endDate: parsed.data.endDate,
         productService: parsed.data.productService?.trim() || null,
@@ -621,8 +766,43 @@ export async function submitCampaignDraftAction(
       durationSec: link.asset.durationSec,
     };
   }
+  const billboardRule = billboardCreativeRule(campaign.channel);
+  if (billboardRule) {
+    const fileFields = channelFields.filter((field) => field.inputType === "FILE");
+    const hasAllowedAsset = fileFields.some((field) => {
+      const asset = assetsByField[field.key];
+      return Boolean(
+        asset && (billboardRule.allowedKinds as string[]).includes(asset.kind)
+      );
+    });
+    if (!hasAllowedAsset) {
+      return {
+        success: false,
+        error:
+          campaign.channel === ChannelType.STATIC_BILLBOARD
+            ? "Upload a billboard image (JPEG, PNG or WebP) before submitting."
+            : "Upload an image or video creative before submitting.",
+      };
+    }
+    for (const field of fileFields) {
+      const asset = assetsByField[field.key];
+      if (
+        asset &&
+        !(billboardRule.allowedKinds as string[]).includes(asset.kind)
+      ) {
+        return {
+          success: false,
+          error:
+            campaign.channel === ChannelType.STATIC_BILLBOARD
+              ? "Static billboards require an image file (JPEG, PNG or WebP)."
+              : "Digital billboards accept an image or video file.",
+        };
+      }
+    }
+  }
+
   const channelValidation = validateChannelSubmission({
-    fields: channelFields,
+    fields: withBillboardCreativeRules(channelFields, campaign.channel),
     config: channelConfig,
     assets: assetsByField,
     requireRequired: true,

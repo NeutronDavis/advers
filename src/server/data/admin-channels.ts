@@ -30,6 +30,8 @@ export interface AdminChannelInventoryDTO {
   locationDetails: string;
   screenSpecs: string | null;
   dimension: string | null;
+  orientation: string | null;
+  imageUrl: string | null;
   loopCapacity: string | null;
   availableSlots: number;
   ratePerUnit: number;
@@ -138,6 +140,8 @@ export async function getAdminChannelsData(): Promise<AdminChannelsData> {
     locationDetails: item.locationDetails,
     screenSpecs: item.screenSpecs,
     dimension: item.dimension,
+    orientation: item.orientation,
+    imageUrl: item.imageUrl,
     loopCapacity: item.loopCapacity,
     availableSlots: item.availableSlots,
     ratePerUnit: item.ratePerUnit,

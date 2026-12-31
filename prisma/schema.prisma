@@ -39,6 +39,7 @@ enum FeedbackType {
   FEEDBACK
   COMPLAINT
   BILLBOARD_ENQUIRY
+  ADVERS_POST_REQUEST
   OTHER
 }
 
@@ -827,6 +828,8 @@ model MediaInventory {
   locationDetails String
   screenSpecs     String?
   dimension       String?     @db.VarChar(100)
+  orientation     String?     @db.VarChar(20)
+  imageUrl        String?     @db.Text
   loopCapacity    String? // e.g. "12 slots (15s spot)"
   availableSlots  Int         @default(1)
   ratePerUnit     Int // in Naira (₦)
@@ -1461,6 +1464,7 @@ model AdversPost {
   title              String
   body               String           @db.Text
   imageUrl           String?          @db.Text
+  mediaType          String           @default("IMAGE") @db.VarChar(20)
   ctaLabel           String?
   ctaUrl             String?          @db.Text
   sponsorName        String

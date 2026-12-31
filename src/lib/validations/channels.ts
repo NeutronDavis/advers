@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isBillboardBillingUnit } from "@/lib/billboard-pricing";
 
 export const CHANNEL_TYPE_VALUES = [
   "DIGITAL_BILLBOARD",
@@ -39,6 +40,12 @@ const optionalInt = z.preprocess(
   z.number().int().min(0).nullable().optional()
 );
 
+const optionalOrientation = z.preprocess(
+  (value) =>
+    typeof value === "string" && value.trim() === "" ? null : value,
+  z.enum(["PORTRAIT", "LANDSCAPE"]).nullable().optional()
+);
+
 const requiredInt = (label: string, min = 0) =>
   z.preprocess(
     (value) => (typeof value === "string" ? Number(value) : value),
@@ -55,9 +62,11 @@ export const channelInventorySchema = z
     state: requiredText("State"),
     locationDetails: requiredText("Location details", 3),
     dimension: optionalText,
+    orientation: optionalOrientation,
+    imageUrl: optionalText,
     screenSpecs: optionalText,
     loopCapacity: optionalText,
-    availableSlots: requiredInt("Available slots", 0),
+    availableSlots: optionalInt,
     ratePerUnit: requiredInt("Rate", 0),
     unitType: requiredText("Billing unit"),
     vendorName: requiredText("Company name", 2),
@@ -65,12 +74,35 @@ export const channelInventorySchema = z
     status: z.enum(["OPERATIONAL", "INACTIVE", "MAINTENANCE"]).default("OPERATIONAL"),
   })
   .superRefine((data, ctx) => {
-    if (!isBillboardChannel(data.channel)) return;
+    if (!isBillboardChannel(data.channel)) {
+      if (data.availableSlots === null || data.availableSlots === undefined) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["availableSlots"],
+          message: "Available slots is required.",
+        });
+      }
+      return;
+    }
     if (!data.dimension || data.dimension.trim().length < 2) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["dimension"],
         message: "Board dimension is required for billboard placements (e.g. 14m x 8m).",
+      });
+    }
+    if (!data.orientation) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["orientation"],
+        message: "Choose whether the billboard is portrait or landscape.",
+      });
+    }
+    if (!isBillboardBillingUnit(data.unitType)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["unitType"],
+        message: "Billboard billing period must be per day, per week or per month.",
       });
     }
   });

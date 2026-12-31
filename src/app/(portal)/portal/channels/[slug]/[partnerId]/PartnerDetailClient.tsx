@@ -10,14 +10,25 @@ import {
   CheckCircle2,
   Clock,
   FileCheck,
+  Image as ImageIcon,
   MapPin,
   Ruler,
   ShieldCheck,
   Sparkles,
+  Trash2,
+  Upload,
+  Video,
 } from "lucide-react";
 import { formatDate, formatNaira } from "@/lib/format";
 import { useCampaign } from "@/context/CampaignContext";
 import type { ChannelCatalogItem } from "@/lib/channels";
+import type { MediaAssetDTO } from "@/lib/media";
+import {
+  billboardCreativeRule,
+  getBillboardPeriodMeta,
+  validateBillboardQuote,
+} from "@/lib/billboard-pricing";
+import { uploadMediaAssetAction } from "@/server/actions/media";
 import type {
   MediaPartnerDetailView,
   MediaSlotView,
@@ -55,11 +66,16 @@ function channelRequirements(channel: ChannelCatalogItem): string[] {
         "Episode publish date and show notes",
         "Episode link or download report",
       ];
-    case "DIGITAL_BILLBOARD":
     case "STATIC_BILLBOARD":
       return [
-        "MP4 video or high-resolution JPEG/PNG",
-        "15s or 30s loop-compatible creative",
+        "Upload a print-ready image (JPEG, PNG or WebP)",
+        "High-resolution artwork matching the board dimension",
+        "Proof photos after installation",
+      ];
+    case "DIGITAL_BILLBOARD":
+      return [
+        "Upload an image or video creative (MP4, WebM, MOV, JPEG, PNG or WebP)",
+        "15s or 30s loop-compatible creative where applicable",
         "Day and night proof photos after going live",
       ];
     default:
@@ -79,6 +95,9 @@ export default function PartnerDetailClient({
   partner: MediaPartnerDetailView;
 }) {
   const { openCreateModal } = useCampaign();
+  const isBillboardPartner =
+    partner.channelType === "DIGITAL_BILLBOARD" ||
+    partner.channelType === "STATIC_BILLBOARD";
   const availableSlots = partner.slots.filter(
     (slot) =>
       slot.remaining > 0 && ["AVAILABLE", "LIMITED"].includes(slot.status)
@@ -88,13 +107,91 @@ export default function PartnerDetailClient({
   );
   const selectedSlot = partner.slots.find((slot) => slot.id === selectedSlotId);
   const requirements = channelRequirements(channel);
-  const isBillboardPartner =
-    partner.channelType === "DIGITAL_BILLBOARD" ||
-    partner.channelType === "STATIC_BILLBOARD";
+
+  const [billingQuantity, setBillingQuantity] = useState(1);
+  const [creativeAsset, setCreativeAsset] = useState<MediaAssetDTO | null>(null);
+  const [uploadingCreative, setUploadingCreative] = useState(false);
+  const [creativeError, setCreativeError] = useState<string | null>(null);
+
+  const periodMeta = getBillboardPeriodMeta(partner.unitType);
+  const creativeRule = billboardCreativeRule(partner.channelType);
+  const billboardQuote = isBillboardPartner
+    ? validateBillboardQuote({
+        unitType: partner.unitType,
+        ratePerUnit: partner.ratePerUnit,
+        quantity: billingQuantity,
+      })
+    : null;
+  const billboardReady = Boolean(
+    isBillboardPartner &&
+      billboardQuote?.valid &&
+      creativeAsset &&
+      creativeRule &&
+      (creativeRule.allowedKinds as string[]).includes(creativeAsset.kind)
+  );
 
   const book = () => {
+    if (isBillboardPartner) {
+      if (
+        !billboardQuote?.valid ||
+        !creativeAsset ||
+        !creativeRule ||
+        !(creativeRule.allowedKinds as string[]).includes(creativeAsset.kind)
+      ) {
+        return;
+      }
+      openCreateModal(channel.label, partner.id, undefined, {
+        billingQuantity: billboardQuote.quantity,
+        unitType: billboardQuote.unitType,
+        ratePerUnit: billboardQuote.ratePerUnit,
+        totalBill: billboardQuote.total,
+        duration: billboardQuote.duration,
+        asset: creativeAsset,
+        dimension: partner.dimension,
+        locationDetails: partner.locationDetails,
+      });
+      return;
+    }
     if (!selectedSlot) return;
     openCreateModal(channel.label, partner.id, selectedSlot.id);
+  };
+
+  const handleCreativeUpload = async (file: File) => {
+    if (!creativeRule) return;
+    setCreativeError(null);
+    if (!creativeRule.accept.split(",").includes(file.type.toLowerCase())) {
+      setCreativeError(
+        partner.channelType === "STATIC_BILLBOARD"
+          ? "Static billboards require an image file (JPEG, PNG or WebP)."
+          : "Upload an image (JPEG, PNG, WebP) or video (MP4, WebM, MOV) file."
+      );
+      return;
+    }
+    setUploadingCreative(true);
+    try {
+      const data = new FormData();
+      data.append("file", file);
+      const upload = await uploadMediaAssetAction(data);
+      if (!upload.success) {
+        setCreativeError(upload.error);
+        return;
+      }
+      if (!(creativeRule.allowedKinds as string[]).includes(upload.asset.kind)) {
+        setCreativeError(
+          partner.channelType === "STATIC_BILLBOARD"
+            ? "Static billboards require an image file."
+            : "Digital billboards accept only image or video files."
+        );
+        return;
+      }
+      setCreativeAsset(upload.asset);
+    } catch (error) {
+      setCreativeError(
+        error instanceof Error ? error.message : "Could not upload creative."
+      );
+    } finally {
+      setUploadingCreative(false);
+    }
   };
 
   return (
@@ -145,6 +242,16 @@ export default function PartnerDetailClient({
         </div>
       </div>
 
+      {partner.imageUrl && (
+        <div className="overflow-hidden rounded-3xl border border-[var(--portal-line)] bg-[var(--portal-surface)] max-h-[420px]">
+          <img
+            src={partner.imageUrl}
+            alt={`${partner.name} billboard`}
+            className="w-full h-full max-h-[420px] object-cover"
+          />
+        </div>
+      )}
+
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 space-y-6">
           <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
@@ -154,7 +261,9 @@ export default function PartnerDetailClient({
                 Partner details
               </h2>
               <p className="text-[11px] text-[var(--portal-muted)]">
-                Review the media partner information before selecting a time.
+                {isBillboardPartner
+                  ? "Review the billboard information before choosing your booking duration."
+                  : "Review the media partner information before selecting a time."}
               </p>
             </div>
 
@@ -192,19 +301,24 @@ export default function PartnerDetailClient({
                   <div className="font-bold text-[var(--portal-ink)] mt-1 flex items-center gap-1">
                     <Ruler className="w-3.5 h-3.5 text-[var(--portal-muted)]" />
                     {partner.dimension}
+                    {partner.orientation
+                      ? ` · ${partner.orientation === "PORTRAIT" ? "Portrait" : "Landscape"}`
+                      : ""}
                   </div>
                 </div>
               )}
-              <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
-                <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
-                  Availability
+              {!isBillboardPartner && (
+                <div className="p-3 rounded-2xl bg-[var(--portal-soft)]">
+                  <div className="text-[10px] font-bold uppercase text-[var(--portal-muted)]">
+                    Availability
+                  </div>
+                  <div className="font-bold text-[var(--portal-ink)] mt-1 flex items-center gap-1">
+                    <CalendarDays className="w-3.5 h-3.5 text-[var(--portal-muted)]" />
+                    {availableSlots.length} bookable time
+                    {availableSlots.length === 1 ? "" : "s"}
+                  </div>
                 </div>
-                <div className="font-bold text-[var(--portal-ink)] mt-1 flex items-center gap-1">
-                  <CalendarDays className="w-3.5 h-3.5 text-[var(--portal-muted)]" />
-                  {availableSlots.length} bookable time
-                  {availableSlots.length === 1 ? "" : "s"}
-                </div>
-              </div>
+              )}
             </div>
 
             <div className="p-3 rounded-2xl bg-[var(--portal-gold-soft)] border border-[var(--portal-gold-border)] text-[11px] text-[var(--portal-body)]">
@@ -214,6 +328,7 @@ export default function PartnerDetailClient({
             </div>
           </div>
 
+          {!isBillboardPartner && (
           <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
@@ -298,6 +413,7 @@ export default function PartnerDetailClient({
               </div>
             )}
           </div>
+          )}
 
           <div className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] rounded-3xl p-5 sm:p-6 shadow-xs space-y-3">
             <h2 className="text-base font-bold text-[var(--portal-ink)] flex items-center gap-2">
@@ -319,54 +435,245 @@ export default function PartnerDetailClient({
         </div>
 
         <div className="space-y-6">
-          <div className="card bg-[var(--portal-obsidian)] text-[var(--color-neutral-content)] rounded-3xl p-5 sm:p-6 shadow-xl space-y-4 sticky top-24">
-            <div>
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--portal-gold)]">
-                Selected time
+          {isBillboardPartner ? (
+            <div className="card bg-[var(--portal-obsidian)] text-[var(--color-neutral-content)] rounded-3xl p-5 sm:p-6 shadow-xl space-y-4 sticky top-24">
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--portal-gold)]">
+                  Book this billboard
+                </div>
+                <div className="text-lg font-black mt-1 font-mono">
+                  {formatNaira(partner.ratePerUnit)}
+                </div>
+                <div className="text-[11px] text-[var(--portal-obsidian-muted-2)] mt-0.5">
+                  {periodMeta?.unitPriceLabel ?? partner.unitType.replace(/_/g, " ")}
+                </div>
               </div>
-              <div className="text-lg font-black mt-1">
-                {selectedSlot ? selectedSlot.label : "Choose a time slot"}
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="billboardQuantity"
+                  className="text-[10px] font-bold uppercase tracking-wider text-[var(--portal-gold)] block"
+                >
+                  {periodMeta?.quantityLabel ?? "Quantity"}
+                </label>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBillingQuantity((current) => Math.max(1, current - 1))
+                    }
+                    className="btn btn-sm btn-ghost border border-[var(--portal-obsidian-line)] text-[var(--color-neutral-content)] rounded-xl"
+                    aria-label="Decrease duration"
+                  >
+                    −
+                  </button>
+                  <input
+                    id="billboardQuantity"
+                    type="number"
+                    min={1}
+                    max={periodMeta?.maxQuantity}
+                    value={billingQuantity}
+                    onChange={(event) => {
+                      const next = Number(event.target.value);
+                      setBillingQuantity(
+                        Number.isFinite(next) ? Math.max(1, Math.floor(next)) : 1
+                      );
+                    }}
+                    className="input input-bordered input-sm w-full rounded-xl text-center font-black bg-[var(--portal-obsidian-2)] border-[var(--portal-obsidian-line)] text-[var(--color-neutral-content)]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBillingQuantity((current) =>
+                        Math.min(periodMeta?.maxQuantity ?? 999, current + 1)
+                      )
+                    }
+                    className="btn btn-sm btn-ghost border border-[var(--portal-obsidian-line)] text-[var(--color-neutral-content)] rounded-xl"
+                    aria-label="Increase duration"
+                  >
+                    +
+                  </button>
+                </div>
               </div>
-              {selectedSlot && (
-                <div className="text-[11px] text-[var(--portal-obsidian-muted-2)] mt-1">
-                  {slotTime(selectedSlot)} · {formatNaira(selectedSlot.rate)}
+
+              {billboardQuote?.valid ? (
+                <div className="p-3 rounded-2xl bg-[var(--portal-obsidian-2)] border border-[var(--portal-obsidian-line)] space-y-2 text-[11px]">
+                  <div className="flex items-center justify-between gap-2 text-[var(--portal-obsidian-muted-2)]">
+                    <span>Unit rate</span>
+                    <span>
+                      {formatNaira(partner.ratePerUnit)}{" "}
+                      {periodMeta?.unitPriceLabel ?? partner.unitType.replace(/_/g, " ")}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-[var(--portal-obsidian-muted-2)]">
+                    <span>Duration</span>
+                    <span>{billboardQuote.duration}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--portal-obsidian-line)] font-black text-sm text-[var(--portal-gold)]">
+                    <span>Total bill</span>
+                    <span className="font-mono">{formatNaira(billboardQuote.total)}</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-[11px] text-error">
+                  {billboardQuote?.error ?? "Enter a valid booking duration."}
                 </div>
               )}
-            </div>
 
-            <div className="p-3 rounded-2xl bg-[var(--portal-obsidian-2)] border border-[var(--portal-obsidian-line)] text-[10px] text-[var(--portal-obsidian-muted)] flex items-start gap-2">
-              <ShieldCheck className="w-4 h-4 text-[var(--portal-success)] shrink-0" />
-              <span>
-                Booking is confirmed only after Advers reviews the campaign,
-                confirms partner availability and payment is received.
-              </span>
-            </div>
+              <div className="space-y-2">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--portal-gold)]">
+                  Creative upload *
+                </div>
+                <p className="text-[10px] text-[var(--portal-obsidian-muted-2)]">
+                  {partner.channelType === "STATIC_BILLBOARD"
+                    ? "Upload a print-ready image (JPEG, PNG or WebP)."
+                    : "Upload an image or video (MP4, WebM, MOV, JPEG, PNG or WebP)."}
+                </p>
+                {creativeAsset ? (
+                  <div className="p-3 rounded-2xl bg-[var(--portal-obsidian-2)] border border-[var(--portal-obsidian-line)] space-y-2">
+                    {creativeAsset.kind === "IMAGE" ? (
+                      <img
+                        src={creativeAsset.url}
+                        alt="Billboard creative preview"
+                        className="max-h-40 w-full rounded-xl object-contain bg-black/20"
+                      />
+                    ) : (
+                      <video
+                        src={creativeAsset.url}
+                        controls
+                        muted
+                        className="max-h-40 w-full rounded-xl bg-black/20"
+                      />
+                    )}
+                    <div className="flex items-center justify-between gap-2 text-[10px] text-[var(--portal-obsidian-muted-2)]">
+                      <span className="flex items-center gap-1 truncate">
+                        {creativeAsset.kind === "VIDEO" ? (
+                          <Video className="w-3.5 h-3.5 shrink-0" />
+                        ) : (
+                          <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+                        )}
+                        {creativeAsset.mime} · {Math.round(creativeAsset.bytes / 1024)} KB
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setCreativeAsset(null)}
+                        disabled={uploadingCreative}
+                        className="btn btn-ghost btn-xs text-error shrink-0"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <label
+                    className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--portal-obsidian-line)] bg-[var(--portal-obsidian-2)] px-4 py-6 text-[11px] font-bold text-[var(--portal-obsidian-muted-2)] hover:border-[var(--portal-gold)] hover:text-[var(--color-neutral-content)] ${
+                      uploadingCreative ? "pointer-events-none opacity-60" : ""
+                    }`}
+                  >
+                    {uploadingCreative ? (
+                      <span className="loading loading-spinner loading-xs" />
+                    ) : (
+                      <Upload className="w-4 h-4" />
+                    )}
+                    {uploadingCreative
+                      ? "Uploading creative..."
+                      : partner.channelType === "STATIC_BILLBOARD"
+                        ? "Upload billboard image"
+                        : "Upload billboard image or video"}
+                    <input
+                      type="file"
+                      accept={creativeRule?.accept}
+                      className="hidden"
+                      disabled={uploadingCreative}
+                      onChange={(event) => {
+                        const file = event.target.files?.[0];
+                        if (file) void handleCreativeUpload(file);
+                        event.target.value = "";
+                      }}
+                    />
+                  </label>
+                )}
+                {creativeError && (
+                  <div className="text-[10px] font-bold text-error">{creativeError}</div>
+                )}
+              </div>
 
-            {selectedSlot ? (
               <button
                 type="button"
                 onClick={book}
-                className="btn w-full bg-[var(--portal-gold)] hover:bg-[var(--portal-gold-hover)] text-[var(--portal-obsidian)] border-none font-black text-xs rounded-xl shadow-md gap-2"
+                disabled={!billboardReady}
+                className="btn w-full bg-[var(--portal-gold)] hover:bg-[var(--portal-gold-hover)] text-[var(--portal-obsidian)] border-none font-black text-xs rounded-xl shadow-md gap-2 disabled:opacity-50"
               >
-                Book this time
+                {billboardReady ? "Book billboard" : "Complete duration & upload"}
                 <ArrowRight className="w-4 h-4" />
               </button>
-            ) : (
+
+              <div className="p-3 rounded-2xl bg-[var(--portal-obsidian-2)] border border-[var(--portal-obsidian-line)] text-[10px] text-[var(--portal-obsidian-muted)] flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-[var(--portal-success)] shrink-0" />
+                <span>
+                  Booking is confirmed only after Advers reviews the campaign,
+                  confirms billboard availability and payment is received.
+                </span>
+              </div>
+
               <Link
                 href="/portal/support"
-                className="btn w-full bg-[var(--portal-gold)] text-[var(--portal-obsidian)] border-none font-black text-xs rounded-xl"
+                className="btn btn-ghost btn-sm w-full text-[var(--portal-obsidian-muted-2)] hover:text-[var(--color-neutral-content)] border-[var(--portal-obsidian-line)] rounded-xl text-[11px] font-bold"
               >
-                Request assistance
+                Ask the media desk
               </Link>
-            )}
+            </div>
+          ) : (
+            <div className="card bg-[var(--portal-obsidian)] text-[var(--color-neutral-content)] rounded-3xl p-5 sm:p-6 shadow-xl space-y-4 sticky top-24">
+              <div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--portal-gold)]">
+                  Selected time
+                </div>
+                <div className="text-lg font-black mt-1">
+                  {selectedSlot ? selectedSlot.label : "Choose a time slot"}
+                </div>
+                {selectedSlot && (
+                  <div className="text-[11px] text-[var(--portal-obsidian-muted-2)] mt-1">
+                    {slotTime(selectedSlot)} · {formatNaira(selectedSlot.rate)}
+                  </div>
+                )}
+              </div>
 
-            <Link
-              href="/portal/support"
-              className="btn btn-ghost btn-sm w-full text-[var(--portal-obsidian-muted-2)] hover:text-[var(--color-neutral-content)] border-[var(--portal-obsidian-line)] rounded-xl text-[11px] font-bold"
-            >
-              Ask the media desk
-            </Link>
-          </div>
+              <div className="p-3 rounded-2xl bg-[var(--portal-obsidian-2)] border border-[var(--portal-obsidian-line)] text-[10px] text-[var(--portal-obsidian-muted)] flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-[var(--portal-success)] shrink-0" />
+                <span>
+                  Booking is confirmed only after Advers reviews the campaign,
+                  confirms partner availability and payment is received.
+                </span>
+              </div>
+
+              {selectedSlot ? (
+                <button
+                  type="button"
+                  onClick={book}
+                  className="btn w-full bg-[var(--portal-gold)] hover:bg-[var(--portal-gold-hover)] text-[var(--portal-obsidian)] border-none font-black text-xs rounded-xl shadow-md gap-2"
+                >
+                  Book this time
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              ) : (
+                <Link
+                  href="/portal/support"
+                  className="btn w-full bg-[var(--portal-gold)] text-[var(--portal-obsidian)] border-none font-black text-xs rounded-xl"
+                >
+                  Request assistance
+                </Link>
+              )}
+
+              <Link
+                href="/portal/support"
+                className="btn btn-ghost btn-sm w-full text-[var(--portal-obsidian-muted-2)] hover:text-[var(--color-neutral-content)] border-[var(--portal-obsidian-line)] rounded-xl text-[11px] font-bold"
+              >
+                Ask the media desk
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </div>

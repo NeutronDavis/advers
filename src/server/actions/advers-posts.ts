@@ -35,6 +35,7 @@ const PostSchema = z.object({
     .max(180, "Post title must be 180 characters or fewer."),
   body: z.string().min(10, "Post body is required."),
   imageUrl: optionalUrl,
+  mediaType: z.enum(["IMAGE", "VIDEO"]).optional(),
   ctaLabel: z.string().max(80, "CTA label must be 80 characters or fewer.").optional(),
   ctaUrl: optionalUrl,
   sponsorName: z
@@ -76,6 +77,7 @@ export async function createAdversPostAction(
         title: parsed.data.title.trim(),
         body: parsed.data.body.trim(),
         imageUrl: parsed.data.imageUrl?.trim() || null,
+        mediaType: parsed.data.mediaType || "IMAGE",
         ctaLabel: parsed.data.ctaLabel?.trim() || null,
         ctaUrl: parsed.data.ctaUrl?.trim() || null,
         sponsorName: parsed.data.sponsorName.trim(),
@@ -107,6 +109,7 @@ export async function createAdversPostAction(
 
   revalidatePath("/admin/posts");
   revalidatePath("/portal/dashboard");
+  revalidatePath("/booster");
   return { success: true, id: post.id };
 }
 
@@ -132,6 +135,7 @@ export async function updateAdversPostAction(
         title: parsed.data.title.trim(),
         body: parsed.data.body.trim(),
         imageUrl: parsed.data.imageUrl?.trim() || null,
+        mediaType: parsed.data.mediaType || "IMAGE",
         ctaLabel: parsed.data.ctaLabel?.trim() || null,
         ctaUrl: parsed.data.ctaUrl?.trim() || null,
         sponsorName: parsed.data.sponsorName.trim(),
@@ -159,6 +163,7 @@ export async function updateAdversPostAction(
 
   revalidatePath("/admin/posts");
   revalidatePath("/portal/dashboard");
+  revalidatePath("/booster");
   return { success: true, id };
 }
 
@@ -192,6 +197,7 @@ export async function publishAdversPostAction(
 
   revalidatePath("/admin/posts");
   revalidatePath("/portal/dashboard");
+  revalidatePath("/booster");
   return { success: true, id };
 }
 
@@ -222,5 +228,6 @@ export async function archiveAdversPostAction(
 
   revalidatePath("/admin/posts");
   revalidatePath("/portal/dashboard");
+  revalidatePath("/booster");
   return { success: true, id };
 }

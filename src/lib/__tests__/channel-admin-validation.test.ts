@@ -13,6 +13,7 @@ const billboardBase = {
   state: "Lagos State",
   locationDetails: "Lekki-Epe Expressway, opposite Phase 1 Toll Gate",
   dimension: "18m x 6m",
+  orientation: "LANDSCAPE" as const,
   availableSlots: 4,
   ratePerUnit: 25000,
   unitType: "per_day",
@@ -39,6 +40,34 @@ test("billboard placement requires company/location/dimension", () => {
     vendorName: "",
   });
   assert.equal(missingCompany.success, false);
+});
+
+test("billboard placement requires orientation and a daily/weekly/monthly billing period", () => {
+  const missingOrientation = channelInventorySchema.safeParse({
+    ...billboardBase,
+    orientation: "",
+  });
+  assert.equal(missingOrientation.success, false);
+
+  const invalidUnit = channelInventorySchema.safeParse({
+    ...billboardBase,
+    unitType: "per_spot_30s",
+  });
+  assert.equal(invalidUnit.success, false);
+
+  const withoutAvailableSlots = channelInventorySchema.safeParse({
+    ...billboardBase,
+    availableSlots: undefined,
+  });
+  assert.equal(withoutAvailableSlots.success, true);
+
+  const portraitMonthly = channelInventorySchema.safeParse({
+    ...billboardBase,
+    channel: "STATIC_BILLBOARD",
+    orientation: "PORTRAIT",
+    unitType: "per_month",
+  });
+  assert.equal(portraitMonthly.success, true);
 });
 
 test("non-billboard placement can omit dimension", () => {

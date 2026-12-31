@@ -28,6 +28,8 @@ export interface MediaPartnerView {
   locationDetails: string;
   screenSpecs: string | null;
   dimension: string | null;
+  orientation: string | null;
+  imageUrl: string | null;
   loopCapacity: string | null;
   availableSlots: number;
   ratePerUnit: number;
@@ -83,6 +85,8 @@ function mapPartner(
     locationDetails: string;
     screenSpecs: string | null;
     dimension: string | null;
+    orientation: string | null;
+    imageUrl: string | null;
     loopCapacity: string | null;
     availableSlots: number;
     ratePerUnit: number;
@@ -117,6 +121,8 @@ function mapPartner(
     locationDetails: partner.locationDetails,
     screenSpecs: partner.screenSpecs,
     dimension: partner.dimension,
+    orientation: partner.orientation,
+    imageUrl: partner.imageUrl,
     loopCapacity: partner.loopCapacity,
     availableSlots: partner.availableSlots,
     ratePerUnit: partner.ratePerUnit,
@@ -135,9 +141,24 @@ function mapPartner(
   };
 }
 
+function isBillboardType(channelType: ChannelType): boolean {
+  return (
+    channelType === "DIGITAL_BILLBOARD" ||
+    channelType === "STATIC_BILLBOARD"
+  );
+}
+
 export async function getChannelPartners(
   channelType: ChannelType
 ): Promise<MediaPartnerView[]> {
+  if (isBillboardType(channelType)) {
+    const partners = await prisma.mediaInventory.findMany({
+      where: { channel: channelType, status: "OPERATIONAL" },
+      orderBy: [{ city: "asc" }, { name: "asc" }],
+    });
+    return partners.map((partner) => mapPartner({ ...partner, slots: [] }));
+  }
+
   const partners = await prisma.mediaInventory.findMany({
     where: { channel: channelType, status: "OPERATIONAL" },
     include: {
@@ -157,6 +178,17 @@ export async function getChannelPartner(
   partnerId: string,
   channelType: ChannelType
 ): Promise<MediaPartnerDetailView | null> {
+  if (isBillboardType(channelType)) {
+    const partner = await prisma.mediaInventory.findFirst({
+      where: { id: partnerId, channel: channelType, status: "OPERATIONAL" },
+    });
+    if (!partner) return null;
+    return {
+      ...mapPartner({ ...partner, slots: [] }),
+      slots: [],
+    };
+  }
+
   const partner = await prisma.mediaInventory.findFirst({
     where: { id: partnerId, channel: channelType, status: "OPERATIONAL" },
     include: {

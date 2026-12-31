@@ -165,3 +165,12 @@ Ask me before changing the schema. If something is unclear, ask instead of guess
 
 ## Update
 - when adding a billboard into the selected billbord chanael either static or led billboard, they shuld be a bilboard company name , location, dimention of the bord
+
+
+- they should not be Availability & time slots in billboard, remove it form the form. Also at the client side whn clike on static billboard for instace and then select an uploaded billboard, they should be able to select how many weeks they want because the price is per weeks and the page should display to the clent the total sum of the bill, note for a client to book a billbord, they need to upload a file, for static bilboard, it should be an image but for the other it should be a video.
+
+- For admin .. allow admin will uploading billboard type.. to specify portrait or landscape.
+
+- the billbord form seems to be the same for both digital and static, they should be a bilboard type foreld to select either static or digital, with this it can be sorted out and when the client clicks on Digital bilboard they will only see all the registerd digital billboards
+
+- the ADVERS POSTS display on the client dashboard page suppose to display the avert posted by advers at the admin section and they should always be an initial carosel that has a button for a clent to request for thier product to be advertised in the application.At the admin ADVERS Posts form make the `Image URL` field to be a file upload and note the post can either be an image of a video because it will be displayed as a caroucel. I want the ADVRES post to aslo be displayed at the adbooster dashboard an not just for the client dashboard

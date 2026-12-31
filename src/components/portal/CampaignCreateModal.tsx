@@ -23,6 +23,10 @@ import {
 } from "lucide-react";
 import { getChannelTypeByMarketingLabel } from "@/lib/channels";
 import { formatNaira } from "@/lib/format";
+import {
+  billboardCreativeRule,
+  withBillboardCreativeRules,
+} from "@/lib/billboard-pricing";
 import type { ChannelRatePreview } from "@/lib/types/rates";
 import { getRatePreviewAction } from "@/server/actions/channel-rates";
 import type { ChannelSpecField } from "@/lib/channel-specs";
@@ -59,6 +63,7 @@ export default function CampaignCreateModal() {
     selectedChannel,
     selectedInventoryId,
     selectedMediaSlotId,
+    selectedBillboardBooking,
     businessProfiles,
     channelSpecs,
     closeCreateModal,
@@ -86,6 +91,41 @@ export default function CampaignCreateModal() {
     setChannelConfig({});
     setChannelAssets({});
     setChannelErrors({});
+
+    const booking = selectedBillboardBooking;
+    if (booking) {
+      const selectedType = selectedChannel
+        ? getChannelTypeByMarketingLabel(selectedChannel)
+        : undefined;
+      const fields = selectedType ? channelSpecs[selectedType] ?? [] : [];
+      const fileField = fields.find((field) => field.inputType === "FILE");
+      if (fileField) {
+        const prefilledConfig: Record<string, string> = {
+          [fileField.key]: booking.asset.id,
+        };
+        for (const field of fields) {
+          if (field.inputType === "FILE") continue;
+          if (
+            ["dimensions", "resolution"].includes(field.key) &&
+            booking.dimension
+          ) {
+            prefilledConfig[field.key] = booking.dimension;
+          }
+          if (
+            ["billboard_location", "screen_location"].includes(field.key) &&
+            booking.locationDetails
+          ) {
+            prefilledConfig[field.key] = booking.locationDetails;
+          }
+          if (field.key === "display_period") {
+            prefilledConfig[field.key] = booking.duration;
+          }
+        }
+        setChannelAssets({ [fileField.key]: booking.asset });
+        setChannelConfig(prefilledConfig);
+      }
+    }
+
     setForm(() => {
       const next = { ...EMPTY_FORM };
       if (selectedChannel?.startsWith("Influencer:")) {
@@ -94,6 +134,10 @@ export default function CampaignCreateModal() {
       } else if (selectedChannel) {
         next.channel = selectedChannel;
       }
+      if (booking) {
+        next.budget = String(booking.totalBill);
+        next.duration = booking.duration;
+      }
       if (!next.businessProfileId && businessProfiles.length > 0) {
         next.businessProfileId =
           businessProfiles.find((profile) => profile.isPrimary)?.id ||
@@ -101,7 +145,13 @@ export default function CampaignCreateModal() {
       }
       return next;
     });
-  }, [isModalOpen, selectedChannel, businessProfiles]);
+  }, [
+    isModalOpen,
+    selectedChannel,
+    businessProfiles,
+    selectedBillboardBooking,
+    channelSpecs,
+  ]);
 
   useEffect(() => {
     if (!isModalOpen || !form.channel) {
@@ -139,6 +189,11 @@ export default function CampaignCreateModal() {
 
   const channelType = getChannelTypeByMarketingLabel(form.channel) ?? "DIGITAL_BILLBOARD";
   const channelFields: ChannelSpecField[] = channelSpecs[channelType] ?? [];
+  const effectiveChannelFields = withBillboardCreativeRules(
+    channelFields,
+    channelType
+  );
+  const billboardRule = billboardCreativeRule(channelType);
 
   const assetMeta: Record<string, ChannelAssetMeta> = Object.fromEntries(
     Object.entries(channelAssets).map(([key, asset]) => [
@@ -157,13 +212,42 @@ export default function CampaignCreateModal() {
 
   const validateChannel = (requireRequired: boolean): boolean => {
     const result = validateChannelSubmission({
-      fields: channelFields,
+      fields: effectiveChannelFields,
       config: channelConfig,
       assets: assetMeta,
       requireRequired,
     });
-    setChannelErrors(result.errors);
-    return result.valid;
+    const errors: Record<string, string> = { ...result.errors };
+
+    if (billboardRule) {
+      const fileFields = channelFields.filter(
+        (field) => field.inputType === "FILE"
+      );
+      if (requireRequired && fileFields.length > 0) {
+        const hasUploaded = fileFields.some((field) => {
+          const asset = channelAssets[field.key];
+          return asset && (billboardRule.allowedKinds as string[]).includes(asset.kind);
+        });
+        if (!hasUploaded && !fileFields.some((field) => errors[field.key])) {
+          errors[fileFields[0].key] =
+            channelType === "STATIC_BILLBOARD"
+              ? "Upload a billboard image (JPEG, PNG or WebP) to book."
+              : "Upload a billboard image or video to book.";
+        }
+      }
+      for (const field of fileFields) {
+        const asset = channelAssets[field.key];
+        if (asset && !(billboardRule.allowedKinds as string[]).includes(asset.kind)) {
+          errors[field.key] =
+            channelType === "STATIC_BILLBOARD"
+              ? "Static billboards require an image file (JPEG, PNG or WebP)."
+              : "Digital billboards accept an image or video file.";
+        }
+      }
+    }
+
+    setChannelErrors(errors);
+    return Object.keys(errors).length === 0;
   };
 
   const changeChannel = (value: string) => {
@@ -231,6 +315,20 @@ export default function CampaignCreateModal() {
   }
 
   const uploadChannelFile = async (field: ChannelSpecField, file: File) => {
+    if (
+      billboardRule &&
+      field.inputType === "FILE" &&
+      !billboardRule.accept.split(",").includes(file.type.toLowerCase())
+    ) {
+      setChannelErrors((current) => ({
+        ...current,
+        [field.key]:
+          channelType === "STATIC_BILLBOARD"
+            ? "Static billboards require an image file (JPEG, PNG or WebP)."
+            : "Digital billboards accept an image or video file.",
+      }));
+      return;
+    }
     setError(null);
     setChannelErrors((current) => {
       const next = { ...current };
@@ -314,7 +412,10 @@ export default function CampaignCreateModal() {
       goal: form.goal,
       businessProfileId: form.businessProfileId || undefined,
       inventoryId: selectedInventoryId || undefined,
-      mediaSlotId: selectedMediaSlotId || undefined,
+      mediaSlotId: selectedBillboardBooking
+        ? undefined
+        : selectedMediaSlotId || undefined,
+      billingQuantity: selectedBillboardBooking?.billingQuantity,
       productService: form.productService || undefined,
       targetAudience: form.targetAudience || undefined,
       startDate: form.startDate || undefined,
@@ -361,7 +462,10 @@ export default function CampaignCreateModal() {
       goal: form.goal,
       businessProfileId: form.businessProfileId || undefined,
       inventoryId: selectedInventoryId || undefined,
-      mediaSlotId: selectedMediaSlotId || undefined,
+      mediaSlotId: selectedBillboardBooking
+        ? undefined
+        : selectedMediaSlotId || undefined,
+      billingQuantity: selectedBillboardBooking?.billingQuantity,
       productService: form.productService || undefined,
       targetAudience: form.targetAudience || undefined,
       startDate: form.startDate || undefined,
@@ -526,9 +630,10 @@ export default function CampaignCreateModal() {
                   <select
                     id="campChannel"
                     required
+                    disabled={Boolean(selectedBillboardBooking)}
                     value={form.channel}
                     onChange={(event) => changeChannel(event.target.value)}
-                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
+                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)] disabled:opacity-70"
                   >
                     <option value="">Choose a channel</option>
                     <option value="Digital billboards">Digital billboards (DOOH)</option>
@@ -600,7 +705,7 @@ export default function CampaignCreateModal() {
 
                 <div className="space-y-1">
                   <label htmlFor="campBudget" className="text-xs font-bold text-[var(--portal-ink)]">
-                    Estimated budget (₦) *
+                    {selectedBillboardBooking ? "Total bill (₦) *" : "Estimated budget (₦) *"}
                   </label>
                   <input
                     id="campBudget"
@@ -608,11 +713,17 @@ export default function CampaignCreateModal() {
                     min="10000"
                     step="5000"
                     required
+                    readOnly={Boolean(selectedBillboardBooking)}
                     placeholder="e.g. 150000"
                     value={form.budget}
                     onChange={(event) => update("budget", event.target.value)}
-                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
+                    className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)] read-only:opacity-80"
                   />
+                  {selectedBillboardBooking && (
+                    <p className="text-[10px] text-[var(--portal-muted)]">
+                      Calculated from the billboard rate × selected duration.
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -621,18 +732,28 @@ export default function CampaignCreateModal() {
                   <label htmlFor="campDuration" className="text-xs font-bold text-[var(--portal-ink)]">
                     Campaign duration
                   </label>
-                  <select
-                    id="campDuration"
-                    value={form.duration}
-                    onChange={(event) => update("duration", event.target.value)}
-                    className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
-                  >
-                    <option value="1-3 days">1–3 days (Hype flight)</option>
-                    <option value="1 week">1 week</option>
-                    <option value="2 weeks">2 weeks</option>
-                    <option value="1 month">1 month</option>
-                    <option value="Custom dates">Custom duration</option>
-                  </select>
+                  {selectedBillboardBooking ? (
+                    <input
+                      id="campDuration"
+                      type="text"
+                      readOnly
+                      value={form.duration}
+                      className="input input-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)] read-only:opacity-80"
+                    />
+                  ) : (
+                    <select
+                      id="campDuration"
+                      value={form.duration}
+                      onChange={(event) => update("duration", event.target.value)}
+                      className="select select-bordered w-full text-sm rounded-xl bg-[var(--surface-input)] border-[var(--portal-line)]"
+                    >
+                      <option value="1-3 days">1–3 days (Hype flight)</option>
+                      <option value="1 week">1 week</option>
+                      <option value="2 weeks">2 weeks</option>
+                      <option value="1 month">1 month</option>
+                      <option value="Custom dates">Custom duration</option>
+                    </select>
+                  )}
                 </div>
 
                 <div className="space-y-1">
@@ -757,7 +878,7 @@ export default function CampaignCreateModal() {
                       stations, publishers and screen owners may impose tighter limits.
                     </p>
                   </div>
-                  {channelFields.map((field) => (
+                  {effectiveChannelFields.map((field) => (
                     <ChannelFieldInput
                       key={field.key}
                       field={field}

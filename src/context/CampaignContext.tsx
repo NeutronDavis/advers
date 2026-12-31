@@ -13,6 +13,7 @@ import {
 } from "@/server/actions/campaigns";
 import type { Campaign } from "@/lib/types/campaign";
 import type { ChannelSpecField } from "@/lib/channel-specs";
+import type { MediaAssetDTO } from "@/lib/media";
 
 export type { Campaign } from "@/lib/types/campaign";
 
@@ -20,6 +21,17 @@ export interface BusinessProfileOption {
   id: string;
   name: string;
   isPrimary: boolean;
+}
+
+export interface BillboardBookingDraft {
+  billingQuantity: number;
+  unitType: string;
+  ratePerUnit: number;
+  totalBill: number;
+  duration: string;
+  asset: MediaAssetDTO;
+  dimension?: string | null;
+  locationDetails?: string | null;
 }
 
 export interface CampaignCreateInput {
@@ -32,6 +44,7 @@ export interface CampaignCreateInput {
   businessProfileId?: string;
   inventoryId?: string;
   mediaSlotId?: string;
+  billingQuantity?: number;
   productService?: string;
   targetAudience?: string;
   startDate?: string;
@@ -56,10 +69,12 @@ interface CampaignContextType {
   selectedChannel: string;
   selectedInventoryId: string | null;
   selectedMediaSlotId: string | null;
+  selectedBillboardBooking: BillboardBookingDraft | null;
   openCreateModal: (
     channel?: string,
     inventoryId?: string,
-    mediaSlotId?: string
+    mediaSlotId?: string,
+    billboardBooking?: BillboardBookingDraft
   ) => void;
   closeCreateModal: () => void;
   toastMessage: string | null;
@@ -84,6 +99,8 @@ export function CampaignProvider({
   const [selectedChannel, setSelectedChannel] = useState("");
   const [selectedInventoryId, setSelectedInventoryId] = useState<string | null>(null);
   const [selectedMediaSlotId, setSelectedMediaSlotId] = useState<string | null>(null);
+  const [selectedBillboardBooking, setSelectedBillboardBooking] =
+    useState<BillboardBookingDraft | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -98,10 +115,16 @@ export function CampaignProvider({
   }, []);
 
   const openCreateModal = useCallback(
-    (channel?: string, inventoryId?: string, mediaSlotId?: string) => {
+    (
+      channel?: string,
+      inventoryId?: string,
+      mediaSlotId?: string,
+      billboardBooking?: BillboardBookingDraft
+    ) => {
       setSelectedChannel(channel || "");
       setSelectedInventoryId(inventoryId || null);
       setSelectedMediaSlotId(mediaSlotId || null);
+      setSelectedBillboardBooking(billboardBooking || null);
       setIsModalOpen(true);
     },
     []
@@ -112,6 +135,7 @@ export function CampaignProvider({
     setSelectedChannel("");
     setSelectedInventoryId(null);
     setSelectedMediaSlotId(null);
+    setSelectedBillboardBooking(null);
   }, []);
 
   const addCampaign = useCallback(
@@ -160,6 +184,7 @@ export function CampaignProvider({
         selectedChannel,
         selectedInventoryId,
         selectedMediaSlotId,
+        selectedBillboardBooking,
         openCreateModal,
         closeCreateModal,
         toastMessage,

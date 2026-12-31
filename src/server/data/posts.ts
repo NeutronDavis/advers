@@ -5,6 +5,7 @@ export interface AdversPostView {
   title: string;
   body: string;
   imageUrl: string | null;
+  mediaType: string;
   ctaLabel: string | null;
   ctaUrl: string | null;
   sponsorName: string;
@@ -22,6 +23,7 @@ function mapPost(post: {
   title: string;
   body: string;
   imageUrl: string | null;
+  mediaType: string;
   ctaLabel: string | null;
   ctaUrl: string | null;
   sponsorName: string;
@@ -38,6 +40,7 @@ function mapPost(post: {
     title: post.title,
     body: post.body,
     imageUrl: post.imageUrl,
+    mediaType: post.mediaType || "IMAGE",
     ctaLabel: post.ctaLabel,
     ctaUrl: post.ctaUrl,
     sponsorName: post.sponsorName,

@@ -12,6 +12,8 @@ import {
   UserCircle,
 } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import { getPublishedAdversPosts } from "@/server/data/posts";
+import AdversPostsWidget from "@/components/portal/AdversPostsWidget";
 import {
   getBoosterApplicationsForUser,
   getBoosterAssignedJobsForUser,
@@ -25,13 +27,14 @@ export const dynamic = "force-dynamic";
 
 export default async function BoosterDashboardPage() {
   const user = await requireUser();
-  const [profile, openJobs, applications, assignedJobs, notifications] =
+  const [profile, openJobs, applications, assignedJobs, notifications, posts] =
     await Promise.all([
       getBoosterProfileForUser(user.id),
       getOpenBoosterJobs(),
       getBoosterApplicationsForUser(user.id),
       getBoosterAssignedJobsForUser(user.id),
       getNotificationsForUser(user.id, 5),
+      getPublishedAdversPosts("DASHBOARD", 6),
     ]);
 
   if (!profile) {
@@ -75,6 +78,7 @@ export default async function BoosterDashboardPage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+        <AdversPostsWidget posts={posts} />
       </div>
     );
   }
@@ -137,6 +141,8 @@ export default async function BoosterDashboardPage() {
           </Link>
         </div>
       </div>
+
+      <AdversPostsWidget posts={posts} />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((stat) => (

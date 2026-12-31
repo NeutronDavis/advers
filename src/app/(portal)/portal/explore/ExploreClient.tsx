@@ -32,6 +32,7 @@ export interface ExploreInventoryItem {
   locationDetails: string;
   screenSpecs: string | null;
   dimension: string | null;
+  imageUrl: string | null;
   loopCapacity: string | null;
   availableSlots: number;
   ratePerUnit: number;
@@ -311,6 +312,16 @@ export default function ExploreClient({
                 key={item.id}
                 className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] hover:border-[var(--portal-gold)] rounded-3xl p-5 shadow-xs space-y-3 transition-all"
               >
+                {item.imageUrl && (
+                  <div className="overflow-hidden rounded-2xl border border-[var(--portal-line)]">
+                    <img
+                      src={item.imageUrl}
+                      alt={`${item.name} billboard`}
+                      className="w-full h-40 object-cover"
+                    />
+                  </div>
+                )}
+
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
                     <div className="w-10 h-10 rounded-xl bg-[var(--portal-gold-soft-3)] text-[var(--portal-gold-ink)] flex items-center justify-center shrink-0">

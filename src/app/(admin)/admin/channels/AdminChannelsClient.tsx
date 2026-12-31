@@ -10,12 +10,14 @@ import {
   Edit3,
   ExternalLink,
   FileText,
+  Image as ImageIcon,
   Layers,
   MapPin,
   Plus,
   Radio,
   Ruler,
   Trash2,
+  Upload,
   Wallet,
   X,
 } from "lucide-react";
@@ -27,6 +29,7 @@ import type {
   AdminChannelSpecDTO,
   AdminChannelsData,
 } from "@/server/data/admin-channels";
+import { uploadMediaAssetAction } from "@/server/actions/media";
 import {
   deleteChannelInventoryAction,
   deleteChannelSlotAction,
@@ -61,6 +64,13 @@ const UNIT_OPTIONS = [
   "per_episode",
   "per_campaign",
 ];
+
+const BILLBOARD_UNIT_OPTIONS = ["per_day", "per_week", "per_month"];
+
+const ORIENTATION_LABELS: Record<string, string> = {
+  PORTRAIT: "Portrait",
+  LANDSCAPE: "Landscape",
+};
 
 const INVENTORY_STATUSES = ["OPERATIONAL", "MAINTENANCE", "INACTIVE"];
 const SLOT_STATUSES = ["AVAILABLE", "LIMITED", "UNAVAILABLE"];
@@ -445,6 +455,16 @@ export default function AdminChannelsClient({
                     </div>
                   </div>
 
+                  {inventory.imageUrl && (
+                    <div className="overflow-hidden rounded-2xl border border-[var(--border-default)]">
+                      <img
+                        src={inventory.imageUrl}
+                        alt={`${inventory.name} billboard`}
+                        className="w-full h-36 object-cover"
+                      />
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                     <div className="p-2.5 rounded-xl bg-[var(--surface-hover)]">
                       <div className="text-[9px] font-bold uppercase text-[var(--text-secondary)]">
@@ -475,17 +495,26 @@ export default function AdminChannelsClient({
                         </div>
                         <div className="font-bold text-[var(--text-primary)] mt-0.5">
                           {inventory.dimension}
+                          {inventory.orientation
+                            ? ` · ${ORIENTATION_LABELS[inventory.orientation] ?? inventory.orientation}`
+                            : ""}
                         </div>
                       </div>
                     )}
                     <div className="p-2.5 rounded-xl bg-[var(--surface-hover)]">
                       <div className="text-[9px] font-bold uppercase text-[var(--text-secondary)]">
-                        Availability
+                        {isBillboard(inventory.channel) ? "Billing period" : "Availability"}
                       </div>
                       <div className="font-bold text-[var(--text-primary)] mt-0.5">
-                        {inventory.availableSlots} open · {inventory.slots.length} time slot
-                        {inventory.slots.length === 1 ? "" : "s"} · {inventory.campaignsCount} linked
-                        campaign{inventory.campaignsCount === 1 ? "" : "s"}
+                        {isBillboard(inventory.channel)
+                          ? `${inventory.unitType.replace(/_/g, " ")} · ${inventory.campaignsCount} linked campaign${
+                              inventory.campaignsCount === 1 ? "" : "s"
+                            }`
+                          : `${inventory.availableSlots} open · ${inventory.slots.length} time slot${
+                              inventory.slots.length === 1 ? "" : "s"
+                            } · ${inventory.campaignsCount} linked campaign${
+                              inventory.campaignsCount === 1 ? "" : "s"
+                            }`}
                       </div>
                     </div>
                   </div>
@@ -508,14 +537,16 @@ export default function AdminChannelsClient({
                       <Edit3 className="w-3 h-3" />
                       Edit
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => setSlotInventoryId(inventory.id)}
-                      className="btn btn-xs btn-ghost border border-[var(--border-default)] rounded-lg font-bold gap-1"
-                    >
-                      <Clock className="w-3 h-3" />
-                      Slots ({inventory.slots.length})
-                    </button>
+                    {!isBillboard(inventory.channel) && (
+                      <button
+                        type="button"
+                        onClick={() => setSlotInventoryId(inventory.id)}
+                        className="btn btn-xs btn-ghost border border-[var(--border-default)] rounded-lg font-bold gap-1"
+                      >
+                        <Clock className="w-3 h-3" />
+                        Slots ({inventory.slots.length})
+                      </button>
+                    )}
                     <button
                       type="button"
                       disabled={busy}
@@ -738,6 +769,8 @@ function InventoryFormModal({
 }) {
   const billboard = isBillboard(channel);
   const [form, setForm] = useState({
+    channel: String(editing?.channel ?? channel),
+    orientation: editing?.orientation ?? "",
     name: editing?.name ?? "",
     inventoryCode: editing?.inventoryCode ?? "",
     vendorName: editing?.vendorName ?? "",
@@ -745,20 +778,52 @@ function InventoryFormModal({
     city: editing?.city ?? "",
     state: editing?.state ?? "",
     dimension: editing?.dimension ?? "",
+    imageUrl: editing?.imageUrl ?? "",
     screenSpecs: editing?.screenSpecs ?? "",
     loopCapacity: editing?.loopCapacity ?? "",
     ratePerUnit: String(editing?.ratePerUnit ?? ""),
-    unitType: editing?.unitType ?? (billboard ? "per_day" : "per_spot_30s"),
+    unitType: editing?.unitType ?? (billboard ? "per_week" : "per_spot_30s"),
     availableSlots: String(editing?.availableSlots ?? 1),
     vendorContact: editing?.vendorContact ?? "",
     status: (editing?.status ?? "OPERATIONAL") as "OPERATIONAL" | "INACTIVE" | "MAINTENANCE",
   });
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [imageError, setImageError] = useState<string | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const router = useRouter();
 
   const update = (key: keyof typeof form, value: string) => {
     setForm((current) => ({ ...current, [key]: value }));
+  };
+
+  const handleImageUpload = async (file: File) => {
+    setImageError(null);
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type.toLowerCase())) {
+      setImageError("Use a JPEG, PNG or WebP image.");
+      return;
+    }
+    setUploadingImage(true);
+    try {
+      const data = new FormData();
+      data.append("file", file);
+      const upload = await uploadMediaAssetAction(data);
+      if (!upload.success) {
+        setImageError(upload.error);
+        return;
+      }
+      if (upload.asset.kind !== "IMAGE") {
+        setImageError("Please upload an image file.");
+        return;
+      }
+      update("imageUrl", upload.asset.url);
+    } catch (uploadError) {
+      setImageError(
+        uploadError instanceof Error ? uploadError.message : "Could not upload image."
+      );
+    } finally {
+      setUploadingImage(false);
+    }
   };
 
   const submit = async (event: React.FormEvent) => {
@@ -767,7 +832,7 @@ function InventoryFormModal({
     setError(null);
     const result = await saveChannelInventoryAction({
       id: editing?.id,
-      channel,
+      channel: (billboard ? form.channel : channel) as ChannelTypeValue,
       name: form.name,
       inventoryCode: form.inventoryCode || undefined,
       vendorName: form.vendorName,
@@ -775,11 +840,13 @@ function InventoryFormModal({
       city: form.city,
       state: form.state,
       dimension: form.dimension || null,
+      orientation: billboard ? (form.orientation || null) : null,
+      imageUrl: form.imageUrl || null,
       screenSpecs: form.screenSpecs || null,
       loopCapacity: form.loopCapacity || null,
       ratePerUnit: Number(form.ratePerUnit),
       unitType: form.unitType,
-      availableSlots: Number(form.availableSlots),
+      ...(billboard ? {} : { availableSlots: Number(form.availableSlots) }),
       vendorContact: form.vendorContact || null,
       status: form.status,
     });
@@ -792,9 +859,21 @@ function InventoryFormModal({
     onSaved(result.message);
   };
 
-  const unitChoices = UNIT_OPTIONS.includes(form.unitType)
-    ? UNIT_OPTIONS
-    : [form.unitType, ...UNIT_OPTIONS];
+  const baseUnitChoices = billboard ? BILLBOARD_UNIT_OPTIONS : UNIT_OPTIONS;
+  const unitChoices = baseUnitChoices.includes(form.unitType)
+    ? baseUnitChoices
+    : [form.unitType, ...baseUnitChoices];
+  const unitOptionLabel = (unit: string) => {
+    if (billboard) {
+      const labels: Record<string, string> = {
+        per_day: "Per day",
+        per_week: "Per week",
+        per_month: "Per month",
+      };
+      return labels[unit] ?? unit.replace(/_/g, " ");
+    }
+    return unit.replace(/_/g, " ");
+  };
 
   return (
     <ModalShell
@@ -804,7 +883,7 @@ function InventoryFormModal({
             ? "Edit billboard"
             : "Edit placement"
           : billboard
-            ? `Add ${channelLabel(channel).toLowerCase()} billboard`
+            ? "Add billboard"
             : `Add ${channelLabel(channel).toLowerCase()} placement`
       }
       description={
@@ -822,6 +901,45 @@ function InventoryFormModal({
             <span>{error}</span>
           </div>
         )}
+
+        {billboard && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="text-[11px] font-bold text-[var(--text-primary)]">
+                Billboard type *
+              </label>
+              <select
+                required
+                value={form.channel}
+                onChange={(event) => update("channel", event.target.value)}
+                className="select select-bordered select-sm w-full rounded-xl"
+              >
+                <option value="DIGITAL_BILLBOARD">Digital billboard (LED)</option>
+                <option value="STATIC_BILLBOARD">Static billboard</option>
+              </select>
+              <p className="text-[10px] text-[var(--text-secondary)]">
+                Clients see digital billboards only under Digital billboards and
+                static billboards only under Static billboards.
+              </p>
+            </div>
+            <div className="space-y-1">
+              <label className="text-[11px] font-bold text-[var(--text-primary)]">
+                Orientation *
+              </label>
+              <select
+                required
+                value={form.orientation}
+                onChange={(event) => update("orientation", event.target.value)}
+                className="select select-bordered select-sm w-full rounded-xl"
+              >
+                <option value="">Select orientation</option>
+                <option value="LANDSCAPE">Landscape</option>
+                <option value="PORTRAIT">Portrait</option>
+              </select>
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
             <label className="text-[11px] font-bold text-[var(--text-primary)]">
@@ -912,6 +1030,75 @@ function InventoryFormModal({
           )}
         </div>
 
+        {billboard && (
+          <div className="space-y-2">
+            <label className="text-[11px] font-bold text-[var(--text-primary)]">
+              Billboard image
+            </label>
+            <div className="flex flex-col sm:flex-row gap-3">
+              {form.imageUrl ? (
+                <div className="relative w-full sm:w-48 h-32 rounded-xl overflow-hidden border border-[var(--border-default)] bg-[var(--surface-hover)] shrink-0">
+                  <img
+                    src={form.imageUrl}
+                    alt="Billboard preview"
+                    className="w-full h-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => update("imageUrl", "")}
+                    disabled={uploadingImage}
+                    className="btn btn-xs btn-circle btn-error absolute top-2 right-2"
+                    aria-label="Remove billboard image"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <div className="w-full sm:w-48 h-32 rounded-xl border border-dashed border-[var(--border-default)] bg-[var(--surface-hover)] flex flex-col items-center justify-center text-[var(--text-secondary)] shrink-0">
+                  <ImageIcon className="w-7 h-7 mb-1" />
+                  <span className="text-[10px] font-bold">No image yet</span>
+                </div>
+              )}
+              <div className="flex-1 space-y-2">
+                <label
+                  className={`btn btn-sm btn-ghost border border-[var(--border-default)] rounded-xl font-bold gap-1.5 w-fit ${
+                    uploadingImage ? "pointer-events-none opacity-60" : "cursor-pointer"
+                  }`}
+                >
+                  {uploadingImage ? (
+                    <span className="loading loading-spinner loading-xs" />
+                  ) : (
+                    <Upload className="w-4 h-4" />
+                  )}
+                  {uploadingImage
+                    ? "Uploading image..."
+                    : form.imageUrl
+                      ? "Replace image"
+                      : "Upload billboard image"}
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="hidden"
+                    disabled={uploadingImage}
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      if (file) void handleImageUpload(file);
+                      event.target.value = "";
+                    }}
+                  />
+                </label>
+                <p className="text-[10px] text-[var(--text-secondary)]">
+                  Upload a clear photo of the billboard (JPEG, PNG or WebP). It will
+                  appear on the admin card and advertiser-facing placement pages.
+                </p>
+                {imageError && (
+                  <p className="text-[10px] font-bold text-error">{imageError}</p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
             <label className="text-[11px] font-bold text-[var(--text-primary)]">
@@ -937,9 +1124,17 @@ function InventoryFormModal({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div
+          className={`grid gap-3 ${
+            billboard
+              ? "grid-cols-1 sm:grid-cols-3"
+              : "grid-cols-2 sm:grid-cols-4"
+          }`}
+        >
           <div className="space-y-1">
-            <label className="text-[11px] font-bold text-[var(--text-primary)]">Rate (₦) *</label>
+            <label className="text-[11px] font-bold text-[var(--text-primary)]">
+              {billboard ? "Rate per period (₦) *" : "Rate (₦) *"}
+            </label>
             <input
               required
               type="number"
@@ -951,7 +1146,9 @@ function InventoryFormModal({
             />
           </div>
           <div className="space-y-1">
-            <label className="text-[11px] font-bold text-[var(--text-primary)]">Billing unit *</label>
+            <label className="text-[11px] font-bold text-[var(--text-primary)]">
+              {billboard ? "Billing period *" : "Billing unit *"}
+            </label>
             <select
               value={form.unitType}
               onChange={(event) => update("unitType", event.target.value)}
@@ -959,24 +1156,26 @@ function InventoryFormModal({
             >
               {unitChoices.map((unit) => (
                 <option key={unit} value={unit}>
-                  {unit.replace(/_/g, " ")}
+                  {unitOptionLabel(unit)}
                 </option>
               ))}
             </select>
           </div>
-          <div className="space-y-1">
-            <label className="text-[11px] font-bold text-[var(--text-primary)]">
-              Available slots *
-            </label>
-            <input
-              required
-              type="number"
-              min={0}
-              value={form.availableSlots}
-              onChange={(event) => update("availableSlots", event.target.value)}
-              className="input input-bordered input-sm w-full rounded-xl"
-            />
-          </div>
+          {!billboard && (
+            <div className="space-y-1">
+              <label className="text-[11px] font-bold text-[var(--text-primary)]">
+                Available slots *
+              </label>
+              <input
+                required
+                type="number"
+                min={0}
+                value={form.availableSlots}
+                onChange={(event) => update("availableSlots", event.target.value)}
+                className="input input-bordered input-sm w-full rounded-xl"
+              />
+            </div>
+          )}
           <div className="space-y-1">
             <label className="text-[11px] font-bold text-[var(--text-primary)]">Status *</label>
             <select

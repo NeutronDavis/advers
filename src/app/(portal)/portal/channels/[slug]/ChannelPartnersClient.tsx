@@ -119,6 +119,16 @@ export default function ChannelPartnersClient({
               href={`/portal/channels/${channel.slug}/${partner.id}`}
               className="card bg-[var(--portal-surface)] border border-[var(--portal-line)] hover:border-[var(--portal-gold)] rounded-3xl p-5 shadow-xs transition-all space-y-3 group"
             >
+              {partner.imageUrl && (
+                <div className="overflow-hidden rounded-2xl border border-[var(--portal-line)]">
+                  <img
+                    src={partner.imageUrl}
+                    alt={`${partner.name} billboard`}
+                    className="w-full h-40 object-cover"
+                  />
+                </div>
+              )}
+
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[var(--portal-gold-soft-3)] text-[var(--portal-gold-ink)] flex items-center justify-center shrink-0">
@@ -145,11 +155,22 @@ export default function ChannelPartnersClient({
                 </span>
               </div>
 
-              {partner.dimension && (
+              {(partner.dimension || partner.orientation) && (
                 <div className="flex items-center gap-1.5 text-[11px] text-[var(--portal-body)]">
                   <Ruler className="w-3.5 h-3.5 text-[var(--portal-muted)] shrink-0" />
                   <span>
-                    Board dimension: <strong>{partner.dimension}</strong>
+                    {partner.dimension ? (
+                      <>
+                        Board dimension: <strong>{partner.dimension}</strong>
+                      </>
+                    ) : null}
+                    {partner.orientation
+                      ? `${partner.dimension ? " · " : ""}${
+                          partner.orientation === "PORTRAIT"
+                            ? "Portrait"
+                            : "Landscape"
+                        }`
+                      : ""}
                   </span>
                 </div>
               )}
@@ -166,21 +187,36 @@ export default function ChannelPartnersClient({
                     {partner.unitType.replace(/_/g, " ")}
                   </div>
                 </div>
-                <div>
-                  <div className="text-[10px] text-[var(--portal-muted)] font-bold uppercase">
-                    Next availability
+                {partner.channelType === "DIGITAL_BILLBOARD" ||
+                partner.channelType === "STATIC_BILLBOARD" ? (
+                  <div>
+                    <div className="text-[10px] text-[var(--portal-muted)] font-bold uppercase">
+                      Billing period
+                    </div>
+                    <div className="text-[11px] font-bold text-[var(--portal-ink)] mt-0.5 capitalize">
+                      {partner.unitType.replace(/_/g, " ")}
+                    </div>
+                    <div className="text-[9px] text-[var(--portal-muted)]">
+                      Choose quantity on details page
+                    </div>
                   </div>
-                  <div className="text-[11px] font-bold text-[var(--portal-ink)] mt-0.5 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-[var(--portal-muted)]" />
-                    <span className="truncate">
-                      {partner.nextSlotLabel || "Contact media desk"}
-                    </span>
+                ) : (
+                  <div>
+                    <div className="text-[10px] text-[var(--portal-muted)] font-bold uppercase">
+                      Next availability
+                    </div>
+                    <div className="text-[11px] font-bold text-[var(--portal-ink)] mt-0.5 flex items-center gap-1">
+                      <Clock className="w-3 h-3 text-[var(--portal-muted)]" />
+                      <span className="truncate">
+                        {partner.nextSlotLabel || "Contact media desk"}
+                      </span>
+                    </div>
+                    <div className="text-[9px] text-[var(--portal-muted)]">
+                      {partner.slotsCount} time slot
+                      {partner.slotsCount === 1 ? "" : "s"}
+                    </div>
                   </div>
-                  <div className="text-[9px] text-[var(--portal-muted)]">
-                    {partner.slotsCount} time slot
-                    {partner.slotsCount === 1 ? "" : "s"}
-                  </div>
-                </div>
+                )}
               </div>
 
               {partner.screenSpecs && (
@@ -192,10 +228,16 @@ export default function ChannelPartnersClient({
 
               <div className="flex items-center justify-between pt-2 border-t border-[var(--portal-line-soft)]">
                 <span className="text-[10px] text-[var(--portal-muted)]">
-                  Availability confirmed on review
+                  {partner.channelType === "DIGITAL_BILLBOARD" ||
+                  partner.channelType === "STATIC_BILLBOARD"
+                    ? "Choose duration and upload creative on details page"
+                    : "Availability confirmed on review"}
                 </span>
                 <span className="text-xs font-bold text-[var(--portal-gold-ink)] flex items-center gap-1">
-                  View availability
+                  {partner.channelType === "DIGITAL_BILLBOARD" ||
+                  partner.channelType === "STATIC_BILLBOARD"
+                    ? "View billboard"
+                    : "View availability"}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>

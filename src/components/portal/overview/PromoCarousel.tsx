@@ -4,6 +4,7 @@ import React, { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Megaphone, Sparkles } from "lucide-react";
 import type { AdversPostView } from "@/server/data/posts";
+import AdversPostRequestModal from "@/components/portal/AdversPostRequestModal";
 
 interface Slide {
   id: string;
@@ -13,6 +14,7 @@ interface Slide {
   ctaLabel: string;
   ctaHref: string;
   imageUrl: string | null;
+  mediaType: string;
   isIntro: boolean;
 }
 
@@ -20,10 +22,11 @@ const INTRO_SLIDE: Slide = {
   id: "advers-posts-intro",
   eyebrow: "Advers Posts",
   title: "Advertise Smarter. Reach Bigger.",
-  body: "Promote your business, products and services on Advers.",
-  ctaLabel: "Get Started",
+  body: "Promote your business, products and services inside the Advers app.",
+  ctaLabel: "Request to Advertise",
   ctaHref: "/portal/explore",
   imageUrl: null,
+  mediaType: "IMAGE",
   isIntro: true,
 };
 
@@ -68,10 +71,11 @@ function SlideCta({
 export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [requestOpen, setRequestOpen] = useState(false);
 
   const slides: Slide[] = [
     INTRO_SLIDE,
-    ...posts.slice(0, 4).map((post) => ({
+    ...posts.slice(0, 6).map((post) => ({
       id: post.id,
       eyebrow: post.sponsorName || post.category || "Advers Posts",
       title: post.title,
@@ -79,6 +83,7 @@ export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
       ctaLabel: post.ctaLabel || "Learn more",
       ctaHref: postHref(post),
       imageUrl: post.imageUrl,
+      mediaType: post.mediaType || "IMAGE",
       isIntro: false,
     })),
   ];
@@ -100,6 +105,7 @@ export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
   };
 
   return (
+    <>
     <section
       aria-roledescription="carousel"
       aria-label="Advers Posts promotions"
@@ -119,12 +125,24 @@ export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
           >
             <div className="relative h-44 sm:h-52 w-full overflow-hidden rounded-3xl bg-[var(--advers-orange)] text-[var(--color-primary-content)]">
               {slide.imageUrl ? (
-                <img
-                  src={slide.imageUrl}
-                  alt=""
-                  aria-hidden
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
+                slide.mediaType === "VIDEO" ? (
+                  <video
+                    src={slide.imageUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src={slide.imageUrl}
+                    alt=""
+                    aria-hidden
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                )
               ) : (
                 <>
                   {/* TODO: replace with approved Advers Posts artwork when supplied. */}
@@ -156,11 +174,22 @@ export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
                   </p>
                 </div>
 
-                <SlideCta
-                  href={slide.ctaHref}
-                  label={slide.ctaLabel}
-                  className="btn btn-xs sm:btn-sm w-fit rounded-xl border-none bg-[var(--color-primary-content)] text-[var(--advers-orange)] hover:bg-[var(--color-primary-content)]/90 font-bold gap-1.5"
-                />
+                {slide.isIntro ? (
+                  <button
+                    type="button"
+                    onClick={() => setRequestOpen(true)}
+                    className="btn btn-xs sm:btn-sm w-fit rounded-xl border-none bg-[var(--color-primary-content)] text-[var(--advers-orange)] hover:bg-[var(--color-primary-content)]/90 font-bold gap-1.5"
+                  >
+                    {slide.ctaLabel}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                ) : (
+                  <SlideCta
+                    href={slide.ctaHref}
+                    label={slide.ctaLabel}
+                    className="btn btn-xs sm:btn-sm w-fit rounded-xl border-none bg-[var(--color-primary-content)] text-[var(--advers-orange)] hover:bg-[var(--color-primary-content)]/90 font-bold gap-1.5"
+                  />
+                )}
               </div>
             </div>
           </div>
@@ -186,5 +215,10 @@ export default function PromoCarousel({ posts }: { posts: AdversPostView[] }) {
         </div>
       )}
     </section>
+    <AdversPostRequestModal
+      open={requestOpen}
+      onClose={() => setRequestOpen(false)}
+    />
+    </>
   );
 }

@@ -9,6 +9,7 @@ import {
   channelRateSchema,
   channelSlotSchema,
   channelSpecSchema,
+  isBillboardChannel,
   parseSpecOptions,
   type ChannelInventoryInput,
   type ChannelRateInput,
@@ -101,9 +102,13 @@ export async function saveChannelInventoryAction(
           state: data.state,
           locationDetails: data.locationDetails,
           dimension: data.dimension ?? null,
+          orientation: isBillboardChannel(data.channel)
+            ? data.orientation ?? null
+            : null,
+          imageUrl: data.imageUrl ?? null,
           screenSpecs: data.screenSpecs ?? null,
           loopCapacity: data.loopCapacity ?? null,
-          availableSlots: data.availableSlots,
+          availableSlots: data.availableSlots ?? existing.availableSlots,
           ratePerUnit: data.ratePerUnit,
           unitType: data.unitType,
           vendorName: data.vendorName,
@@ -133,9 +138,13 @@ export async function saveChannelInventoryAction(
         state: data.state,
         locationDetails: data.locationDetails,
         dimension: data.dimension ?? null,
+        orientation: isBillboardChannel(data.channel)
+          ? data.orientation ?? null
+          : null,
+        imageUrl: data.imageUrl ?? null,
         screenSpecs: data.screenSpecs ?? null,
         loopCapacity: data.loopCapacity ?? null,
-        availableSlots: data.availableSlots,
+        availableSlots: data.availableSlots ?? 1,
         ratePerUnit: data.ratePerUnit,
         unitType: data.unitType,
         vendorName: data.vendorName,
@@ -234,9 +243,15 @@ export async function saveChannelSlotAction(
   try {
     const inventory = await prisma.mediaInventory.findUnique({
       where: { id: data.inventoryId },
-      select: { id: true, name: true },
+      select: { id: true, name: true, channel: true },
     });
     if (!inventory) return { success: false, error: "Placement not found." };
+    if (isBillboardChannel(inventory.channel)) {
+      return {
+        success: false,
+        error: "Billboard placements do not use time slots.",
+      };
+    }
 
     const slotData = {
       inventoryId: data.inventoryId,
@@ -300,9 +315,18 @@ export async function deleteChannelSlotAction(
   try {
     const existing = await prisma.mediaSlot.findUnique({
       where: { id: slotId },
-      include: { _count: { select: { campaigns: true } } },
+      include: {
+        inventory: { select: { channel: true } },
+        _count: { select: { campaigns: true } },
+      },
     });
     if (!existing) return { success: false, error: "Slot not found." };
+    if (isBillboardChannel(existing.inventory.channel)) {
+      return {
+        success: false,
+        error: "Billboard placements do not use time slots.",
+      };
+    }
 
     if (existing._count.campaigns > 0) {
       await prisma.mediaSlot.update({
