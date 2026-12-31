@@ -536,6 +536,12 @@ model Feedback {
   isTestimonial   Boolean        @default(false)
   isPublished     Boolean        @default(false)
   internalNote    String?        @db.Text
+  attachmentUrl   String?        @db.Text
+  attachmentName  String?        @db.VarChar(255)
+  attachmentMime  String?        @db.VarChar(120)
+  attachmentKind  String?        @db.VarChar(20)
+  attachmentBytes Int?
+  attachmentAssetId String?
   assignedToId    String?
   leadId          String?
   repliedAt       DateTime?

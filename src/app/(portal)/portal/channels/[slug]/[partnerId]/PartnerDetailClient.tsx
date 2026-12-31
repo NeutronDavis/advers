@@ -479,7 +479,7 @@ export default function PartnerDetailClient({
                         Number.isFinite(next) ? Math.max(1, Math.floor(next)) : 1
                       );
                     }}
-                    className="input input-bordered input-sm w-full rounded-xl text-center font-black bg-[var(--portal-obsidian-2)] border-[var(--portal-obsidian-line)] text-[var(--color-neutral-content)]"
+                    className="input input-bordered input-sm w-full rounded-xl text-center font-black bg-[var(--portal-obsidian-2)] border-[var(--portal-obsidian-line)] text-[var(--portal-gold)] caret-[var(--portal-gold)] focus:outline-none focus:border-[var(--portal-gold)]"
                   />
                   <button
                     type="button"

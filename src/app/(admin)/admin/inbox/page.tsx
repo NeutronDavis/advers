@@ -41,6 +41,12 @@ export default async function AdminInboxPage() {
     packageInterest: item.packageInterest,
     source: item.source,
     internalNote: item.internalNote,
+    attachmentUrl: item.attachmentUrl,
+    attachmentName: item.attachmentName,
+    attachmentMime: item.attachmentMime,
+    attachmentKind: item.attachmentKind,
+    attachmentBytes: item.attachmentBytes,
+    attachmentAssetId: item.attachmentAssetId,
     createdAt: item.createdAt.toISOString(),
   }));
 

@@ -15,6 +15,12 @@ import {
   Archive,
   ChevronRight,
   Bell,
+  Paperclip,
+  Download,
+  FileText,
+  Image as ImageIcon,
+  Video,
+  Music,
 } from "lucide-react";
 import { markAdminAlertsReadAction } from "@/server/actions/admin-alerts";
 
@@ -30,7 +36,20 @@ export interface DatabaseFeedbackDTO {
   packageInterest?: string | null;
   source?: string | null;
   internalNote?: string | null;
+  attachmentUrl?: string | null;
+  attachmentName?: string | null;
+  attachmentMime?: string | null;
+  attachmentKind?: string | null;
+  attachmentBytes?: number | null;
+  attachmentAssetId?: string | null;
   createdAt: string;
+}
+
+function formatAttachmentSize(bytes?: number | null): string {
+  if (!bytes || bytes <= 0) return "Unknown size";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
 export interface AdminAlertDTO {
@@ -237,6 +256,15 @@ export default function InboxClient({
                       &ldquo;{item.message}&rdquo;
                     </p>
 
+                    {item.attachmentUrl && (
+                      <div className="text-[10px] font-bold text-base-content/60 flex items-center gap-1 truncate">
+                        <Paperclip className="w-3 h-3 shrink-0" />
+                        <span className="truncate">
+                          {item.attachmentName || "Attachment"}
+                        </span>
+                      </div>
+                    )}
+
                     <div className="flex items-center justify-between pt-1">
                       <span
                         className={`badge text-[9px] font-extrabold ${
@@ -360,10 +388,113 @@ export default function InboxClient({
                   <span className="text-xs font-bold uppercase tracking-wider text-base-content/70 block">
                     Message Body
                   </span>
-                  <div className="p-5 rounded-2xl bg-[var(--surface-hover)] border border-base-300 text-xs leading-relaxed text-base-content/90 font-medium">
+                  <div className="p-5 rounded-2xl bg-[var(--surface-hover)] border border-base-300 text-xs leading-relaxed text-base-content/90 font-medium whitespace-pre-line">
                     &ldquo;{selectedInquiry.message}&rdquo;
                   </div>
                 </div>
+
+                {/* Attachment Preview & Download */}
+                {selectedInquiry.attachmentUrl && (
+                  <div className="mt-4 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-base-content/70 flex items-center gap-1.5">
+                        <Paperclip className="w-3.5 h-3.5" />
+                        Attachment
+                      </span>
+                      <a
+                        href={selectedInquiry.attachmentUrl}
+                        download={selectedInquiry.attachmentName || undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-xs btn-primary rounded-lg font-bold gap-1.5"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        Download
+                      </a>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-[var(--surface-hover)] border border-base-300 space-y-3">
+                      <div className="flex items-center gap-2 text-xs font-bold text-base-content">
+                        <span className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                          {selectedInquiry.attachmentKind === "IMAGE" ? (
+                            <ImageIcon className="w-4 h-4" />
+                          ) : selectedInquiry.attachmentKind === "VIDEO" ? (
+                            <Video className="w-4 h-4" />
+                          ) : selectedInquiry.attachmentKind === "AUDIO" ? (
+                            <Music className="w-4 h-4" />
+                          ) : (
+                            <FileText className="w-4 h-4" />
+                          )}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="truncate">
+                            {selectedInquiry.attachmentName || "Attachment"}
+                          </div>
+                          <div className="text-[10px] font-medium text-base-content/50">
+                            {selectedInquiry.attachmentMime || "File"} ·{" "}
+                            {formatAttachmentSize(selectedInquiry.attachmentBytes)}
+                          </div>
+                        </div>
+                      </div>
+
+                      {selectedInquiry.attachmentKind === "IMAGE" && (
+                        <img
+                          src={selectedInquiry.attachmentUrl}
+                          alt={selectedInquiry.attachmentName || "Attachment preview"}
+                          className="max-h-80 w-full rounded-xl border border-base-300 object-contain bg-base-100/40"
+                        />
+                      )}
+
+                      {selectedInquiry.attachmentKind === "VIDEO" && (
+                        <video
+                          src={selectedInquiry.attachmentUrl}
+                          controls
+                          className="w-full max-h-80 rounded-xl border border-base-300 bg-black/20"
+                        />
+                      )}
+
+                      {selectedInquiry.attachmentKind === "AUDIO" && (
+                        <audio
+                          src={selectedInquiry.attachmentUrl}
+                          controls
+                          className="w-full"
+                        />
+                      )}
+
+                      {selectedInquiry.attachmentKind === "DOCUMENT" && (
+                        <div className="space-y-2">
+                          {selectedInquiry.attachmentMime === "application/pdf" && (
+                            <iframe
+                              src={selectedInquiry.attachmentUrl}
+                              title={selectedInquiry.attachmentName || "PDF attachment"}
+                              className="w-full h-96 rounded-xl border border-base-300 bg-white"
+                            />
+                          )}
+                          <a
+                            href={selectedInquiry.attachmentUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="link link-primary text-xs font-bold inline-flex items-center gap-1.5"
+                          >
+                            Open / download document
+                          </a>
+                        </div>
+                      )}
+
+                      {!["IMAGE", "VIDEO", "AUDIO", "DOCUMENT"].includes(
+                        selectedInquiry.attachmentKind || ""
+                      ) && (
+                        <a
+                          href={selectedInquiry.attachmentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link link-primary text-xs font-bold inline-flex items-center gap-1.5"
+                        >
+                          Open / download file
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 {/* Staff Internal Note Section */}
                 <div className="mt-4 space-y-2">

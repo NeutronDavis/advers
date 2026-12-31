@@ -14,6 +14,7 @@ import {
 import { requireUser } from "@/lib/auth";
 import { getPublishedAdversPosts } from "@/server/data/posts";
 import AdversPostsWidget from "@/components/portal/AdversPostsWidget";
+import PromoCarousel from "@/components/portal/overview/PromoCarousel";
 import {
   getBoosterApplicationsForUser,
   getBoosterAssignedJobsForUser,
@@ -78,7 +79,12 @@ export default async function BoosterDashboardPage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <AdversPostsWidget posts={posts} />
+        <div className="lg:hidden">
+          <PromoCarousel posts={posts} />
+        </div>
+        <div className="hidden lg:block">
+          <AdversPostsWidget posts={posts} />
+        </div>
       </div>
     );
   }
@@ -142,7 +148,9 @@ export default async function BoosterDashboardPage() {
         </div>
       </div>
 
-      <AdversPostsWidget posts={posts} />
+      <div className="lg:hidden">
+        <PromoCarousel posts={posts} />
+      </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {stats.map((stat) => (
@@ -165,6 +173,10 @@ export default async function BoosterDashboardPage() {
             </div>
           </Link>
         ))}
+      </div>
+
+      <div className="hidden lg:block">
+        <AdversPostsWidget posts={posts} />
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">

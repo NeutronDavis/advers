@@ -174,3 +174,9 @@ Ask me before changing the schema. If something is unclear, ask instead of guess
 - the billbord form seems to be the same for both digital and static, they should be a bilboard type foreld to select either static or digital, with this it can be sorted out and when the client clicks on Digital bilboard they will only see all the registerd digital billboards
 
 - the ADVERS POSTS display on the client dashboard page suppose to display the avert posted by advers at the admin section and they should always be an initial carosel that has a button for a clent to request for thier product to be advertised in the application.At the admin ADVERS Posts form make the `Image URL` field to be a file upload and note the post can either be an image of a video because it will be displayed as a caroucel. I want the ADVRES post to aslo be displayed at the adbooster dashboard an not just for the client dashboard
+
+- in `/channels/static-billboards/cmyam1nds00069x69bnhnlszu` for instance at the `Book this billboard` section, the Number of the rate fild is not visible, the client cant see it because it it whice alongside with the field background color, you can make the content of the number field to have the brand orange color
+
+- the ADVERS post on the AdBooster dashboard is still displaying the big card on mobile view, use the exactly way it is display on client side, and note, the KPI should should come first on desktop mode but the onmobie the mobile advers post display first
+
+- i would like the advers post request form to take file, which meand that the admin inbox will also preview and download file 

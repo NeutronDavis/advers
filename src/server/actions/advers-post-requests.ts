@@ -13,6 +13,8 @@ const RequestSchema = z.object({
   company: z.string().trim().optional(),
   product: z.string().trim().min(2, "Tell us what product or service you want to advertise."),
   message: z.string().trim().min(10, "Tell us a little more about your request."),
+  attachmentAssetId: z.string().trim().optional(),
+  attachmentName: z.string().trim().max(255, "Attachment name is too long.").optional(),
 });
 
 export type AdversPostRequestInput = z.input<typeof RequestSchema>;
@@ -38,6 +40,41 @@ export async function submitAdversPostRequestAction(
   }
   const data = parsed.data;
 
+  let attachment: {
+    url: string;
+    name: string;
+    mime: string;
+    kind: string;
+    bytes: number;
+    assetId: string;
+  } | null = null;
+
+  if (data.attachmentAssetId) {
+    const asset = await prisma.mediaAsset.findFirst({
+      where: { id: data.attachmentAssetId, ownerId: session.id },
+    });
+    if (!asset) {
+      return {
+        success: false,
+        error: "Attachment upload is invalid. Please upload the file again.",
+      };
+    }
+    if (!["IMAGE", "VIDEO", "AUDIO", "DOCUMENT"].includes(asset.kind)) {
+      return {
+        success: false,
+        error: "Unsupported attachment type. Upload an image, video, audio or PDF file.",
+      };
+    }
+    attachment = {
+      url: asset.url,
+      name: data.attachmentName?.trim() || "Attachment",
+      mime: asset.mime,
+      kind: asset.kind,
+      bytes: asset.bytes,
+      assetId: asset.id,
+    };
+  }
+
   try {
     const feedback = await prisma.feedback.create({
       data: {
@@ -47,9 +84,17 @@ export async function submitAdversPostRequestAction(
         email: data.email || session.email,
         phone: data.phone || null,
         company: data.company || null,
-        message: `Product / service: ${data.product}\n\nRequest details:\n${data.message}`,
+        message: `Product / service: ${data.product}\n\nRequest details:\n${data.message}${
+          attachment ? `\n\nAttachment: ${attachment.name}` : ""
+        }`,
         packageInterest: "ADVERS Posts advertising request",
         source: "ADVERS_POSTS_REQUEST",
+        attachmentUrl: attachment?.url ?? null,
+        attachmentName: attachment?.name ?? null,
+        attachmentMime: attachment?.mime ?? null,
+        attachmentKind: attachment?.kind ?? null,
+        attachmentBytes: attachment?.bytes ?? null,
+        attachmentAssetId: attachment?.assetId ?? null,
       },
     });
 
@@ -58,7 +103,9 @@ export async function submitAdversPostRequestAction(
       title: "New ADVERS Posts advertising request",
       body: `${data.name}${
         data.company ? ` (${data.company})` : ""
-      } requested to advertise "${data.product}" inside the app.`,
+      } requested to advertise "${data.product}" inside the app.${
+        attachment ? " Attachment included." : ""
+      }`,
       link: "/admin/inbox",
     });
 
@@ -74,7 +121,9 @@ export async function submitAdversPostRequestAction(
           userId: admin.id,
           event: "ADVERS_POST_REQUEST_EMAIL",
           title: "ADVERS Posts advertising request",
-          body: `${data.name} (${data.email}) requested to advertise "${data.product}".`,
+          body: `${data.name} (${data.email}) requested to advertise "${data.product}".${
+            attachment ? ` Attachment: ${attachment.name}` : ""
+          }`,
           link: "/admin/inbox",
           channel: "EMAIL" as const,
           readAt: new Date(),

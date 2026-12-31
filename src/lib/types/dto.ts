@@ -103,6 +103,12 @@ export interface FeedbackDTO {
   rating?: number | null;
   packageInterest?: string | null;
   source?: string | null;
+  attachmentUrl?: string | null;
+  attachmentName?: string | null;
+  attachmentMime?: string | null;
+  attachmentKind?: string | null;
+  attachmentBytes?: number | null;
+  attachmentAssetId?: string | null;
   createdAt: string;
 }
 
